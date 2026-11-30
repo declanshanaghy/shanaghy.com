@@ -43,6 +43,19 @@ test("the page script wires tabs, viewers and the sticky offset", () => {
   assert.match(js, /role=tablist/, "keyboard tab navigation");
 });
 
+test("the printed angel's gallery sits above the pipeline and opens full size", () => {
+  const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`);
+  assert.equal(html.split('class="gal-track"').length - 1, 1, "one gallery");
+  assert.ok(html.indexOf('class="gal-track"') < html.indexOf('class="ja-top'), "above the pipeline");
+  const links = [...html.matchAll(/class="gal-open" href="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
+  assert.equal(links.length, 17, "sixteen photos and the clip");
+  for (const l of links) assert.ok(existsSync(path.join(root, "public", l)), `${l} exists`);
+  assert.match(html, /class="gal-prev"[\s\S]*class="gal-next"/, "previous and next under the row");
+  assert.match(js, /showModal/, "a photo opens in a dialog");
+  assert.match(js, /gal-bprev[\s\S]*gal-bnext/, "previous and next when open");
+  assert.match(js, /ArrowLeft[\s\S]*ArrowRight/, "arrow keys when open");
+});
+
 test("the stone is registered: route, card and sitemap", () => {
   assert.ok(JSON.parse(read("content/routes.json")).projects.includes(SLUG));
   assert.ok(read("content/projects.html").includes(`href="/projects/${SLUG}/"`));
