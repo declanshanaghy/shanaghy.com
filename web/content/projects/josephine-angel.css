@@ -643,7 +643,7 @@ img.hero3d{width:100%;max-width:none;height:auto;display:block;margin:0 auto;bor
   transition:border-color .3s,box-shadow .3s,transform .3s;
 }
 .ja figure:hover{border-color:rgba(169,230,195,.5);box-shadow:0 0 22px -6px rgba(99,224,160,.4);transform:translateY(-1px)}
-.ja figure img{width:100%;height:auto;display:block;border-radius:10px 14px 8px 12px;border:1px solid rgba(4,10,7,.8)}
+.ja figure img,.ja figure video{width:100%;height:auto;display:block;border-radius:10px 14px 8px 12px;border:1px solid rgba(4,10,7,.8)}
 .ja figcaption{padding:7px 5px 9px;color:#93a891;font-size:13px;line-height:1.4;font-style:italic;letter-spacing:.3px}
 .ja .grid>figure:nth-child(10n+1){--cap:var(--mosscap5)}
 .ja .grid>figure:nth-child(10n+2){--cap:var(--mosscap6)}
