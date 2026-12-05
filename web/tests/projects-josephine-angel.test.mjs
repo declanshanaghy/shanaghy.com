@@ -56,6 +56,16 @@ test("the printed angel's gallery sits above the pipeline and opens full size", 
   assert.match(js, /ArrowLeft[\s\S]*ArrowRight/, "arrow keys when open");
 });
 
+test("the song plays from the page with its controls and silent video pinned below", () => {
+  const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`), css = read(`content/projects/${SLUG}.css`);
+  assert.equal(html.split('class="song-audio"').length - 1, 1, "one song");
+  assert.match(html, /class="song-play"[\s\S]*class="song-seek"[\s\S]*class="song-mute"/, "play, position and mute");
+  assert.match(html, /youtube-nocookie\.com\/embed\/[\w-]{11}\?[^"]*mute=1/, "the video is embedded muted");
+  assert.match(css, /\.ja \.song\{position:fixed;[^}]*bottom:0/, "pinned to the bottom of the window");
+  assert.match(js, /au\.play\(\)\.catch/, "starts on load, and waits for a touch where sound is held back");
+  assert.match(js, /pauseVideo[\s\S]*playVideo|playVideo[\s\S]*pauseVideo/, "the video follows the song");
+});
+
 test("the stone is registered: route, card and sitemap", () => {
   assert.ok(JSON.parse(read("content/routes.json")).projects.includes(SLUG));
   assert.ok(read("content/projects.html").includes(`href="/projects/${SLUG}/"`));
