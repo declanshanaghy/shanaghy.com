@@ -205,7 +205,7 @@ test("delegated-is-verified.html keeps its original content marks", () => {
   const html = read("content/laws/delegated-is-verified.html");
   assert.ok(html.includes("Law 10 · Delegated, Therefore Verified"));
   assert.ok(html.includes("What is delegated is verified."));
-  assert.ok(html.includes("back to the Dekalogue"));
+  assert.ok(!html.includes("back to the"), "no in-page back link: the browser has one");
 });
 
 test("delegated-is-verified.css pastes the backdrop block and lifts the riders above the stage", () => {

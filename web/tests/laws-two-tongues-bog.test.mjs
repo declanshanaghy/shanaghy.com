@@ -26,7 +26,7 @@ test("two-tongues.html keeps its original content marks and section count", () =
   const html = read("content/laws/two-tongues.html");
   assert.ok(html.includes("Law 8 · The Two Tongues"));
   assert.ok(html.includes("Two tongues, kept strictly apart."));
-  assert.ok(html.includes("back to the Dekalogue"));
+  assert.ok(!html.includes("back to the"), "no in-page back link: the browser has one");
   /* the <section count on origin/main before the port was 0; the backdrop
      divs must not change it */
   assert.equal((html.match(/<section/g) || []).length, 0, "section count unchanged from origin/main");
