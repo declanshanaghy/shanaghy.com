@@ -56,14 +56,19 @@ test("the printed angel's gallery sits above the pipeline and opens full size", 
   assert.match(js, /ArrowLeft[\s\S]*ArrowRight/, "arrow keys when open");
 });
 
-test("the song plays from the page with its controls and silent video pinned below", () => {
+test("the song is its video, on the header stone between its two lines, with the player's own controls", () => {
   const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`), css = read(`content/projects/${SLUG}.css`);
-  assert.equal(html.split('class="song-audio"').length - 1, 1, "one song");
-  assert.match(html, /class="song-play"[\s\S]*class="song-seek"[\s\S]*class="song-mute"/, "play, position and mute");
-  assert.match(html, /youtube-nocookie\.com\/embed\/[\w-]{11}\?[^"]*mute=1/, "the video is embedded muted");
-  assert.match(css, /\.ja \.song\{position:fixed;[^}]*bottom:0/, "pinned to the bottom of the window");
-  assert.match(js, /au\.play\(\)\.catch/, "starts on load, and waits for a touch where sound is held back");
-  assert.match(js, /pauseVideo[\s\S]*playVideo|playVideo[\s\S]*pauseVideo/, "the video follows the song");
+  assert.equal(html.split('class="song-video"').length - 1, 1, "one song");
+  assert.ok(!/<audio/.test(html), "the video carries the sound; no audio file is served");
+  assert.ok(!/song-play|song-seek|song-mute/.test(html + js), "no second set of controls");
+  assert.match(html, /youtube-nocookie\.com\/embed\/[\w-]{11}\?enablejsapi=1/, "the video is embedded and scriptable");
+  assert.ok(!/controls=0/.test(html), "the player keeps its controls");
+  const head = html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>"));
+  assert.match(head, /<h1>Josephine Angel<\/h1>[\s\S]*class="song-video"[\s\S]*class="ph-grove"[\s\S]*class="song-line"/, "on the stone between its two lines, the sung line under the subtitle");
+  assert.match(head, /class="song-video"[\s\S]*<video class="song-flicker"[^>]*autoplay muted loop playsinline/, "the lit angel flickers silently to the video's right");
+  assert.ok(!/position:fixed/.test(css.slice(css.indexOf("/* the song"))), "in the page's flow, not pinned");
+  assert.match(js, /unMute[\s\S]*playVideo/, "starts on load with sound where allowed");
+  assert.match(html, /Tap to enable sound/, "and silent, saying so, where sound is held back");
 });
 
 test("the stone is registered: route, card and sitemap", () => {

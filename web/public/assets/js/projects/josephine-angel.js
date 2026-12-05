@@ -42,10 +42,11 @@
   if (track) {
     const figs = [...track.children], links = figs.map((f) => f.querySelector(".gal-open"));
     const prev = root.querySelector(".gal-prev"), next = root.querySelector(".gal-next"), page = root.querySelector(".gal-page");
-    const step = () => (figs[1] ? figs[1].offsetLeft - figs[0].offsetLeft : track.clientWidth);
+    const step = () => (figs[1] && figs[1].offsetLeft - figs[0].offsetLeft) || figs[0].offsetWidth || track.clientWidth || 1;
     const per = () => Math.max(1, Math.round(track.clientWidth / step()));
     const max = () => track.scrollWidth - track.clientWidth;
     const paint = () => {
+      if (!track.clientWidth) return;      // not laid out yet: the counter waits
       const first = aim === null ? Math.round(track.scrollLeft / step()) : aim, end = first >= figs.length - per();
       const n = Math.ceil(figs.length / per());
       page.textContent = (end ? n : Math.floor(first / per()) + 1) + " / " + n;
@@ -61,7 +62,10 @@
       clearTimeout(settle); settle = setTimeout(() => { aim = null; }, 700);
     };
     prev.addEventListener("click", () => turn(-1)); next.addEventListener("click", () => turn(1));
-    track.addEventListener("scroll", paint, { passive: true }); addEventListener("resize", paint); paint();
+    // the row is measured again whenever its size settles: the first measure can come before the layout does
+    track.addEventListener("scroll", paint, { passive: true }); addEventListener("resize", paint); addEventListener("load", paint);
+    if (window.ResizeObserver) new ResizeObserver(paint).observe(track);
+    paint();
 
     const box = document.createElement("dialog");
     box.className = "gal-box"; box.setAttribute("aria-label", "Photo, full size");
@@ -111,29 +115,15 @@
     });
   }
 
-  // the song: it starts with the page, or at the first touch where the browser
-  // holds sound back; its video runs silently beside it, kept to the song's time
-  const song = root.querySelector(".song");
+  // the song is its video, in the header with YouTube's own controls: it always starts with the page,
+  // with sound where the browser allows it; where sound is held back until a touch, it
+  // starts silent and the first touch gives it its sound from the top
+  const song = document.querySelector(".song");
   if (song) {
-    const au = song.querySelector("audio"), frame = song.querySelector("iframe"), line = song.querySelector(".song-line");
-    const play = song.querySelector(".song-play"), seek = song.querySelector(".song-seek"), time = song.querySelector(".song-time"), mute = song.querySelector(".song-mute");
-    const clock = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-    const off = parseFloat(frame.dataset.offset) || 0;
-    const yt = (func, args) => { try { frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: args || [] }), "*"); } catch (e) {} };
-    const follow = () => { yt("mute"); yt("seekTo", [au.currentTime + off, true]); yt(au.paused || au.ended ? "pauseVideo" : "playVideo"); };
-    frame.addEventListener("load", () => {
-      try { frame.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), "*"); } catch (e) {}
-      follow();
-    });
-    let pulled = 0;
-    addEventListener("message", (ev) => {
-      if (ev.source !== frame.contentWindow) return;
-      let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
-      if (d.event === "onReady") follow();
-      const t = d.info && d.info.currentTime;
-      if (typeof t === "number" && !au.paused && Math.abs(t - au.currentTime - off) > 1 && Date.now() - pulled > 3000) { pulled = Date.now(); follow(); }
-    });
-    frame.src = frame.dataset.src + "&origin=" + encodeURIComponent(location.origin);
+    const frame = song.querySelector("iframe"), line = document.querySelector(".song-line"), hint = song.querySelector(".song-hint");
+    const post = (o) => { try { frame.contentWindow.postMessage(JSON.stringify(o), "*"); } catch (e) {} };
+    const yt = (func, args) => post({ event: "command", func, args: args || [] });
+    let at = 0, st = -1, heard = false, silent = false, begun = false;
 
     let cues = [];
     if (song.dataset.lyrics) fetch(song.dataset.lyrics).then((r) => (r.ok ? r.text() : "")).then((vtt) => {
@@ -145,37 +135,39 @@
         cues.push({ a: secs(a), z: secs(z.trim().split(" ")[0]), text: ls.slice(i + 1).join(" ").replace(/<[^>]+>/g, "").trim() });
       }
     }).catch(() => {});
-    const paint = () => {
-      const d = au.duration || 0, t = au.currentTime;
-      if (d && document.activeElement !== seek) seek.value = Math.round((t / d) * 1000);
-      time.textContent = clock(t) + " / " + clock(d || 325);
-      const c = cues.find((q) => t >= q.a && t < q.z);
+    const sing = () => {
+      const c = cues.find((q) => at >= q.a && at < q.z);
       line.hidden = !c; if (c && line.textContent !== c.text) line.textContent = c.text;
     };
-    const state = () => {
-      const on = !au.paused && !au.ended;
-      play.textContent = on ? "❚❚" : "▶"; play.setAttribute("aria-label", on ? "Pause" : "Play");
-      if (on) song.classList.remove("waiting");
-      follow();
+    // with sound, from the top
+    const begin = () => { begun = true; silent = false; hint.hidden = true; yt("seekTo", [0, true]); yt("unMute"); yt("setVolume", [100]); yt("playVideo"); };
+    // sound was held back: play silent, the only start a browser allows untouched, and say how to get the sound
+    const hush = () => { if (begun) return; silent = true; hint.hidden = false; yt("mute"); yt("playVideo"); };
+    const first = () => {
+      yt("unMute"); yt("setVolume", [100]); yt("playVideo");
+      setTimeout(() => { if (!begun && st !== 1) hush(); else begun = true; }, 2500);
     };
-    for (const e of ["play", "pause", "ended", "seeked"]) au.addEventListener(e, state);
-    for (const e of ["timeupdate", "loadedmetadata", "durationchange"]) au.addEventListener(e, paint);
-    play.addEventListener("click", () => (au.paused ? au.play().catch(() => {}) : au.pause()));
-    seek.addEventListener("input", () => { if (au.duration) au.currentTime = (seek.value / 1000) * au.duration; });
-    seek.addEventListener("change", () => seek.blur());
-    mute.addEventListener("click", () => {
-      au.muted = !au.muted; mute.setAttribute("aria-pressed", au.muted ? "true" : "false"); mute.setAttribute("aria-label", au.muted ? "Unmute" : "Mute");
+    addEventListener("message", (ev) => {
+      if (ev.source !== frame.contentWindow) return;
+      let d; try { d = JSON.parse(ev.data); } catch (e) { return; }
+      if (!heard) { heard = true; first(); }
+      const i = d.info; if (!i) return;
+      if (typeof i.currentTime === "number") at = i.currentTime;
+      if (typeof i.playerState === "number") st = i.playerState;
+      // the visitor gave it sound from the player's own controls
+      if (silent && i.muted === false) { silent = false; begun = true; hint.hidden = true; }
+      sing();
     });
-    paint();
-    au.play().catch(() => {
-      song.classList.add("waiting");
-      const go = (ev) => {
-        if (song.contains(ev.target)) return;
-        removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true);
-        if (au.paused && song.classList.contains("waiting")) au.play().catch(() => {});
-      };
-      addEventListener("pointerdown", go, true); addEventListener("keydown", go, true);
+    frame.addEventListener("load", () => {
+      const hail = setInterval(() => { if (heard) clearInterval(hail); else post({ event: "listening", id: 1, channel: "widget" }); }, 250);
     });
+    frame.src = frame.dataset.src + "&origin=" + encodeURIComponent(location.origin);
+    const flick = song.querySelector(".song-flicker"); if (flick) { flick.muted = true; flick.play().catch(() => {}); }
+    const go = (ev) => {
+      removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true);
+      if (silent || (!begun && st !== 1)) begin();
+    };
+    addEventListener("pointerdown", go, true); addEventListener("keydown", go, true);
   }
 
   // stage tabs: a picked stage is kept across reloads; picking the current
