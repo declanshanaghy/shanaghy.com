@@ -182,7 +182,12 @@
       x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
       const p = document.getElementById("panel-" + x.dataset.stage); if (p) p.hidden = !on;
     }
-    t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    // bring the tab into view inside its own strip only: the page itself must not move on load
+    const strip = root.querySelector(".pipeline");
+    if (strip) {
+      const a = t.getBoundingClientRect(), b = strip.getBoundingClientRect();
+      if (a.left < b.left) strip.scrollLeft -= b.left - a.left + 10; else if (a.right > b.right) strip.scrollLeft += a.right - b.right + 10;
+    }
     if (user) {
       store(t.dataset.stage === cur ? "" : t.dataset.stage);
       const top = root.getBoundingClientRect().top + scrollY - (parseFloat(root.style.getPropertyValue("--ja-stick")) || 0);
