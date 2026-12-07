@@ -4,3 +4,7 @@ infrastructure/k8s/agents
 
 # macOS
 .DS_Store
+
+# local tool output and scratch: agent logs, session exports, plans (tmp/), gh CLI state (.local/)
+tmp/
+.local/
