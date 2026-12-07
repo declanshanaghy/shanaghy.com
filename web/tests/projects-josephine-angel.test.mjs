@@ -22,7 +22,7 @@ test("the body carries the bog backdrop and no script of its own", () => {
 test("every stage tab has its panel and every asset it names exists", () => {
   const html = read(`content/projects/${SLUG}.html`);
   const stages = [...html.matchAll(/role="tab"[^>]*data-stage="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(stages, ["preview-2d", "preview-mesh", "preview-inscriptions", "preview-cutouts", "final"]);
+  assert.deepEqual(stages, ["preview-2d", "preview-mesh", "preview-inscriptions", "preview-hollow", "final", "packaging"]);
   for (const s of stages) assert.ok(html.includes(`id="panel-${s}"`), `panel-${s}`);
   const refs = new Set([...html.matchAll(/(?:src|environment-image)="(\/assets\/[^"]+)"/g)].map((m) => m[1]));
   assert.ok(refs.size >= 90, `the review's images and meshes are all referenced (${refs.size})`);
@@ -41,12 +41,13 @@ test("the page script wires tabs, viewers and the sticky offset", () => {
   assert.match(js, /model-viewer@3\.5\.0/, "pinned model-viewer");
   assert.match(js, /--ja-stick/, "sticky offset under the site bar");
   assert.match(js, /role=tablist/, "keyboard tab navigation");
+  assert.match(js, /ja-bot[\s\S]*Pipeline stages, repeated/, "the pipeline is repeated under the panels");
 });
 
-test("the printed angel's gallery sits above the pipeline and opens full size", () => {
+test("the printed angel's gallery sits on the header stone under the video and opens full size", () => {
   const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`);
   assert.equal(html.split('class="gal-track"').length - 1, 1, "one gallery");
-  assert.ok(html.indexOf('class="gal-track"') < html.indexOf('class="ja-top'), "above the pipeline");
+  assert.match(html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>")), /class="song-video"[\s\S]*class="gal-track"/, "on the header stone, under the video row");
   const links = [...html.matchAll(/class="gal-open" href="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
   assert.equal(links.length, 23, "twenty-one photos, the animation and the clip");
   for (const l of links) assert.ok(existsSync(path.join(root, "public", l)), `${l} exists`);
@@ -56,15 +57,16 @@ test("the printed angel's gallery sits above the pipeline and opens full size", 
   assert.match(js, /ArrowLeft[\s\S]*ArrowRight/, "arrow keys when open");
 });
 
-test("the song is its video, on the header stone between its two lines, with the player's own controls", () => {
+test("the song is its video, on the header stone under the title and subtitle, with the player's own controls", () => {
   const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`), css = read(`content/projects/${SLUG}.css`);
   assert.equal(html.split('class="song-video"').length - 1, 1, "one song");
   assert.ok(!/<audio/.test(html), "the video carries the sound; no audio file is served");
   assert.ok(!/song-play|song-seek|song-mute/.test(html + js), "no second set of controls");
+  assert.match(js, /"Space"[\s\S]*pauseVideo[\s\S]*playVideo/, "the space bar pauses and resumes it");
   assert.match(html, /youtube-nocookie\.com\/embed\/[\w-]{11}\?enablejsapi=1/, "the video is embedded and scriptable");
   assert.ok(!/controls=0/.test(html), "the player keeps its controls");
   const head = html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>"));
-  assert.match(head, /<h1>Josephine Angel<\/h1>[\s\S]*class="song-video"[\s\S]*class="ph-grove"[\s\S]*class="song-line"/, "on the stone between its two lines, the sung line under the subtitle");
+  assert.match(head, /<h1>Josephine Angel<\/h1>[\s\S]*class="ph-grove"[\s\S]*class="song-line"[\s\S]*class="song-video"/, "on the stone under the title and subtitle, the sung line under the subtitle");
   assert.match(head, /class="song-video"[\s\S]*<video class="song-flicker"[^>]*autoplay muted loop playsinline/, "the lit angel flickers silently to the video's right");
   assert.ok(!/position:fixed/.test(css.slice(css.indexOf("/* the song"))), "in the page's flow, not pinned");
   assert.match(js, /unMute[\s\S]*playVideo/, "starts on load with sound where allowed");

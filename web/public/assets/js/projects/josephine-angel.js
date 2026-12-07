@@ -38,10 +38,10 @@
 
   // the printed angel's photos: the row pages five at a time, and a photo
   // opens full size with the same previous and next
-  const track = root.querySelector(".gal-track");
+  const track = document.querySelector(".gal-track"), gal = track && track.closest(".ja");
   if (track) {
     const figs = [...track.children], links = figs.map((f) => f.querySelector(".gal-open"));
-    const prev = root.querySelector(".gal-prev"), next = root.querySelector(".gal-next"), page = root.querySelector(".gal-page");
+    const prev = gal.querySelector(".gal-prev"), next = gal.querySelector(".gal-next"), page = gal.querySelector(".gal-page");
     const step = () => (figs[1] && figs[1].offsetLeft - figs[0].offsetLeft) || figs[0].offsetWidth || track.clientWidth || 1;
     const per = () => Math.max(1, Math.round(track.clientWidth / step()));
     const max = () => track.scrollWidth - track.clientWidth;
@@ -72,7 +72,7 @@
     box.innerHTML = '<button type="button" class="gal-close" aria-label="Close">Close ✕</button><div class="gal-stage"></div>' +
       '<div class="gal-bar"><button type="button" class="gal-bprev" aria-label="Previous photo">‹ Prev</button>' +
       '<p class="gal-cap" aria-live="polite"></p><button type="button" class="gal-bnext" aria-label="Next photo">Next ›</button></div>';
-    root.appendChild(box);
+    gal.appendChild(box);
     const stage = box.querySelector(".gal-stage"), cap = box.querySelector(".gal-cap");
     const bprev = box.querySelector(".gal-bprev"), bnext = box.querySelector(".gal-bnext");
     let at = 0;
@@ -163,19 +163,63 @@
     });
     frame.src = frame.dataset.src + "&origin=" + encodeURIComponent(location.origin);
     const flick = song.querySelector(".song-flicker"); if (flick) { flick.muted = true; flick.play().catch(() => {}); }
+    let woke = null;
     const go = (ev) => {
       removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true);
-      if (silent || (!begun && st !== 1)) begin();
+      if (silent || (!begun && st !== 1)) { begin(); woke = ev; }
     };
     addEventListener("pointerdown", go, true); addEventListener("keydown", go, true);
+    // the space bar pauses and resumes the video, unless it is pressing a button or typing somewhere
+    addEventListener("keydown", (ev) => {
+      if (ev.code !== "Space" && ev.key !== " ") return;
+      if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.defaultPrevented) return;
+      const el = ev.target;
+      if (el && el.closest && el.closest("button, a, input, textarea, select, summary, video, model-viewer, dialog[open], [contenteditable]")) return;
+      ev.preventDefault();
+      if (woke === ev) return;   // this press has just given the video its sound
+      yt(st === 1 || st === 3 ? "pauseVideo" : "playVideo");
+    });
   }
 
-  // stage tabs: a picked stage is kept across reloads; picking the current
-  // stage (or never picking one) opens on the current stage
-  const KEY = "josephine-angel-preview-stage", cur = root.dataset.current;
+  // stage tabs: every load opens on the first stage
   const tabs = [...root.querySelectorAll("[role=tab]")], live = tabs.filter((t) => t.getAttribute("aria-disabled") !== "true");
-  const store = (v) => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch (e) {} };
+  // each prompt is cut to as many lines as keep its column level with the view beside it
+  const clamp = () => {
+    for (const row of root.querySelectorAll(".view-input")) {
+      const fig = row.querySelector(".view-result"), col = row.querySelector(".view-gemini"), text = row.querySelector(".prompt-text");
+      if (!fig || !col || !text || !row.offsetHeight) continue;
+      const set = (n) => { text.style.webkitLineClamp = n; text.style.lineClamp = n; };
+      set(1);
+      const beside = col.offsetTop === fig.offsetTop, lh = parseFloat(getComputedStyle(text).lineHeight) || 24;
+      set(beside ? Math.max(3, 1 + Math.floor((fig.offsetHeight - col.offsetHeight) / lh)) : 6);
+    }
+  };
+  // rows of images: as many to a row as fit, shared out so every row is as full as the last
+  const spread = () => {
+    for (const g of root.querySelectorAll(".grid")) {
+      const n = g.children.length, w = g.clientWidth; if (!n || !w || g.closest(".ref-meshy")) continue;
+      const small = g.classList.contains("small"), wide = g.classList.contains("wide"), ideas = g.classList.contains("pk-ideas");
+      const min = wide ? 320 : ideas ? 170 : small ? 130 : 210, least = wide ? 2 : small ? 5 : 3;
+      const gap = parseFloat(getComputedStyle(g).columnGap) || 14, most = Math.max(1, Math.floor((w + gap) / (min + gap)));
+      let cols;
+      if (n <= most) cols = Math.max(n, Math.min(least, most));
+      else {
+        // of the widths that fit, the one whose last row comes out fullest
+        const fill = (c) => (n % c === 0 ? 1 : (n % c) / c);
+        cols = [most, most - 1, Math.ceil(n / Math.ceil(n / most))].filter((c) => c >= 1).sort((p, q) => fill(q) - fill(p) || q - p)[0];
+      }
+      g.style.setProperty("--cols", cols);
+      // one shape for every image in the set, so each row is level: the middle of their own shapes
+      const rs = [...g.querySelectorAll(":scope > figure img")].filter((im) => im.naturalWidth).map((im) => im.naturalWidth / im.naturalHeight).sort((p, q) => p - q);
+      if (rs.length) g.style.setProperty("--ar", rs[Math.floor((rs.length - 1) / 2)].toFixed(4));
+    }
+  };
+  for (const im of root.querySelectorAll(".grid > figure img")) im.addEventListener("load", spread);
+  addEventListener("resize", spread); addEventListener("load", spread);
+  addEventListener("resize", clamp); addEventListener("load", clamp);
+  for (const im of root.querySelectorAll(".view-result img")) im.addEventListener("load", clamp);
   const bar = root.querySelector(".ja-top");
+  let mark = () => {};
   const select = (t, user) => {
     for (const x of tabs) {
       const on = x === t;
@@ -188,16 +232,28 @@
       const a = t.getBoundingClientRect(), b = strip.getBoundingClientRect();
       if (a.left < b.left) strip.scrollLeft -= b.left - a.left + 10; else if (a.right > b.right) strip.scrollLeft += a.right - b.right + 10;
     }
+    spread(); clamp(); mark();
     if (user) {
-      store(t.dataset.stage === cur ? "" : t.dataset.stage);
       const top = root.getBoundingClientRect().top + scrollY - (parseFloat(root.style.getPropertyValue("--ja-stick")) || 0);
       if (scrollY > top) scrollTo(0, top);
     }
   };
-  let saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-  const first = live.find((t) => t.dataset.stage === saved) || live.find((t) => t.dataset.stage === cur) || live[live.length - 1];
+  const first = live[0];
   if (first) select(first, false);
   for (const t of tabs) t.addEventListener("click", () => { if (live.includes(t)) select(t, true); });
+  // the pipeline again under the panels, so the next stage is one press away from the bottom too
+  const foot = document.createElement("div"); foot.className = "ja-bot";
+  foot.innerHTML = '<nav class="pipeline" aria-label="Pipeline stages, repeated"><div class="tabs"></div></nav>';
+  const again = new Map(), strip2 = foot.querySelector(".tabs");
+  live.forEach((t, i) => {
+    if (i) strip2.appendChild(root.querySelector(".ja-top .arrow").cloneNode(true));
+    const b = document.createElement("button"); b.type = "button"; b.className = "tab done"; b.textContent = t.firstChild.textContent.trim();
+    b.addEventListener("click", () => { select(t, true); t.focus({ preventScroll: true }); });
+    strip2.appendChild(b); again.set(t, b);
+  });
+  const main = root.querySelector(".ja-main"); if (main) main.after(foot);
+  mark = () => { for (const [t, b] of again) { const on = t.getAttribute("aria-selected") === "true"; b.classList.toggle("is-on", on); if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); } };
+  mark();
   root.querySelector("[role=tablist]").addEventListener("keydown", (ev) => {
     const i = live.indexOf(document.activeElement); if (i < 0) return;
     const n = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: live.length - 1 }[ev.key];
