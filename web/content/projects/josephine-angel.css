@@ -788,10 +788,30 @@ header.page-head{position:relative;z-index:1}
 .ja .pk-list b{color:#f3faf1;font-weight:600}
 .ja .pk-og{font-family:'Noto Sans Ogham',var(--mono);font-size:1.25em;white-space:nowrap}
 .ja .pk-ru{font-family:'Noto Sans Runic',var(--mono);font-size:1.25em;white-space:nowrap}
-.ja .pk-ideas figcaption b{display:block;color:#f3faf1;font-weight:600;margin-bottom:3px}
-.ja .pk-ideas{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
-.ja .pk-cols{display:grid;gap:0 36px;grid-template-columns:1fr}
-@media (min-width:820px){.ja .pk-cols{grid-template-columns:1fr 1fr}}
+.ja .pk-viewers{display:grid;gap:18px;grid-template-columns:1fr}
+.ja .pk-viewers figure{margin:0;min-width:0}
+.ja .pk-viewers model-viewer{width:calc(100% - 48px);height:min(64vh,620px)}
+.ja .pk-viewers figcaption{text-align:center;margin-top:8px}
+@media (min-width:980px){.ja .pk-viewers{grid-template-columns:1fr 1fr}}
+/* text beside its picture; .flip puts the picture first, so the sides alternate down the page */
+.ja .pk-split{display:grid;gap:18px 36px;grid-template-columns:1fr;align-items:center;margin-bottom:18px}
+.ja .pk-split .pk-list{margin-bottom:0}
+.ja .pk-one{grid-template-columns:1fr;margin:0}
+@media (min-width:820px){.ja .pk-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ja .pk-split.flip .pk-text{order:2}}
+/* specs fold away under their heading, so the pictures lead */
+.ja details.fold{margin:12px 0;border:1px solid var(--edge);border-radius:14px 8px 14px 8px;background:rgba(6,14,10,.55);padding:0 14px}
+.ja details.fold>summary{cursor:pointer;padding:11px 0;min-height:44px;font:600 15px/1.4 var(--serif);letter-spacing:.3px;color:var(--ja-acc)}
+.ja details.fold>summary:focus-visible{outline:3px solid var(--ja-focus);outline-offset:3px}
+.ja details.fold[open]{padding-bottom:14px}
+.ja details.fold table{margin:0}
+/* renders and close-ups are shown whole in their gallery, not cropped */
+.ja .gal.gal-whole .gal-open img{aspect-ratio:5/6;object-fit:contain;background:#26262b}
+/* the packaging galleries: sketches are wide drawings, shown whole */
+.ja .gal.pk-sketch .gal-track{--n:4}
+.ja .gal.pk-sketch .gal-open img{aspect-ratio:5/4;object-fit:contain;background:#d8d3c5}
+.ja .gal.pk-small .gal-track{--n:6}
+@media (max-width:900px){.ja .gal.pk-sketch .gal-track,.ja .gal.pk-small .gal-track{--n:3}}
+@media (max-width:560px){.ja .gal.pk-sketch .gal-track,.ja .gal.pk-small .gal-track{--n:2}}
 
 /* the header stone spans the page: the video beside the lit angel, the photos under them */
 .signage{display:block;max-width:1184px;margin:0 auto}

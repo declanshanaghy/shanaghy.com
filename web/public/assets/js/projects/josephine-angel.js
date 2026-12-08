@@ -36,12 +36,12 @@
     });
   }
 
-  // the printed angel's photos: the row pages five at a time, and a photo
-  // opens full size with the same previous and next
-  const track = document.querySelector(".gal-track"), gal = track && track.closest(".ja");
-  if (track) {
+  // every gallery (the printed angel's photos, the packaging pictures): the row pages a screenful
+  // at a time, and a picture opens full size with the same previous and next
+  document.querySelectorAll(".ja .gal").forEach((sec) => {
+    const track = sec.querySelector(".gal-track"), gal = sec.closest(".ja");
     const figs = [...track.children], links = figs.map((f) => f.querySelector(".gal-open"));
-    const prev = gal.querySelector(".gal-prev"), next = gal.querySelector(".gal-next"), page = gal.querySelector(".gal-page");
+    const prev = sec.querySelector(".gal-prev"), next = sec.querySelector(".gal-next"), page = sec.querySelector(".gal-page");
     const step = () => (figs[1] && figs[1].offsetLeft - figs[0].offsetLeft) || figs[0].offsetWidth || track.clientWidth || 1;
     const per = () => Math.max(1, Math.round(track.clientWidth / step()));
     const max = () => track.scrollWidth - track.clientWidth;
@@ -113,7 +113,7 @@
       track.scrollLeft = Math.floor(at / per()) * per() * step(); track.style.scrollBehavior = sb;
       setTimeout(() => links[at].focus({ preventScroll: true }), 0);
     });
-  }
+  });
 
   // the song is its video, in the header with YouTube's own controls: it always starts with the page,
   // with sound where the browser allows it; where sound is held back until a touch, it
