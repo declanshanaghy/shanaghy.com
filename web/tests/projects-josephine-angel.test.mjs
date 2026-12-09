@@ -50,7 +50,7 @@ test("the printed angel's gallery sits on the header stone under the video and o
   assert.equal(head.split('class="gal-track"').length - 1, 1, "one gallery on the header stone");
   assert.match(html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>")), /class="song-video"[\s\S]*class="gal-track"/, "on the header stone, under the video row");
   const links = [...head.matchAll(/class="gal-open" href="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(links.length, 23, "twenty-one photos, the animation and the clip");
+  assert.equal(links.length, 24, "twenty-one photos, the animation and the two clips");
   for (const l of links) assert.ok(existsSync(path.join(root, "public", l)), `${l} exists`);
   assert.match(html, /class="gal-prev"[\s\S]*class="gal-next"/, "previous and next under the row");
   assert.match(js, /showModal/, "a photo opens in a dialog");
