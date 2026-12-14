@@ -58,13 +58,16 @@ test("the gallery of the angels and their boxes sits on the header stone under t
   assert.match(js, /ArrowLeft[\s\S]*ArrowRight/, "arrow keys when open");
 });
 
-test("more than four pictures are always a gallery, and the packaging panel has its three", () => {
+test("more than four pictures are always a gallery, and the packaging panel has its four", () => {
   const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`);
   const panel = html.slice(html.indexOf('id="panel-packaging"'));
   for (const g of html.matchAll(/<div class="grid[^"]*">([\s\S]*?)<\/div>/g)) assert.ok(g[1].split("<figure").length - 1 <= 4, "a plain grid holds four pictures at most");
-  assert.equal(panel.split('class="gal-track"').length - 1, 3, "the box's pictures, the other caps and the first ideas");
+  assert.equal(panel.split('class="gal-track"').length - 1, 4, "the box's pictures, the other caps, the print plates and the first ideas");
   assert.equal(panel.split("<model-viewer").length - 1, 2, "the see-through and the solid box, side by side");
   assert.match(panel, /id="packaging-plating"[\s\S]*href="\/projects\/electroplater\/"[\s\S]*id="packaging-printing"/, "how the box is made for plating, with the way to the electroplater, and how it prints");
+  assert.equal(panel.split("packaging-plate-").length - 1, 16, "eight sliced plate previews in how it prints: four for the X1C, four for the A1 mini");
+  assert.match(panel, /id="packaging-plates"[\s\S]*?gal-track[^>]*>\s*<figure><a class="gal-open" href="[^"]*packaging-angel-resin\.jpg"/, "the angel in her resin print orientation leads the plates");
+  assert.equal(html.split("https://makerworld.com/en/models/3816438-josephine-angel-memorial-angel-lantern-box").length - 1, 2, "the print files on MakerWorld, linked from how it prints and from the trail");
   assert.match(js, /querySelectorAll\("\.ja \.gal"\)/, "every gallery is wired");
   const panels = html.slice(html.indexOf('id="panel-preview-2d"'), html.indexOf('id="panel-packaging"'));
   for (const tb of panels.matchAll(/<table/g)) assert.equal(panels.slice(0, tb.index).split("<details").length, panels.slice(0, tb.index).split("</details>").length + 1, "every spec table sits in a fold");
