@@ -162,7 +162,16 @@
       const hail = setInterval(() => { if (heard) clearInterval(hail); else post({ event: "listening", id: 1, channel: "widget" }); }, 250);
     });
     frame.src = frame.dataset.src + "&origin=" + encodeURIComponent(location.origin);
-    const flick = song.querySelector(".song-flicker"); if (flick) { flick.muted = true; flick.play().catch(() => {}); }
+    const flick = song.querySelector(".song-flicker");
+    if (flick) {
+      flick.muted = true; flick.play().catch(() => {});
+      // the unboxing plays through once, then the lit angel takes its place and flickers until the page is reloaded
+      flick.addEventListener("ended", () => {
+        const next = flick.dataset.then; if (!next) return;
+        delete flick.dataset.then; flick.removeAttribute("poster"); flick.setAttribute("aria-label", flick.dataset.thenLabel || "");
+        flick.loop = true; flick.src = next; flick.play().catch(() => {});
+      });
+    }
     let woke = null;
     const go = (ev) => {
       removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true);

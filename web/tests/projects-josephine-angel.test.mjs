@@ -44,13 +44,13 @@ test("the page script wires tabs, viewers and the sticky offset", () => {
   assert.match(js, /ja-bot[\s\S]*Pipeline stages, repeated/, "the pipeline is repeated under the panels");
 });
 
-test("the printed angel's gallery sits on the header stone under the video and opens full size", () => {
+test("the gallery of the angels and their boxes sits on the header stone under the video and opens full size", () => {
   const html = read(`content/projects/${SLUG}.html`), js = read(`public/assets/js/projects/${SLUG}.js`);
   const head = html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>"));
   assert.equal(head.split('class="gal-track"').length - 1, 1, "one gallery on the header stone");
   assert.match(html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>")), /class="song-video"[\s\S]*class="gal-track"/, "on the header stone, under the video row");
   const links = [...head.matchAll(/class="gal-open" href="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(links.length, 24, "twenty-one photos, the animation and the two clips");
+  assert.equal(links.length, 56, "thirty-two photos, seventeen design pictures, the four animations and the three clips");
   for (const l of links) assert.ok(existsSync(path.join(root, "public", l)), `${l} exists`);
   assert.match(html, /class="gal-prev"[\s\S]*class="gal-next"/, "previous and next under the row");
   assert.match(js, /showModal/, "a photo opens in a dialog");
@@ -64,6 +64,7 @@ test("more than four pictures are always a gallery, and the packaging panel has 
   for (const g of html.matchAll(/<div class="grid[^"]*">([\s\S]*?)<\/div>/g)) assert.ok(g[1].split("<figure").length - 1 <= 4, "a plain grid holds four pictures at most");
   assert.equal(panel.split('class="gal-track"').length - 1, 3, "the box's pictures, the other caps and the first ideas");
   assert.equal(panel.split("<model-viewer").length - 1, 2, "the see-through and the solid box, side by side");
+  assert.match(panel, /id="packaging-plating"[\s\S]*href="\/projects\/electroplater\/"[\s\S]*id="packaging-printing"/, "how the box is made for plating, with the way to the electroplater, and how it prints");
   assert.match(js, /querySelectorAll\("\.ja \.gal"\)/, "every gallery is wired");
   const panels = html.slice(html.indexOf('id="panel-preview-2d"'), html.indexOf('id="panel-packaging"'));
   for (const tb of panels.matchAll(/<table/g)) assert.equal(panels.slice(0, tb.index).split("<details").length, panels.slice(0, tb.index).split("</details>").length + 1, "every spec table sits in a fold");
@@ -79,7 +80,8 @@ test("the song is its video, on the header stone under the title and subtitle, w
   assert.ok(!/controls=0/.test(html), "the player keeps its controls");
   const head = html.slice(html.indexOf('<header class="page-head">'), html.indexOf("</header>"));
   assert.match(head, /<h1>Josephine Angel<\/h1>[\s\S]*class="ph-grove"[\s\S]*class="song-line"[\s\S]*class="song-video"/, "on the stone under the title and subtitle, the sung line under the subtitle");
-  assert.match(head, /class="song-video"[\s\S]*<video class="song-flicker"[^>]*autoplay muted loop playsinline/, "the lit angel flickers silently to the video's right");
+  assert.match(head, /class="song-video"[\s\S]*<video class="song-flicker"[^>]*copper-unboxing\.mp4[^>]*autoplay muted playsinline[^>]*data-then="[^"]*printed-flicker\.mp4"/, "the unboxing plays silently, once, to the video's right");
+  assert.match(js, /addEventListener\("ended"[\s\S]*dataset\.then[\s\S]*loop = true/, "then the lit angel flickers in its place until the page is reloaded");
   assert.ok(!/position:fixed/.test(css.slice(css.indexOf("/* the song"))), "in the page's flow, not pinned");
   assert.match(js, /unMute[\s\S]*playVideo/, "starts on load with sound where allowed");
   assert.match(html, /Tap to enable sound/, "and silent, saying so, where sound is held back");
