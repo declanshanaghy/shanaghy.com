@@ -810,12 +810,19 @@ header.page-head{position:relative;z-index:1}
 .ja .gal.pk-sketch .gal-track{--n:4}
 .ja .gal.pk-sketch .gal-open img{aspect-ratio:5/4;object-fit:contain;background:#d8d3c5}
 .ja .gal.pk-small .gal-track{--n:6}
-/* how it prints: a three by three wall of square tiles, sized so the whole wall fits the window */
-.ja .gal.pk-plates .gal-track{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr));--gap:10px;
-  overflow:visible;scroll-snap-type:none;width:min(100%,max(300px,calc(100vh - 250px)));width:min(100%,max(300px,calc(100dvh - 250px)));margin-inline:auto}
+/* how it prints: a wall of ten square tiles, five across and two down (the angel and the X1C's plates over the A1 mini's),
+   sized so the whole wall fits the window; on a narrow screen three across, the angel alone in the middle of the first row */
+.ja .gal.pk-plates .gal-track{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(5,minmax(0,1fr));--gap:10px;
+  overflow:visible;scroll-snap-type:none;width:min(100%,max(520px,calc((100vh - 330px)*2.5)));width:min(100%,max(520px,calc((100dvh - 330px)*2.5)));margin-inline:auto}
 .ja .gal.pk-plates .gal-open img{aspect-ratio:1;object-fit:contain;background:#26262b}
 .ja .gal.pk-plates figcaption{font-size:12px;padding:5px 4px 7px}
+.ja .gal.pk-plates .gal-kick{letter-spacing:1.5px}
 .ja .gal.pk-plates .gal-nav{display:none}
+@media (max-width:760px){
+  .ja .gal.pk-plates .gal-track{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,max(300px,calc((100vh - 400px)*.75)));width:min(100%,max(300px,calc((100dvh - 400px)*.75)))}
+  .ja .gal.pk-plates .gal-track>figure:first-child{grid-column:2}
+  .ja .gal.pk-plates .gal-track>figure:nth-child(2){grid-column:1}
+}
 @media (max-width:900px){.ja .gal.pk-sketch .gal-track,.ja .gal.pk-small .gal-track{--n:3}}
 @media (max-width:560px){.ja .gal.pk-sketch .gal-track,.ja .gal.pk-small .gal-track{--n:2}}
 

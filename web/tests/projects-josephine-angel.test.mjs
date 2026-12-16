@@ -65,12 +65,44 @@ test("more than four pictures are always a gallery, and the packaging panel has 
   assert.equal(panel.split('class="gal-track"').length - 1, 4, "the box's pictures, the other caps, the print plates and the first ideas");
   assert.equal(panel.split("<model-viewer").length - 1, 2, "the see-through and the solid box, side by side");
   assert.match(panel, /id="packaging-plating"[\s\S]*href="\/projects\/electroplater\/"[\s\S]*id="packaging-printing"/, "how the box is made for plating, with the way to the electroplater, and how it prints");
-  assert.equal(panel.split("packaging-plate-").length - 1, 16, "eight sliced plate previews in how it prints: four for the X1C, four for the A1 mini");
+  assert.equal(panel.split("packaging-plate-x1c-").length - 1, 8, "four sliced plate previews for the X1C in how it prints");
+  assert.equal(panel.split("packaging-plate-a1-mini-").length - 1, 10, "and five for the A1 mini");
+  const plates = panel.slice(panel.indexOf('id="packaging-plates"'), panel.indexOf("</section>", panel.indexOf('id="packaging-plates"')));
+  assert.equal(plates.split("<figure>").length - 1, 10, "the plates wall holds the angel and the nine plates");
+  assert.match(plates, /X1C · plate 2<\/span>Copper top and weight basket[\s\S]*A1 mini · plate 3<\/span>Copper top[\s\S]*A1 mini · plate 5<\/span>Labels/, "captioned as the projects name their plates");
+  assert.match(plates, /<details class="fold"><summary>Plates: time and filament, as sliced<\/summary>[\s\S]*5 h 11 m[\s\S]*1 h 21 m/, "each plate's time and filament fold away under the wall");
   assert.match(panel, /id="packaging-plates"[\s\S]*?gal-track[^>]*>\s*<figure><a class="gal-open" href="[^"]*packaging-angel-resin\.jpg"/, "the angel in her resin print orientation leads the plates");
   assert.equal(html.split("https://makerworld.com/en/models/3816438-josephine-angel-memorial-angel-lantern-box").length - 1, 2, "the print files on MakerWorld, linked from how it prints and from the trail");
   assert.match(js, /querySelectorAll\("\.ja \.gal"\)/, "every gallery is wired");
   const panels = html.slice(html.indexOf('id="panel-preview-2d"'), html.indexOf('id="panel-packaging"'));
   for (const tb of panels.matchAll(/<table/g)) assert.equal(panels.slice(0, tb.index).split("<details").length, panels.slice(0, tb.index).split("</details>").length + 1, "every spec table sits in a fold");
+});
+
+test("the packaging panel describes the box as it prints: one bottom, two tops, and ends on the build time", () => {
+  const html = read(`content/projects/${SLUG}.html`), css = read(`content/projects/${SLUG}.css`);
+  const panel = html.slice(html.indexOf('id="panel-packaging"'), html.indexOf("</main>"));
+  assert.match(panel, /One bottom, two tops:[\s\S]*0\.075 mm a side smaller[\s\S]*0\.2 mm a side larger/, "the plastic top wedges on, the copper top has room for copper");
+  assert.match(panel, /<code>v40<\/code>[\s\S]*<code>pv40<\/code>[\s\S]*<code>ev40<\/code>/, "the three parts' marks");
+  assert.ok(!/0\.4 mm narrower than the top|a mark for the front|clip window/.test(panel), "nothing of a single-top box is left");
+  assert.match(panel, /5% gyroid[\s\S]*100% rectilinear[\s\S]*slim tree[\s\S]*No prime tower/, "how the projects are sliced");
+  const sections = [...panel.matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(sections.at(-1), "packaging-time", "the build time is the panel's last section");
+  const time = panel.slice(panel.indexOf('id="packaging-time"'));
+  assert.match(time, /<h2>Build time<\/h2>\s*<details class="fold"><summary>[^<]+<\/summary>\s*<table>/, "its table folds away, closed, like the other specs");
+  assert.ok(!/<details[^>]*\sopen/.test(time), "closed until opened");
+  for (const n of ["24.9 h", "35.5 h", "86.0 h", "72.3 h", "29.3 h", "6 h 21 m"]) assert.ok(time.includes(n), `${n} is in the build time table`);
+  assert.match(time, /session logs[\s\S]*usage counters[\s\S]*Bench time[\s\S]*not counted/, "where the hours come from, and what they leave out");
+  assert.match(css, /\.ja \.gal\.pk-plates \.gal-track\{[^}]*grid-template-columns:repeat\(5,/, "the plates wall is five tiles across, two down");
+});
+
+test("the angel's tabs carry the final build's numbers", () => {
+  const html = read(`content/projects/${SLUG}.html`);
+  const report = html.slice(html.indexOf('<section id="report">'), html.indexOf('id="panel-packaging"'));
+  assert.match(report, /Triangles<\/th><td class="num">780,000/, "the final mesh's triangles");
+  assert.equal(report.split("<details class=\"fold\">").length - 1, 4, "summary, checks, walls and outputs");
+  const hollow = html.slice(html.indexOf('id="panel-preview-hollow"'), html.indexOf('id="panel-final"'));
+  assert.match(hollow, /<th>Vents<\/th><td class="num">none/, "the final shell has no vents");
+  assert.ok(!/hollow-vents-/.test(html), "and no pictures of any");
 });
 
 test("the song is its video, on the header stone under the title and subtitle, with the player's own controls", () => {
