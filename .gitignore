@@ -8,3 +8,4 @@ infrastructure/k8s/agents
 # local tool output and scratch: agent logs, session exports, plans (tmp/), gh CLI state (.local/)
 tmp/
 .local/
+.env
