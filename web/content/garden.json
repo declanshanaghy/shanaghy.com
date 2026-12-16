@@ -93,7 +93,28 @@
       "kin": [
         "moinin",
         "mossy",
-        "na-seanchai"
+        "na-seanchai",
+        "silly-connolly"
+      ]
+    },
+    {
+      "name": "Silly Connolly",
+      "href": "/profiles/silly-connolly/",
+      "icon": "/assets/icons/overlay/silly-connolly.webp",
+      "epithet": "the hearth's teller · the house's news in Glasgow patter",
+      "marks": "hearth · the announcements · the peat fire",
+      "bio": "When the house has something to say, the hearthkeeper asks him for a line: a Glaswegian storyteller with a shipyard welder's past, inspired by the comedian Billy Connolly, the Big Yin, an homage and not the man. The washing's done, a printer wants a look, the back door's open, the dog needs out; he makes a quip of it, a cloned Glaswegian voice reads it out on the house speakers. His mind runs on hal-9005, chosen blind by the household. At the peat fire, mid-story.",
+      "x": 722,
+      "y": 428,
+      "size": 30,
+      "label": [
+        "Silly Connolly · the hearth's teller",
+        722,
+        392
+      ],
+      "kin": [
+        "home-assistant-lan",
+        "hal-9005"
       ]
     },
     {
@@ -178,7 +199,8 @@
       "kin": [
         "hal-9004",
         "cork",
-        "mossy"
+        "mossy",
+        "silly-connolly"
       ]
     },
     {

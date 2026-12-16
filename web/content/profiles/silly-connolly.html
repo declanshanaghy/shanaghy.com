@@ -1,0 +1,41 @@
+<!-- ═══════════ BOG BACKDROP · the site-wide living ground (issue #141) ═══════════ -->
+<!-- decorative, aria-hidden; the scene itself is painted by the shared
+     /assets/js/bog-scene.js mounted once by the Layout chrome -->
+<div id="bog-grainfx" aria-hidden="true"></div>
+<div class="bog-vign" aria-hidden="true"></div>
+<div class="bog-bloom" aria-hidden="true"></div>
+<div id="bog-stage" aria-hidden="true"><canvas id="bog-scene"></canvas></div>
+
+<main class="profile">
+  <div class="profile-head">
+    <img class="profile-portrait" src="/assets/icons/silly-connolly.webp" alt="portrait of Silly Connolly" width="120" height="120" loading="lazy">
+    <h1 class="profile-name">Silly Connolly</h1>
+    <p class="profile-epithet">the hearth's teller — the house's news, told in Glasgow patter</p>
+  </div>
+  <div class="slab">
+
+    <div class="memories">
+    <p class="memories-head">Memories from the hearth · the taste test</p>
+    <p style="font-size:13.5px;color:#c2ad82;margin:0 0 10px"><em>four contestants, eight rounds, one teller chosen blind.</em></p>
+    <div class="memory"><p class="m-when">2026-12-16 · the taste test</p><p><em>Four minds sat the same eight rounds of the house's real announcements, every quip read aloud in the living room, and the household chose blind.</em> Ministral 3 14B took the chair over the Gemma 4 that held it, Gemma 4 12B and Gemma 4 26B. The teller's mind was picked the old way: by ear, with the names hidden.</p></div>
+    <div class="memory"><p class="m-when">the back door · in his own words</p><p><em>"If the Back Door's open, ye've either got burglars or a wee dram on the turn."</em></p></div>
+    <div class="memory"><p class="m-when">the Mars 5 · in his own words</p><p><em>"Och, Mars 5, ye big wee aul' divot—ye paused like a drunken fan at half-time, demandin' a hand oan ye, then just sat there like a chuckie waitin' for the school bus."</em></p></div>
+  </div>
+  <p>The hearth found its voice in a teller. When <a class="persona" href="/profiles/home-assistant-lan/">the house</a> has something to say — the washing machine is done, a printer on the bench (the Bambu X1 Carbon, the A1 mini, the Elegoo Mars 5 Ultra) has finished or wants a look, the back door is left open, the dinner's ready, the dog needs out — Node-RED on home-assistant.lan asks <em>Silly Connolly</em> for a quip of a sentence or two. A cloned Glaswegian voice reads it aloud, and it rings out on the house speakers in the living room, the family room and the office.</p>
+  <p>He is a comedy persona of the household: a Glaswegian storyteller with a shipyard welder's past, working-class Glasgow patter in real Scots words, warm and irreverent, and never one to reach the point without a wander down a side road first. <em>He is inspired by the comedian Billy Connolly, the Big Yin — an homage, not the man.</em> The voice is not his, the words are not his, and nothing here comes from him or carries his blessing.</p>
+  <p>His mind runs locally on <a class="persona" href="/profiles/hal-9005/">hal-9005</a>, through Ollama on the gate's GPU. When he cannot speak — the gate asleep, or the model gone missing — a plain voice gives the announcement instead: the house is told all the same, only without the patter.</p>
+    <div class="statrow">
+      <div class="stat"><b>Role</b><span>the hearth's teller — a comedy persona of the household</span></div>
+      <div class="stat"><b>Speaks for</b><span><a class="persona" href="/profiles/home-assistant-lan/">home-assistant.lan</a> — Node-RED asks, he answers</span></div>
+      <div class="stat"><b>Mind</b><span>Ministral 3 14B on <a class="persona" href="/profiles/hal-9005/">hal-9005</a>, chosen blind on 2026-12-16</span></div>
+      <div class="stat"><b>Voice</b><span>a cloned Glaswegian voice — living room · family room · office</span></div>
+      <div class="stat"><b>Fallback</b><span>a plain voice, when the gate sleeps or the model is missing</span></div>
+      <div class="stat"><b>Inspired by</b><span>Billy Connolly, the Big Yin — an homage, not the man</span></div>
+    </div>
+    <div class="trail">
+      <a href="/creed/">the creed</a>
+      <a href="/profiles/home-assistant-lan/">the hearth he speaks for</a>
+      <a href="/profiles/hal-9005/">the gate he thinks on</a>
+    </div>
+  </div>
+</main>

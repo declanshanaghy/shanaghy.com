@@ -385,6 +385,7 @@ flowchart LR
         stones["wall-stones"]
         cloudkey["cloud-key"]
         thestranger["the-stranger"]
+        silly["Silly Connolly"]
     end
     subgraph bogG["the passed ground"]
         carlow["carlow"]
@@ -432,6 +433,8 @@ flowchart LR
     homeassistantlan <--> daykeeper
     homeassistantlan <--> unifi
     homeassistantlan <--> zigbee
+    homeassistantlan <--> silly
+    silly <-->|"the teller thinks on the gate"| hal9005
     doorbell --> heimdall
     unifi --> heimdall
     unifi --> mossy2
@@ -513,7 +516,7 @@ the `#large` wrapper is hidden by CSS and the `#compact` wrapper appears,
 delivering the full v3 contract — a linear-scaling SVG scene (the whole
 900×480 painting, never cropped), invisible 48px hit-target layer, two-tap
 AIM interaction (first tap names the soul; second tap opens the bottom
-sheet), Soul Roll (a horizontal chip strip of all 20 souls in three groups),
+sheet), Soul Roll (a horizontal chip strip of all 21 souls in three groups),
 compact keeper cards, path-sheet (all seven paths), bottom sheet (HALF
 detail + "the full telling →"), and optional pinch-zoom (1×–4×,
 spring-back). Every compact rule lives inside `@media (max-width:1024px)`;
