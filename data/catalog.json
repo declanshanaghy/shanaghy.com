@@ -29,7 +29,7 @@
           "stargazers_count": 0
         },
         {
-          "description": "Claude Code mod: per-session todo backlog that execs titles into subagents / Workflow trees, with a browsable command-and-control pane",
+          "description": "Claude Code mod: per-repo todo backlog shared by every session; exec grills you on a title, then runs it as subagents / Workflow trees in worktrees, with a browsable pane",
           "html_url": "https://github.com/declanshanaghy/claude-todo",
           "language": "TypeScript",
           "name": "claude-todo",

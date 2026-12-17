@@ -37,17 +37,107 @@
   <!-- ═══════════ WHAT IT IS ═══════════ -->
   <div class="plaque-head"><div class="pla-roundel">ᚐ</div><div class="pla-text"><p class="over">The Plain Facts, Carved</p><h2>What It Is</h2></div><span class="pla-rune">ᚐ</span></div>
   <div class="slab">
-    A Claude Code mod: a per-session todo backlog. Each session keeps its own list of what is owed, and every title in it can be exec'd out as a subagent — or folded into a Workflow tree — so the work is dispatched, not merely noted.
+    <p>A todo backlog for Claude Code, kept beside the chat in a pane of its own. There is one list per git repo (or one for the home directory, outside a repo), and every session opened there shares it: the tally is cut once, on the one stone, and every hand that comes to the ford reads the same marks.</p>
+    <p>You add a bare title, nothing more; adding costs nothing and asks nothing. Running it is what turns the title into work: Claude grills you on what it needs, then sends it out as subagent work, each in its own git worktree, and it comes home as one commit on your base branch.</p>
+    <p>It exists because a list that only stares back is a nag at the door, while a backlog that sends its titles out to do the work is a host on the move: the difference between a ledger and a war-band.</p>
+  </div>
 
-    It is written in TypeScript, riding Claude Code's mod layer. The backlog is the order of battle; the command-and-control pane is the hill it is watched from: browsable, live, every dispatched runner and every return in one place.
+  <!-- ═══════════ INSTALL ═══════════ -->
+  <div class="plaque-head"><div class="pla-roundel">ᚁ</div><div class="pla-text"><p class="over">Raising the Stone</p><h2>Install</h2></div><span class="pla-rune">ᚁ</span></div>
+  <div class="slab">
+    <p>Two lines at the Claude Code prompt, and the stone stands in every repo you open:</p>
+    <pre class="cmd"><code><span class="ln">/plugin marketplace add declanshanaghy/<wbr>claude-todo</span><span class="ln">/plugin install todo@claude-todo</span></code></pre>
+    <p>The pane opens on the right at the next session start; <code>/todo show</code> calls it up whenever it is closed. The settings form for every machine, the full list of <code>/todo</code> commands and the troubleshooting notes are in the <a href="https://github.com/declanshanaghy/claude-todo#readme" target="_blank" rel="noopener noreferrer">repo's README</a>.</p>
+  </div>
 
-    It exists because a todo list that only stares back is a nag at the door, while a backlog that sends its titles out to do the work is a host on the move — the difference between a ledger and a war-band.
+  <!-- ═══════════ HOW A TODO RUNS ═══════════ -->
+  <div class="plaque-head"><div class="pla-roundel">ᚃ</div><div class="pla-text"><p class="over">From Title to Landed Commit</p><h2>How a Todo Runs</h2></div><span class="pla-rune">ᚃ</span></div>
+  <div class="slab">
+    <p>No champion is sent out from the hill without his orders spoken plainly first. So a todo runs in five steps, and the first is a questioning:</p>
+    <ol class="steps">
+      <li><b>Exec.</b> Press <span class="chip" style="--c:#55f155">▶</span> <b>Exec</b> (or type <code>/todo exec 1</code>). Claude runs the <code>grill-me</code> interview on your title as you typed it: it looks up every fact it can, asks only the decisions that are yours, and keeps asking until nothing is left open. Say <q>move on</q> or <q>finished grilling</q> to end it at any point; every open question then takes the option Claude recommends, and it lists those defaults. Your final confirmation is the go-ahead.</li>
+      <li><b>The model.</b> Claude judges how big the work is and picks the cheapest model likely to get it right first time, from haiku for mechanical edits up to fable for the hardest long runs. A close call goes up a step, since a failed run costs more. It tells you the choice in one line; name a model and that one is used.</li>
+      <li><b>The war-band.</b> Simple work goes to one background Agent. Multi-step work is planned with you first: an execution tree of waves and writers, which you approve, then run as a Workflow of several agents.</li>
+      <li><b>Its own ground.</b> Every todo works in its own git worktree, on its own branch, never in your checkout, and commits as it goes.</li>
+      <li><b>Landing.</b> It lands only after the project's own checks pass: squashed to one commit, rebased onto the latest base branch, checked again, then pushed. Never force-pushed. Work that is finished but can't land for a reason outside it (files awaiting your review, a refused push) is marked <span class="mark" style="color:#f155a3">⊘</span> blocked, not failed, and keeps its branch for <span class="chip" style="--c:#55f155">⇡</span> <b>Land</b>.</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════ FIRE ═══════════ -->
+  <div class="plaque-head"><div class="pla-roundel">ᚂ</div><div class="pla-text"><p class="over">The Beacon on the Hill</p><h2>🔥 Fire</h2></div><span class="pla-rune">ᚂ</span></div>
+  <div class="slab">
+    <p>When the fire was lit on the hill of Uisneach, every hearth in the land knew what came next. <span class="chip" style="--c:#55f155">🔥</span> <b>Fire</b> in the pane's header (or <code>/todo fire</code>) is that beacon for the backlog:</p>
+    <ul class="steps">
+      <li>A read-only agent reads the backlog and the repo and picks the best todo to do now: what matters most, what others wait on, what is ready to start. Then any others that can run alongside it without touching the same files.</li>
+      <li>You see the picks and why. Then you're grilled on each in turn, the same interview as ▶ Exec; say <q>move on</q> and that one launches in the background while the next one's questions begin. The work runs side by side, but the questions never mix.</li>
+      <li>While nothing is pending, or the running agents fill the cap, Fire is drawn dimmed: it stays in its place, and a press only says why.</li>
+    </ul>
+  </div>
+
+  <!-- ═══════════ THE PANE ═══════════ -->
+  <div class="plaque-head"><div class="pla-roundel">ᚄ</div><div class="pla-text"><p class="over">The Hill It Is Watched From</p><h2>The Pane</h2></div><span class="pla-rune">ᚄ</span></div>
+  <div class="slab">
+    <p>Every todo is one line, its status mark at the right edge, so a glance down the stone reads the whole field. Open a line for its prompt and buttons, again for its subtasks, again for one agent's latest calls; <span class="chip" style="--c:#55f1f1">☰</span> <b>Details</b> reads everything an agent wrote and every tool call it made.</p>
+    <div class="stills">
+      <figure><img src="/assets/projects/claude-todo/pane-views.webp" alt="The pane header: a count per status, the Fire chip, the add input, and one line per todo, each ending in its status mark" width="360" height="347" loading="lazy"><figcaption>The backlog at a glance: one line per todo, its mark at the right edge, a count per status in the header.</figcaption></figure>
+      <figure><img src="/assets/projects/claude-todo/pane-exec.webp" alt="A pending todo opened one level, the focus ring on its Exec chip, beside Rename, Delete and Details" width="360" height="167" loading="lazy"><figcaption>A bare title waits. The ring on ▶ Exec, and its hint names what the chip does.</figcaption></figure>
+      <figure><img src="/assets/projects/claude-todo/pane-drill.webp" alt="A running Workflow opened down to its subtasks, grouped by wave, with one subtask showing its last tool calls" width="360" height="503" loading="lazy"><figcaption>A Workflow at work: subtasks by wave, worktree writers marked, one opened to its latest calls.</figcaption></figure>
+      <figure><img src="/assets/projects/claude-todo/pane-stopped.webp" alt="A stopped todo with its one row of chips: Resume, Exec, Restart, Leave, Delete and Details" width="360" height="185" loading="lazy"><figcaption>After ■ Stop the todo stays, and one row asks what next.</figcaption></figure>
+      <figure><img src="/assets/projects/claude-todo/pane-land.webp" alt="A blocked todo naming what holds up its landing, with Land, Delete and Details" width="360" height="188" loading="lazy"><figcaption>⊘ Blocked: the work is done and checked, the row names what holds up its landing, and ⇡ Land retries it.</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="demo">
+    <p class="demo-try">The pane, live: click in and try it. <kbd>Tab</kbd> and the arrows walk the focus ring, <kbd>Enter</kbd> presses, <kbd>Esc</kbd> hands the keys back to the prompt. A simulation: nothing here touches a repo.</p>
+    <iframe class="demo-frame" name="todo-mockup" title="Interactive mockup of the claude-todo pane beside a Claude Code chat" data-src="/assets/projects/claude-todo/mockup.html#m3-embed" loading="lazy"></iframe>
+    <p class="demo-scenes">Scenes: <a href="/assets/projects/claude-todo/mockup.html#m1-embed" target="todo-mockup">Add</a> <a href="/assets/projects/claude-todo/mockup.html#m2-embed" target="todo-mockup">Exec</a> <a href="/assets/projects/claude-todo/mockup.html#m3-embed" target="todo-mockup">Drill down</a> <a href="/assets/projects/claude-todo/mockup.html#m4-embed" target="todo-mockup">Pause</a> <a href="/assets/projects/claude-todo/mockup.html#m5-embed" target="todo-mockup">Stop</a> <a href="/assets/projects/claude-todo/mockup.html#m6-embed" target="todo-mockup">Delete</a> <a href="/assets/projects/claude-todo/mockup.html#m7-embed" target="todo-mockup">Views</a> <a href="/assets/projects/claude-todo/mockup.html#m8-embed" target="todo-mockup">Land</a></p>
+  </div>
+
+  <div class="plaque-head"><div class="pla-roundel">ᚅ</div><div class="pla-text"><p class="over">The Pane's Buttons</p><h2>What Each Chip Does</h2></div><span class="pla-rune">ᚅ</span></div>
+  <div class="slab">
+    <p>A chip draws only its symbol, filled with the colour of the status it moves the todo to; hover it for its word. A todo shows only the chips that act in its state, all on one row. Every chip on a todo's row is also a <code>/todo</code> verb of its own name, as in <code>/todo pause 3</code>.</p>
+    <table class="legend">
+      <tbody>
+      <tr><td><span class="chip" style="--c:#55f155">▶</span></td><th scope="row">Exec</th><td>grill you on what it needs, then run it</td></tr>
+      <tr><td><span class="chip" style="--c:#55f155">🔥</span></td><th scope="row">Fire</th><td>have an agent pick what to run next, then grill you on each</td></tr>
+      <tr><td><span class="chip" style="--c:#55f155">⏵</span></td><th scope="row">Resume</th><td>pick its run up where it left off</td></tr>
+      <tr><td><span class="chip" style="--c:#55f155">⇡</span></td><th scope="row">Land</th><td>retry landing its finished branch (only on a ⊘ blocked todo)</td></tr>
+      <tr><td><span class="chip" style="--c:#55a3f1">↻</span></td><th scope="row">Restart</th><td>run it again with the same prompt</td></tr>
+      <tr><td><span class="chip" style="--c:#f1f155">⏸</span></td><th scope="row">Pause</th><td>halt it, keeping its run to resume</td></tr>
+      <tr><td><span class="chip" style="--c:#ff0000">■</span></td><th scope="row">Stop</th><td>execution halts; the todo is kept (asks first)</td></tr>
+      <tr><td><span class="chip" style="--c:#ff0000">⇄</span></td><th scope="row">Takeover</th><td>mark a todo held by another session stopped here; its run there isn't stopped (asks first)</td></tr>
+      <tr><td><span class="chip" style="--c:#f1556f">✕</span></td><th scope="row">Delete</th><td>remove the todo for good; a branch its run left stays (asks first)</td></tr>
+      <tr><td><span class="chip" style="--c:#a3f155">✎</span></td><th scope="row">Rename</th><td>give the todo a new title</td></tr>
+      <tr><td><span class="chip" style="--c:#55f1f1">☰</span></td><th scope="row">Details</th><td>browse its prompt, subtasks and every tool call</td></tr>
+      <tr><td><span class="chip" style="--c:#f155f1">↺</span></td><th scope="row">Reset</th><td>take it back from the chat</td></tr>
+      <tr><td><span class="chip" style="--c:#f155f1">✓</span></td><th scope="row">Leave</th><td>fold it away as it is</td></tr>
+      <tr><td><span class="chip" style="--c:#f155f1">↩</span></td><th scope="row">Keep · Cancel · Back</th><td>leave it as it is</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="plaque-head"><div class="pla-roundel">ᚆ</div><div class="pla-text"><p class="over">The Marks on the Tally</p><h2>The Statuses</h2></div><span class="pla-rune">ᚆ</span></div>
+  <div class="slab">
+    <p>Nine marks, each its own colour, the same in the rows, the header counts and the status line. The header's counts double as the view: press one to show or hide its todos.</p>
+    <table class="legend">
+      <tbody>
+      <tr><td><span class="mark" style="color:#8b919c">●</span></td><th scope="row" style="color:#8b919c">pending</th><td>Ready to run: a bare title, waiting on ▶ Exec</td></tr>
+      <tr><td><span class="mark" style="color:#55a3f1">✎</span></td><th scope="row" style="color:#55a3f1">drafting</th><td>In the chat: Claude is grilling you on what it needs</td></tr>
+      <tr><td><span class="mark" style="color:#55f1a3">◇</span></td><th scope="row" style="color:#55f1a3">planning</th><td>Multi-step: the plan and its execution tree, for your approval</td></tr>
+      <tr><td><span class="mark" style="color:#55f155">▶</span></td><th scope="row" style="color:#55f155">running</th><td>An Agent or a Workflow is at work (the row spins Claude's spinner)</td></tr>
+      <tr><td><span class="mark" style="color:#f1f155">⏸</span></td><th scope="row" style="color:#f1f155">paused</th><td>Halted with its run kept, so ⏵ Resume picks up where it was</td></tr>
+      <tr><td><span class="mark" style="color:#ff0000">■</span></td><th scope="row" style="color:#ff0000">stopped</th><td>Halted; its worktree and branch are kept</td></tr>
+      <tr><td><span class="mark" style="color:#f1a355">✗</span></td><th scope="row" style="color:#f1a355">failed</th><td>The work itself failed, or its checks can't pass; its branch is kept</td></tr>
+      <tr><td><span class="mark" style="color:#f155a3">⊘</span></td><th scope="row" style="color:#f155a3">blocked</th><td>Finished and checked, but landing is held up outside it; ⇡ Land retries</td></tr>
+      <tr><td><span class="mark" style="color:#a355f1">✓</span></td><th scope="row" style="color:#a355f1">done</th><td>Landed on the base branch as one commit</td></tr>
+      </tbody>
+    </table>
   </div>
 
   <!-- ═══════════ THE BUILD STORY ═══════════ -->
   <div class="plaque-head"><div class="pla-roundel">ᚏ</div><div class="pla-text"><p class="over">Told in the Seanchaí Tradition</p><h2>The Build Story</h2></div><span class="pla-rune">ᚏ</span></div>
   <div class="slab">
-    <p><a class="persona" href="/profiles/fionn/"><span class="drop">F</span>ionn</a> mac Cumhaill sent his orders by <a href="/creed/#two-tongues">ogham</a> — the strongest words cut along the edge of a withe and carried to whatever hero stood nearest his own ford, each champion reading his own and rising to his own work while the host looked on from the hill. A backlog that merely lists is a nag at the door; a backlog that dispatches is a king on the move. So the mod was made in that older spirit: every title in the session's backlog is cut as an order and exec'd out as its own subagent, or hung in a Workflow tree where the orders descend in lines that can be traced. From the command-and-control pane the whole field is visible — every runner sent, every contest seated, every return logged to its row. The Norse would recognize the arrangement: their Allfather sent two ravens out each morning and expected both back by night with the news, and the ravens here come home more punctually than that. The moss grows along the ledger where the names are written.</p>
+    <p><a class="persona" href="/profiles/fionn/"><span class="drop">F</span>ionn</a> mac Cumhaill sent his orders by <a href="/creed/#two-tongues">ogham</a>: the strongest words cut along the edge of a withe and carried to whatever hero stood nearest his own ford, each champion reading his own and rising to his own work while the host looked on from the hill. But no hero of the Fianna went out on a half-spoken order; he stood first before the chief and was questioned until he knew the whole of it. A backlog that merely lists is a nag at the door; a backlog that dispatches is a king on the move. So the mod was made in that older spirit: one tally-stone to a repo, read by every session that comes to it; every title cut as an order, the hero grilled until nothing is left unsaid, then sent out as its own subagent to its own ground, or hung in a Workflow tree where the orders descend in lines that can be traced. From the pane the whole field is visible: every runner sent, every contest seated, every return logged to its row, and nothing counted home until it lands. The Norse would recognize the arrangement: their Allfather sent two ravens out each morning and expected both back by night with the news, and the ravens here come home more punctually than that. The moss grows along the ledger where the names are written.</p>
   <p class="mossline">plays alongside: <a href="/videos/#films-claude-todo">25 reels</a></p>
   </div>
 </main>

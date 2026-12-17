@@ -48,7 +48,7 @@
       "name": "The Taskmaster",
       "epithet": "commander of the party",
       "grove": "ai",
-      "lore": "A per-session backlog that execs its titles into subagents and watches them from a control pane — Bricriu's feast, every hero seated at his own contest. On film: the party-command reels of Baldur's Gate screen nightly beside it."
+      "lore": "A per-repo backlog, shared by every session, that grills you on each title and then sends it out as subagents in their own worktrees, watched from a pane beside the chat — Bricriu's feast, every hero seated at his own contest. On film: the party-command reels of Baldur's Gate screen nightly beside it."
     },
     {
       "repo": "hermes-todo",
