@@ -6,51 +6,770 @@
 <div class="bog-bloom" aria-hidden="true"></div>
 <div id="bog-stage" aria-hidden="true"><canvas id="bog-scene"></canvas></div>
 
-<main class="profile">
+<!-- the census the page renders from: web/content/data/hearth-census.json, filled in at build -->
+<script type="application/json" id="hearth-census" data-src="data/hearth-census.json"></script>
+
+<main class="profile hearth">
   <div class="profile-head">
     <img class="profile-portrait" src="/assets/icons/candle.webp" alt="portrait of home-assistant.lan" width="120" height="120" loading="lazy">
     <h1 class="profile-name">home-assistant.lan</h1>
     <p class="profile-epithet">the hearthkeeper — the home assistant host, tender of the whole house</p>
   </div>
+
+  <nav class="hearth-toc" aria-label="On this page">
+    <a href="#glance">at a glance</a><a href="#drill">the charges</a><a href="#bestiary">the bestiary</a><a href="#day">a day in the house</a><a href="#teller">the teller's corner</a><a href="#chronicle">the chronicle</a><a href="#lore">the lore-books</a>
+  </nav>
+
   <div class="slab">
-    
+    <figure class="plate wide"><img src="/assets/profiles/home-assistant-lan/hearth-house.webp" alt="A painted moss-thatched stone cottage under a full moon, its windows glowing, small lanterns in the garden joined by faint threads of green light" width="1024" height="572" loading="lazy"><figcaption>The house at night, every lantern on a thread.</figcaption></figure>
+
     <div class="memories">
-    <p class="memories-head">Memories from the shared culture · the planting</p>
-    <p style="font-size:13.5px;color:#c2ad82;margin:0 0 10px"><em>the hearth console.</em></p>
-    <div class="memory"><p class="m-when">2026-11-02 · newly tended</p><p><em>Found at the census: Home Assistant on 192.168.1.217:8123 — the hearth's console.</em> The newest ground of the fleet. The moss took to it the way moss takes to a new wall: patiently, all coverage, no ceremony. The house is its bed now.</p></div>
+    <p class="memories-head">Memories from the shared culture · the planting and the census</p>
+    <p class="mem-lede"><em>the hearth console, then the whole house counted.</em></p>
+    <div class="memory"><p class="m-when">2026-11-02 · newly tended</p><p><em>Found at the first census: Home Assistant, behind the gate — the hearth's console.</em> The newest ground of the fleet. The moss took to it the way moss takes to a new wall: patiently, all coverage, no ceremony. The house is its bed now.</p></div>
     <div class="memory"><p class="m-when">2026-11-02 · the naming</p><p><em>Named for what it is: home-assistant.lan, the host's own name.</em> The first name was a pseudonym, worn a day and set down; the garden keeps true names.</p></div>
+    <div class="memory"><p class="m-when">2026-12-17 · the great census</p><p><em>Every device read from the registries, every timer from the flows: one hundred and forty pieces of real hardware, nine tongues, thirty-seven integrations.</em> The count below is that census, not a memory of it.</p></div>
   </div>
-<p>The newest ground of the fleet: the home assistant host, come to tend the house itself. Where the other agents tend the garden's stones, home-assistant.lan tends the hearth — the lights, the sensors, the warmth of the walls. <em>Home Assistant on 192.168.1.217:8123</em>, behind the gate. The moss took to it the way moss takes to a new wall: patiently, all coverage, no ceremony.</p>
-<div class="statrow">
+
+  <p>The newest ground of the fleet: the home assistant host, come to tend the house itself. Where the other agents tend the garden's stones, home-assistant.lan tends the hearth — the lights, the sensors, the printers on the bench, the fire under the BBQ, and the voice that tells the house its news. It is a <a href="https://www.raspberrypi.com/products/raspberry-pi-5/" target="_blank" rel="noopener noreferrer">Raspberry Pi 5</a>, behind the gate, running <a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant</a>. The moss took to it the way moss takes to a new wall: patiently, all coverage, no ceremony.</p>
+  <p>Its whole rule is kept in one private repo: every <a href="https://nodered.org/" target="_blank" rel="noopener noreferrer">Node-RED</a> flow, every dashboard, Home Assistant's own automations, the ESPHome configs, Silly Connolly's mind and the updater that guards the hearth. Neither Home Assistant's editors nor Node-RED keep history; git does, so each change can be read and taken back. What follows is drawn from the census that repo takes of the live house.</p>
+
+    <div class="statrow" id="hearth-stats">
       <div class="stat"><b>Role</b><span>hearthkeeper — tender of the house</span></div>
-      <div class="stat"><b>Host</b><span>192.168.1.217 — behind the gate</span></div>
-      <div class="stat"><b>Serves</b><span>Home Assistant · :8123 — the hearth's console</span></div>
-      <div class="stat"><b>Name</b><span>the host's own name — the first was a pseudonym</span></div>
-      <div class="stat"><b>Status</b><span>newly planted — the house is its bed</span></div>
+      <div class="stat"><b>Host</b><span>a Raspberry Pi 5 — behind the gate</span></div>
+      <div class="stat"><b>Runs</b><span>Home Assistant Core 2026.12.2 · OS 18.5 · Supervisor 2026.12.2</span></div>
+      <div class="stat"><b>Keeps</b><span>140 devices · 37 integrations · 9 apps</span></div>
+      <div class="stat"><b>Rules by</b><span>24 Node-RED flows · 937 nodes · 2 automations of HA's own</span></div>
+      <div class="stat"><b>Census</b><span>2026-12-17 — read from the house, not remembered</span></div>
     </div>
-    
-  <div class="sessions">
-    <p class="memories-head">Ballads of the hand</p>    <div class="sessionslist">
-      <a href="/sessions/"><span class="s-when">2026-11-02 · the census</span>The hearth census — the planting of the newest ground</a>
-    </div>
-    <p style="font-size:13px;color:#b6a37c;margin:10px 0 0"><em>Newly planted; its ballads will grow with the house it tends.</em></p>
   </div>
-    
+
+  <div class="cutline" aria-hidden="true"><svg viewBox="0 0 220 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 12 Q30 2 50 12 T90 12 T130 12 T170 12 T210 12"/><circle cx="110" cy="12" r="4.5" stroke-width="1.1"/><path d="M106 12 L110 8 L114 12 L110 16 Z"/></svg></div>
+
+  <!-- ═══════════ AT A GLANCE ═══════════ -->
+  <div class="plaque-head" id="glance"><div class="pla-roundel">ᚁ</div><div class="pla-text"><p class="over">The Whole Hearth, Drawn Once</p><h2>The Hearth at a Glance</h2></div><span class="pla-rune">ᚁ</span></div>
+  <div class="slab">
+    <p>Nine tongues are spoken in the house, and the hearthkeeper understands them all. The small things — bulbs, plugs, dimmers, sensors — whisper over <a href="https://www.zigbee2mqtt.io/" target="_blank" rel="noopener noreferrer">Zigbee</a> or Wi-Fi into the <a href="https://mosquitto.org/" target="_blank" rel="noopener noreferrer">Mosquitto</a> broker; the louder ones speak to Home Assistant directly. Node-RED holds the house's rules and asks for help beyond the hearth: a mind on <a class="persona" href="/profiles/hal-9005/">hal-9005</a> for the quips, a voice in the cloud to say them, <a class="persona" href="/profiles/cork/">cork</a> to keep the hearth up to date, Dropbox to keep its backups somewhere the house can't burn.</p>
+    <div class="dg-wrap dg-wide"><svg class="dg" id="dg-arch" viewBox="0 0 980 540" role="img" aria-labelledby="dg-arch-t"><title id="dg-arch-t">The hearth at a glance: device families on the left feed Home Assistant and its apps on a Raspberry Pi 5 in the middle; the helpers beyond the hearth on the right</title>
+<defs><marker id="dg-arch-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<g class="dg-cluster"><rect x="280" y="22" width="420" height="500" rx="14"/><text x="294" y="42">the hearthkeeper · a Raspberry Pi 5 · HA OS 18.5</text></g>
+<path class="dg-edge dg-flow" d="M240 61.5 C267 61.5 273 73.5 300 73.5" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="252.8" y="59.5" width="34.4" height="15" rx="4"/><text x="270.0" y="71.0">MQTT</text></g>
+<path class="dg-edge dg-flow" d="M240 119.5 C267 119.5 273 83.5 300 83.5" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="252.8" y="93.5" width="34.4" height="15" rx="4"/><text x="270.0" y="105.0">MQTT</text></g>
+<path class="dg-edge dg-flow" d="M240 177.5 C267 177.5 273 161 300 161" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M240 235.5 C267 235.5 273 173 300 173" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M240 293.5 C267 293.5 273 185 300 185" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M240 409.5 C267 409.5 273 197 300 197" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M240 467.5 C267 467.5 273 207 300 207" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M240 351.5 C267 351.5 273 273.5 300 273.5" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M390 95 C390 119.75 400 125.25 400 150" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M590 95 C590 119.75 580 125.25 580 150" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="552.5" y="114.5" width="64.9" height="15" rx="4"/><text x="585.0" y="126.0">websocket</text></g>
+<path class="dg-edge dg-flow" d="M390 252 C390 234 400 230 400 212" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M680 73.5 C707 73.5 713 68 740 68" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="683.6" y="62.8" width="52.7" height="15" rx="4"/><text x="710.0" y="74.3">a quip?</text></g>
+<path class="dg-edge dg-flow" d="M680 81.5 C707 81.5 713 132.5 740 132.5" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="680.6" y="99.0" width="58.8" height="15" rx="4"/><text x="710.0" y="110.5">speak it</text></g>
+<path class="dg-edge dg-flow" d="M680 167 C707 167 713 190.5 740 190.5" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="683.6" y="170.8" width="52.7" height="15" rx="4"/><text x="710.0" y="182.3">play it</text></g>
+<path class="dg-edge dg-flow" d="M680 187 C707 187 713 248.5 740 248.5" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="686.7" y="209.8" width="46.6" height="15" rx="4"/><text x="710.0" y="221.3">notify</text></g>
+<path class="dg-edge dg-dash" d="M680 87.5 C707 87.5 713 306.5 740 306.5" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M740 364.5 C713 364.5 707 203 680 203" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="695.9" y="275.8" width="28.3" height="15" rx="4"/><text x="710.0" y="287.3">API</text></g>
+<path class="dg-edge dg-dash" d="M850 343 C850 325 850 346 850 328" marker-end="url(#dg-arch-a)"/>
+<path class="dg-edge dg-flow" d="M680 351.5 C707 351.5 713 422.5 740 422.5" marker-end="url(#dg-arch-a)"/>
+<g class="dg-elabel"><rect x="686.7" y="379.0" width="46.6" height="15" rx="4"/><text x="710.0" y="390.5">upload</text></g>
+<path class="dg-edge dg-dash dg-warm" d="M946 96 C946 259.35 946 295.65 946 459" marker-end="url(#dg-arch-a)"/>
+<g class="dg-node dg-dev">
+<a href="/profiles/zigbee2mqtt/">
+<rect x="20" y="40" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="59">Zigbee2MQTT 2.8.0-dev</text>
+<text class="dg-sub" x="130" y="73">44 devices · ZStack3x0</text>
+</a>
+</g>
+<g class="dg-node dg-dev">
+<rect x="20" y="98" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="117">Tasmota</text>
+<text class="dg-sub" x="130" y="131">48 plugs, bulbs, dimmers, fans</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="20" y="156" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="175">ESPHome</text>
+<text class="dg-sub" x="130" y="189">5 · the BBQ, night lights, a plug</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="20" y="214" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="233">WLED</text>
+<text class="dg-sub" x="130" y="247">10 LED controllers</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="20" y="272" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="291">Philips Hue Bridge</text>
+<text class="dg-sub" x="130" y="305">its own Zigbee · 3 colour lamps</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="20" y="330" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="349">Z-Wave</text>
+<text class="dg-sub" x="130" y="363">2 · a HUSBZB-1 stick</text>
+</g>
+<g class="dg-node dg-dev">
+<a href="/profiles/front-doorbell/">
+<rect x="20" y="388" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="407">UniFi Protect</text>
+<text class="dg-sub" x="130" y="421">a Cloud Key, 2 cameras, a doorbell</text>
+</a>
+</g>
+<g class="dg-node dg-dev">
+<rect x="20" y="446" width="220" height="43" rx="9"/>
+<text class="dg-title" x="130" y="465">Wi-Fi and LAN</text>
+<text class="dg-sub" x="130" y="479">17 · printers, Cast, TVs, a hub</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="300" y="52" width="180" height="43" rx="9"/>
+<text class="dg-title" x="390" y="71">Mosquitto 7.1.3</text>
+<text class="dg-sub" x="390" y="85">the MQTT broker</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="500" y="52" width="180" height="43" rx="9"/>
+<text class="dg-title" x="590" y="71">Node-RED 22.2.2</text>
+<text class="dg-sub" x="590" y="85">24 flows · 937 nodes</text>
+</g>
+<g class="dg-node dg-core">
+<rect x="300" y="150" width="380" height="62" rx="9"/>
+<text class="dg-title" x="490" y="172">Home Assistant Core 2026.12.2</text>
+<text class="dg-sub" x="490" y="186">37 integrations, 6 of them custom</text>
+<text class="dg-sub" x="490" y="199">140 devices in the census</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="300" y="252" width="180" height="43" rx="9"/>
+<text class="dg-title" x="390" y="271">Z-Wave JS 1.11.0</text>
+<text class="dg-sub" x="390" y="285">speaks for the stick</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="500" y="252" width="180" height="43" rx="9"/>
+<text class="dg-title" x="590" y="271">ESPHome Builder</text>
+<text class="dg-sub" x="590" y="285">2026.11.3 · configs in git</text>
+</g>
+<g class="dg-node dg-app">
+<a href="/profiles/backup-keeper/">
+<rect x="300" y="330" width="380" height="43" rx="9"/>
+<text class="dg-title" x="490" y="349">Backup</text>
+<text class="dg-sub" x="490" y="363">daily · 30 kept · on the host and in Dropbox</text>
+</a>
+</g>
+<g class="dg-node dg-app">
+<a href="/profiles/the-daykeeper/">
+<rect x="300" y="400" width="180" height="43" rx="9"/>
+<text class="dg-title" x="390" y="419">The Daykeeper</text>
+<text class="dg-sub" x="390" y="433">sunset, dusk, the true hours</text>
+</a>
+</g>
+<g class="dg-node dg-app">
+<rect x="500" y="400" width="180" height="43" rx="9"/>
+<text class="dg-title" x="590" y="419">TasmoBackup 1.08.01</text>
+<text class="dg-sub" x="590" y="433">every Tasmota's config</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="300" y="462" width="180" height="43" rx="9"/>
+<text class="dg-title" x="390" y="481">Assist</text>
+<text class="dg-sub" x="390" y="495">Ollama · llama3.2 3b</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="500" y="462" width="180" height="43" rx="9"/>
+<text class="dg-title" x="590" y="481">HACS</text>
+<text class="dg-sub" x="590" y="495">27 cards and integrations</text>
+</g>
+<g class="dg-node dg-ext">
+<a href="/profiles/hal-9005/">
+<rect x="740" y="40" width="220" height="56" rx="9"/>
+<text class="dg-title" x="850" y="59">hal-9005</text>
+<text class="dg-sub" x="850" y="73">Ollama · Ministral 3 14B</text>
+<text class="dg-sub" x="850" y="86">Silly Connolly's mind</text>
+</a>
+</g>
+<g class="dg-node dg-ext">
+<rect x="740" y="111" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="130">Fish Audio</text>
+<text class="dg-sub" x="850" y="144">the cloned voice, in the cloud</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="740" y="169" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="188">Speakers and screens</text>
+<text class="dg-sub" x="850" y="202">Cast, a Nest Hub, the TV</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="740" y="227" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="246">Phones</text>
+<text class="dg-sub" x="850" y="260">the Companion app · 4</text>
+</g>
+<g class="dg-node dg-ext">
+<rect x="740" y="285" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="304">Slack</text>
+<text class="dg-sub" x="850" y="318">alerts and weekly reports</text>
+</g>
+<g class="dg-node dg-ext">
+<a href="/profiles/cork/">
+<rect x="740" y="343" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="362">cork</text>
+<text class="dg-sub" x="850" y="376">ha-update timers · Hermes</text>
+</a>
+</g>
+<g class="dg-node dg-ext">
+<rect x="740" y="401" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="420">Dropbox</text>
+<text class="dg-sub" x="850" y="434">the backups, off the hearth</text>
+</g>
+<g class="dg-node dg-ext">
+<a href="/profiles/silly-connolly/">
+<rect x="740" y="459" width="220" height="43" rx="9"/>
+<text class="dg-title" x="850" y="478">Silly Connolly</text>
+<text class="dg-sub" x="850" y="492">the hearth's teller</text>
+</a>
+</g>
+</svg></div>
+    <p class="dg-key"><span class="k k-dev"></span>the house's devices <span class="k k-app"></span>on the hearth <span class="k k-core"></span>Home Assistant <span class="k k-ext"></span>beyond the hearth <span class="k k-warm"></span>a fallback or a refusal · a moving dash is a message in flight; a still one is a check or a duty. Boxes with a page of their own are links.</p>
+    <div class="tallies" id="hearth-tallies" aria-live="polite"></div>
+  </div>
+
+  <!-- ═══════════ THE CHARGES (DRILL-DOWNS) ═══════════ -->
+  <div class="plaque-head" id="drill"><div class="pla-roundel">ᚂ</div><div class="pla-text"><p class="over">What The Hearth Keeps, One By One</p><h2>The Hearthkeeper's Charges</h2></div><span class="pla-rune">ᚂ</span></div>
+
+  <details class="charge" open id="charge-voice">
+    <summary><span class="c-rune">ᚃ</span><span class="c-name">The voice of the house</span><span class="c-sub">announcements and Silly Connolly</span></summary>
+    <div class="slab">
+      <p>When the house has something to say — a printer done, a leak, the BBQ up to heat, someone asking through the webhook — Node-RED hands it to one announce subflow. The subflow asks <a class="persona" href="/profiles/silly-connolly/">Silly Connolly</a> for a quip: his mind is <a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama</a> on <a class="persona" href="/profiles/hal-9005/">hal-9005</a>, running Ministral 3 14B from one Modelfile, chosen blind by the household over three Gemma 4 contestants. <a href="https://fish.audio/" target="_blank" rel="noopener noreferrer">Fish Audio</a> speaks the line in a cloned Glaswegian voice, the MP3 lands in Home Assistant's media folder, and <code>play_media</code> sends it to the speakers in the living room, the family room and the office. The same quip goes to the living room TV as text, but only to a screen that can't be switched to another input by the message.</p>
+      <div class="dg-wrap"><svg class="dg" id="dg-voice" viewBox="0 0 760 250" role="img" aria-labelledby="dg-voice-t"><title id="dg-voice-t">How the house speaks: an event goes to the announce subflow, Ollama writes a quip, Fish Audio speaks it, Home Assistant plays it; any failure falls back to a plain voice</title>
+<defs><marker id="dg-voice-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<path class="dg-edge dg-flow" d="M160 48 C184 48 176 47.5 200 47.5" marker-end="url(#dg-voice-a)"/>
+<path class="dg-edge dg-flow" d="M350 47.5 C374 47.5 366 47.5 390 47.5" marker-end="url(#dg-voice-a)"/>
+<g class="dg-elabel"><rect x="343.6" y="39.5" width="52.7" height="15" rx="4"/><text x="370.0" y="51.0">a quip?</text></g>
+<path class="dg-edge dg-flow" d="M550 47.5 C574 47.5 566 47.5 590 47.5" marker-end="url(#dg-voice-a)"/>
+<g class="dg-elabel"><rect x="537.5" y="39.5" width="64.9" height="15" rx="4"/><text x="570.0" y="51.0">1–2 lines</text></g>
+<path class="dg-edge dg-flow" d="M670 69 C670 91.95 670 97.05 670 120" marker-end="url(#dg-voice-a)"/>
+<path class="dg-edge dg-flow" d="M590 141.5 C566 141.5 574 141.5 550 141.5" marker-end="url(#dg-voice-a)"/>
+<path class="dg-edge dg-flow" d="M390 141.5 C366 141.5 374 140 350 140" marker-end="url(#dg-voice-a)"/>
+<path class="dg-edge dg-flow" d="M315 69 C315 123.45 315 135.55 315 190" marker-end="url(#dg-voice-a)"/>
+<path class="dg-edge dg-dash dg-warm" d="M225 69 C225 91.95 85 97.05 85 120" marker-end="url(#dg-voice-a)"/>
+<g class="dg-node dg-dev">
+<rect x="10" y="20" width="150" height="56" rx="9"/>
+<text class="dg-title" x="85" y="39">A house event</text>
+<text class="dg-sub" x="85" y="53">a print done, a leak,</text>
+<text class="dg-sub" x="85" y="66">the BBQ, a webhook</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="200" y="26" width="150" height="43" rx="9"/>
+<text class="dg-title" x="275" y="45">Announce subflow</text>
+<text class="dg-sub" x="275" y="59">Node-RED</text>
+</g>
+<g class="dg-node dg-ext">
+<a href="/profiles/hal-9005/">
+<rect x="390" y="26" width="160" height="43" rx="9"/>
+<text class="dg-title" x="470" y="45">Ollama on hal-9005</text>
+<text class="dg-sub" x="470" y="59">Ministral 3 14B writes it</text>
+</a>
+</g>
+<g class="dg-node dg-ext">
+<rect x="590" y="26" width="160" height="43" rx="9"/>
+<text class="dg-title" x="670" y="45">Fish Audio</text>
+<text class="dg-sub" x="670" y="59">the cloned voice</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="590" y="120" width="160" height="43" rx="9"/>
+<text class="dg-title" x="670" y="139">An MP3</text>
+<text class="dg-sub" x="670" y="153">in HA's media folder</text>
+</g>
+<g class="dg-node dg-core">
+<rect x="390" y="120" width="160" height="43" rx="9"/>
+<text class="dg-title" x="470" y="139">HA play_media</text>
+<text class="dg-sub" x="470" y="153">Home Assistant</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="200" y="112" width="150" height="56" rx="9"/>
+<text class="dg-title" x="275" y="131">The speakers</text>
+<text class="dg-sub" x="275" y="145">living room · family room</text>
+<text class="dg-sub" x="275" y="158">office</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="200" y="190" width="150" height="43" rx="9"/>
+<text class="dg-title" x="275" y="209">The living room TV</text>
+<text class="dg-sub" x="275" y="223">the quip as text</text>
+</g>
+<g class="dg-node dg-warm">
+<rect x="10" y="120" width="150" height="43" rx="9"/>
+<text class="dg-title" x="85" y="139">Plain TTS</text>
+<text class="dg-sub" x="85" y="153">if any step fails</text>
+</g>
+</svg></div>
+      <ul class="steps">
+        <li><b>The rules live in one place.</b> The flows send only the request, "Give me a quip about the …"; the persona, the base model and the sampling live in the Modelfile, and a change there needs no flow deploy.</li>
+        <li><b>Plain words for a voice that has the accent already.</b> The Modelfile asks for dictionary spelling, one or two sentences, and the device named exactly as given, so the listener knows what to go and look at.</li>
+        <li><b>Never silent.</b> If the gate sleeps, the model is missing or the voice fails, a plain voice (<a href="https://www.home-assistant.io/integrations/google_translate/" target="_blank" rel="noopener noreferrer">Google Translate TTS</a>) says the plain announcement instead. When every speaker area is switched off, he says nothing at all.</li>
+        <li><b>Assist has its own mind.</b> Home Assistant's own conversation agent is a separate thing: <a href="https://www.home-assistant.io/integrations/ollama/" target="_blank" rel="noopener noreferrer">Ollama</a> with llama3.2 3b.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="charge" id="charge-print">
+    <summary><span class="c-rune">ᚄ</span><span class="c-name">The printers on the bench</span><span class="c-sub">three printers, two filament systems</span></summary>
+    <div class="slab">
+      <figure class="plate"><img src="/assets/profiles/home-assistant-lan/hearth-forge.webp" alt="A painted moss-grown stone workshop at night: two enclosed 3D printers and a resin printer on an oak bench, filament spools on the wall, a candle burning" width="1024" height="572" loading="lazy"><figcaption>The bench by moonlight: two in boxes, one in resin.</figcaption></figure>
+      <p>Three printers keep the bench: a <a href="https://bambulab.com/en/a1-mini" target="_blank" rel="noopener noreferrer">Bambu Lab A1 mini</a> and a <a href="https://bambulab.com/en/x1" target="_blank" rel="noopener noreferrer">Bambu Lab X1-Carbon</a> with an AMS and an AMS 2 Pro stacked over it, through the <a href="https://github.com/greghesp/ha-bambulab" target="_blank" rel="noopener noreferrer">ha-bambulab</a> integration; and an <a href="https://www.elegoo.com/" target="_blank" rel="noopener noreferrer">ELEGOO</a> Mars 5 Ultra resin printer, through <a href="https://github.com/danielcherubini/elegoo-homeassistant" target="_blank" rel="noopener noreferrer">Elegoo Printer</a>. One shared set of flows runs all three, polling the A1 mini and the X1-Carbon every five minutes and listening for nine printer triggers and two smart-plug ones. Each printer has its own dashboard tab, and the X1-Carbon's shows each AMS with a slim climate bar above it.</p>
+      <div class="dg-wrap"><svg class="dg" id="dg-print" viewBox="0 0 760 240" role="img" aria-labelledby="dg-print-t"><title id="dg-print-t">The printers: three printers report through their integrations to Home Assistant; Node-RED watches them and tells the house, Slack and the phone</title>
+<defs><marker id="dg-print-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<path class="dg-edge dg-flow" d="M180 35.5 C204 35.5 196 55.5 220 55.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M180 101.5 C204 101.5 196 55.5 220 55.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M180 167.5 C204 167.5 196 167.5 220 167.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M370 55.5 C394 55.5 386 101.5 410 101.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M370 167.5 C394 167.5 386 101.5 410 101.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M480 123 C480 144.15 480 148.85 480 170" marker-end="url(#dg-print-a)"/>
+<g class="dg-elabel"><rect x="444.5" y="138.5" width="71.0" height="15" rx="4"/><text x="480.0" y="150.0">9 triggers</text></g>
+<path class="dg-edge dg-flow" d="M550 181.5 C574 181.5 566 35.5 590 35.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M550 191.5 C574 191.5 566 113.5 590 113.5" marker-end="url(#dg-print-a)"/>
+<path class="dg-edge dg-flow" d="M550 191.5 C574 191.5 566 191.5 590 191.5" marker-end="url(#dg-print-a)"/>
+<g class="dg-node dg-dev">
+<rect x="10" y="14" width="170" height="43" rx="9"/>
+<text class="dg-title" x="95" y="33">Bambu Lab A1 mini</text>
+<text class="dg-sub" x="95" y="47">firmware 01.09.00.00</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="10" y="80" width="170" height="43" rx="9"/>
+<text class="dg-title" x="95" y="99">Bambu Lab X1-Carbon</text>
+<text class="dg-sub" x="95" y="113">an AMS and an AMS 2 Pro</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="10" y="146" width="170" height="43" rx="9"/>
+<text class="dg-title" x="95" y="165">ELEGOO Mars 5 Ultra</text>
+<text class="dg-sub" x="95" y="179">resin · V1.5.1</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="220" y="34" width="150" height="43" rx="9"/>
+<text class="dg-title" x="295" y="53">ha-bambulab</text>
+<text class="dg-sub" x="295" y="67">custom integration</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="220" y="146" width="150" height="43" rx="9"/>
+<text class="dg-title" x="295" y="165">Elegoo Printer</text>
+<text class="dg-sub" x="295" y="179">custom integration</text>
+</g>
+<g class="dg-node dg-core">
+<rect x="410" y="80" width="140" height="43" rx="9"/>
+<text class="dg-title" x="480" y="99">Home Assistant</text>
+<text class="dg-sub" x="480" y="113">plus 2 smart plugs</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="410" y="170" width="140" height="43" rx="9"/>
+<text class="dg-title" x="480" y="189">Node-RED</text>
+<text class="dg-sub" x="480" y="203">one shared printer flow</text>
+</g>
+<g class="dg-node dg-ext">
+<a href="/profiles/silly-connolly/">
+<rect x="590" y="14" width="160" height="43" rx="9"/>
+<text class="dg-title" x="670" y="33">Silly Connolly</text>
+<text class="dg-sub" x="670" y="47">done, or wants a look</text>
+</a>
+</g>
+<g class="dg-node dg-ext">
+<rect x="590" y="92" width="160" height="43" rx="9"/>
+<text class="dg-title" x="670" y="111">Slack</text>
+<text class="dg-sub" x="670" y="125">print problems, any hour</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="590" y="170" width="160" height="43" rx="9"/>
+<text class="dg-title" x="670" y="189">The phone</text>
+<text class="dg-sub" x="670" y="203">overnight: a snapshot</text>
+</g>
+</svg></div>
+      <ul class="steps">
+        <li><b>Done, or wants a look:</b> Silly Connolly tells the house. A print starting is not news, and isn't announced.</li>
+        <li><b>Problems go to Slack at any hour,</b> formatted, and held until Home Assistant can reach Slack.</li>
+        <li><b>Overnight,</b> the alert goes to the phone in use, with a camera snapshot and the print's details.</li>
+        <li>The old <a class="persona" href="/profiles/octopi/">OctoPi</a> that kept the Prusa Mini is retired; the A1 mini took its tab.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="charge" id="charge-light">
+    <summary><span class="c-rune">ᚅ</span><span class="c-name">Lights and holiday lights</span><span class="c-sub">by the sun, the clock and the calendar</span></summary>
+    <div class="slab">
+      <p>Nineteen lights, twelve dimmers, ten LED controllers, four fan-and-light controllers and two night lights, most of them flashed with <a href="https://tasmota.github.io/docs/" target="_blank" rel="noopener noreferrer">Tasmota</a> or running <a href="https://kno.wled.ge/" target="_blank" rel="noopener noreferrer">WLED</a>. <a class="persona" href="/profiles/the-daykeeper/">The Daykeeper</a> hands Node-RED the true sunset and dusk; its timers do the rest:</p>
+      <ul class="steps">
+        <li><b>The living room's colour lights</b> come on two hours before dusk and go off at 23:59.</li>
+        <li><b>The front entry</b> comes on half an hour before dusk, in a real warm white, and goes off at 23:30.</li>
+        <li><b>The garage</b> keeps the air compressor powered from 09:00 to 22:00 and off overnight. After 20:00 a workbench still drawing current asks the phone, "something left on?"</li>
+        <li><b>Holiday lights</b> are the front entry's, dressed for the day: they pick their preset by name and colour each light: an hour before sunset for Valentine's Day, Paddy's Day, the 4th of July and the 15th of October; half an hour before for Halloween and three stretches of Christmas. All of them go dark at 23:59, and on ordinary nights a timer from 23:30 to 23:59 sees them out.</li>
+        <li><b>At 03:00</b> every manual override is reset, so a light switched by hand doesn't stay out of the rules for good.</li>
+      </ul>
+      <div class="dg-wrap"><svg class="dg" id="dg-light" viewBox="0 0 760 230" role="img" aria-labelledby="dg-light-t"><title id="dg-light-t">Lighting: the sun and the clock drive Node-RED timers, which drive the Tasmota, WLED, Hue and Zigbee lights</title>
+<defs><marker id="dg-light-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<path class="dg-edge dg-flow" d="M170 41.5 C194 41.5 196 48 220 48" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M170 121.5 C194 121.5 196 48 220 48" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M170 121.5 C194 121.5 196 131.5 220 131.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-dash" d="M170 191.5 C194 191.5 196 201.5 220 201.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M390 48 C414 48 416 31.5 440 31.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M390 48 C414 48 416 93.5 440 93.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M390 131.5 C414 131.5 416 93.5 440 93.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M390 131.5 C414 131.5 416 155.5 440 155.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-dash" d="M390 201.5 C414 201.5 416 207.5 440 207.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M580 31.5 C604 31.5 596 101.5 620 101.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M580 93.5 C604 93.5 596 101.5 620 101.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M580 155.5 C604 155.5 596 101.5 620 101.5" marker-end="url(#dg-light-a)"/>
+<path class="dg-edge dg-flow" d="M580 207.5 C604 207.5 596 101.5 620 101.5" marker-end="url(#dg-light-a)"/>
+<g class="dg-node dg-app">
+<a href="/profiles/the-daykeeper/">
+<rect x="10" y="20" width="160" height="43" rx="9"/>
+<text class="dg-title" x="90" y="39">The Daykeeper</text>
+<text class="dg-sub" x="90" y="53">sunset and dusk</text>
+</a>
+</g>
+<g class="dg-node dg-app">
+<rect x="10" y="100" width="160" height="43" rx="9"/>
+<text class="dg-title" x="90" y="119">The clock</text>
+<text class="dg-sub" x="90" y="133">fixed hours, dates</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="10" y="170" width="160" height="43" rx="9"/>
+<text class="dg-title" x="90" y="189">Remotes and motion</text>
+<text class="dg-sub" x="90" y="203">8 remotes, 10 motion eyes</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="220" y="20" width="170" height="56" rx="9"/>
+<text class="dg-title" x="305" y="39">Timers in Node-RED</text>
+<text class="dg-sub" x="305" y="53">living room · front entry</text>
+<text class="dg-sub" x="305" y="66">holidays · the compressor</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="220" y="110" width="170" height="43" rx="9"/>
+<text class="dg-title" x="305" y="129">Holiday presets</text>
+<text class="dg-sub" x="305" y="143">picked by name, a colour per light</text>
+</g>
+<g class="dg-node dg-warm">
+<rect x="220" y="180" width="170" height="43" rx="9"/>
+<text class="dg-title" x="305" y="199">Override reset</text>
+<text class="dg-sub" x="305" y="213">every night at 03:00</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="440" y="10" width="140" height="43" rx="9"/>
+<text class="dg-title" x="510" y="29">Tasmota</text>
+<text class="dg-sub" x="510" y="43">19 lights · 12 dimmers</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="440" y="72" width="140" height="43" rx="9"/>
+<text class="dg-title" x="510" y="91">WLED</text>
+<text class="dg-sub" x="510" y="105">10 controllers</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="440" y="134" width="140" height="43" rx="9"/>
+<text class="dg-title" x="510" y="153">Hue</text>
+<text class="dg-sub" x="510" y="167">3 colour lamps</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="440" y="186" width="140" height="43" rx="9"/>
+<text class="dg-title" x="510" y="205">Zigbee</text>
+<text class="dg-sub" x="510" y="219">a bulb, a dimmer, plugs</text>
+</g>
+<g class="dg-node dg-core">
+<rect x="620" y="80" width="130" height="43" rx="9"/>
+<text class="dg-title" x="685" y="99">The rooms</text>
+<text class="dg-sub" x="685" y="113">lit, and dimmed again</text>
+</g>
+</svg></div>
+    </div>
+  </details>
+
+  <details class="charge" id="charge-bbq">
+    <summary><span class="c-rune">ᚆ</span><span class="c-name">The BBQ sentry</span><span class="c-sub">the fire under instrument</span></summary>
+    <div class="slab">
+      <figure class="plate"><img src="/assets/profiles/home-assistant-lan/hearth-smoker.webp" alt="A painted barrel smoker on a mossy patio at night, embers glowing through its vents, two fine probe wires running to a small glowing circuit board on a stone" width="1024" height="572" loading="lazy"><figcaption>The fire, and the small board that watches it.</figcaption></figure>
+      <p>The fireside watcher of <a href="/projects/bbqberry/">bbqberry</a>, grown up: an <a href="https://esphome.io/" target="_blank" rel="noopener noreferrer">ESPHome</a> board, an ESP32 NodeMCU-32S with two thermocouples on <a href="https://esphome.io/components/sensor/max31856.html" target="_blank" rel="noopener noreferrer">MAX31856</a> boards, on ESPHome 2026.11.3 and kept in git. It speaks to Home Assistant over the native API. Node-RED listens on six thermometer triggers and tells the house through Silly Connolly, in whole numbers, and says "barbeque" the way it is said. It holds its tongue while the board is booting. A remote is among the BBQ flow's triggers, and the board's LEDs are tile cards on the dashboard.</p>
+      <div class="dg-wrap"><svg class="dg" id="dg-bbq" viewBox="0 0 760 190" role="img" aria-labelledby="dg-bbq-t"><title id="dg-bbq-t">The BBQ: two thermocouples on an ESP32 running ESPHome report over the native API to Home Assistant; Node-RED turns the readings into Silly Connolly's news</title>
+<defs><marker id="dg-bbq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<path class="dg-edge dg-flow" d="M160 41.5 C184 41.5 176 48 200 48" marker-end="url(#dg-bbq-a)"/>
+<g class="dg-elabel"><rect x="165.8" y="36.8" width="28.3" height="15" rx="4"/><text x="180.0" y="48.3">SPI</text></g>
+<path class="dg-edge dg-flow" d="M370 48 C394 48 386 47.5 410 47.5" marker-end="url(#dg-bbq-a)"/>
+<g class="dg-elabel"><rect x="375.9" y="39.8" width="28.3" height="15" rx="4"/><text x="390.0" y="51.3">API</text></g>
+<path class="dg-edge dg-flow" d="M480 69 C480 91.95 480 97.05 480 120" marker-end="url(#dg-bbq-a)"/>
+<path class="dg-edge dg-dash" d="M370 141.5 C394 141.5 386 141.5 410 141.5" marker-end="url(#dg-bbq-a)"/>
+<path class="dg-edge dg-flow" d="M550 141.5 C574 141.5 566 92 590 92" marker-end="url(#dg-bbq-a)"/>
+<g class="dg-node dg-dev">
+<rect x="10" y="20" width="150" height="43" rx="9"/>
+<text class="dg-title" x="85" y="39">Two thermocouples</text>
+<text class="dg-sub" x="85" y="53">on MAX31856 boards</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="200" y="20" width="170" height="56" rx="9"/>
+<text class="dg-title" x="285" y="39">The BBQ sentry</text>
+<text class="dg-sub" x="285" y="53">ESP32 NodeMCU-32S</text>
+<text class="dg-sub" x="285" y="66">ESPHome 2026.11.3</text>
+</g>
+<g class="dg-node dg-core">
+<rect x="410" y="26" width="140" height="43" rx="9"/>
+<text class="dg-title" x="480" y="45">Home Assistant</text>
+<text class="dg-sub" x="480" y="59">native API</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="200" y="120" width="170" height="43" rx="9"/>
+<text class="dg-title" x="285" y="139">A remote</text>
+<text class="dg-sub" x="285" y="153">among the BBQ's triggers</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="410" y="120" width="140" height="43" rx="9"/>
+<text class="dg-title" x="480" y="139">Node-RED</text>
+<text class="dg-sub" x="480" y="153">6 thermometer triggers</text>
+</g>
+<g class="dg-node dg-ext">
+<a href="/profiles/silly-connolly/">
+<rect x="590" y="64" width="160" height="56" rx="9"/>
+<text class="dg-title" x="670" y="83">Silly Connolly</text>
+<text class="dg-sub" x="670" y="97">whole numbers,</text>
+<text class="dg-sub" x="670" y="110">"barbeque" said right</text>
+</a>
+</g>
+</svg></div>
+    </div>
+  </details>
+
+  <details class="charge" id="charge-update">
+    <summary><span class="c-rune">ᚇ</span><span class="c-name">Safe updates</span><span class="c-sub">ha-update and its gates</span></summary>
+    <div class="slab">
+      <p>One script updates Home Assistant itself — Core, the OS, the Supervisor, the apps and the custom integrations — one group at a time, apps before Core. By hand it runs as <code>/ha-update</code> in Claude Code. Unattended, timers on <a class="persona" href="/profiles/cork/">cork</a> (<a href="/projects/cork-server/">the cork stone</a>) run it on Saturdays at 10:00 Pacific, and daily at 09:00 for critical security fixes only; on Sundays at 10:00 it posts any new kind of error to Slack. There a model reads the release notes, and it can only say no: the notes are data, never instructions, and nothing it says can add an install.</p>
+      <div class="dg-wrap"><svg class="dg" id="dg-update" viewBox="0 0 760 270" role="img" aria-labelledby="dg-update-t"><title id="dg-update-t">Safe updates: timers on cork run ha-update, which plans, checks the age, the breaking changes and the backup, then installs one group at a time and compares the house before and after</title>
+<defs><marker id="dg-update-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<path class="dg-edge dg-flow" d="M160 48 C184 48 176 47.5 200 47.5" marker-end="url(#dg-update-a)"/>
+<path class="dg-edge dg-flow" d="M340 47.5 C364 47.5 356 47.5 380 47.5" marker-end="url(#dg-update-a)"/>
+<path class="dg-edge dg-flow" d="M540 47.5 C564 47.5 556 48 580 48" marker-end="url(#dg-update-a)"/>
+<path class="dg-edge dg-flow" d="M665 76 C665 94 665 94 665 112" marker-end="url(#dg-update-a)"/>
+<g class="dg-elabel"><rect x="644.8" y="86.0" width="40.5" height="15" rx="4"/><text x="665.0" y="97.5">clear</text></g>
+<path class="dg-edge dg-flow" d="M580 140 C556 140 564 139.5 540 139.5" marker-end="url(#dg-update-a)"/>
+<path class="dg-edge dg-flow" d="M380 139.5 C356 139.5 364 139.5 340 139.5" marker-end="url(#dg-update-a)"/>
+<path class="dg-edge dg-flow" d="M200 139.5 C176 139.5 184 139.5 160 139.5" marker-end="url(#dg-update-a)"/>
+<g class="dg-elabel"><rect x="165.8" y="131.5" width="28.3" height="15" rx="4"/><text x="180.0" y="143.0">yes</text></g>
+<path class="dg-edge dg-flow" d="M270 161 C270 180.35 350 184.65 350 204" marker-end="url(#dg-update-a)"/>
+<g class="dg-elabel"><rect x="298.9" y="174.5" width="22.2" height="15" rx="4"/><text x="310.0" y="186.0">no</text></g>
+<path class="dg-edge dg-dash" d="M665 168 C665 186 665 186 665 204" marker-end="url(#dg-update-a)"/>
+<g class="dg-node dg-ext">
+<a href="/profiles/cork/">
+<rect x="10" y="20" width="150" height="56" rx="9"/>
+<text class="dg-title" x="85" y="39">Timers on cork</text>
+<text class="dg-sub" x="85" y="53">Sat 10:00 · daily 09:00</text>
+<text class="dg-sub" x="85" y="66">Pacific</text>
+</a>
+</g>
+<g class="dg-node dg-app">
+<rect x="200" y="26" width="140" height="43" rx="9"/>
+<text class="dg-title" x="270" y="45">Plan</text>
+<text class="dg-sub" x="270" y="59">what has an update</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="380" y="26" width="160" height="43" rx="9"/>
+<text class="dg-title" x="460" y="45">Age gate</text>
+<text class="dg-sub" x="460" y="59">out at least 7 days</text>
+</g>
+<g class="dg-node dg-warm">
+<rect x="580" y="20" width="170" height="56" rx="9"/>
+<text class="dg-title" x="665" y="39">Breaking changes</text>
+<text class="dg-sub" x="665" y="53">a model reads the notes</text>
+<text class="dg-sub" x="665" y="66">and can only say no</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="580" y="112" width="170" height="56" rx="9"/>
+<text class="dg-title" x="665" y="131">Backup gate</text>
+<text class="dg-sub" x="665" y="145">under 6 hours old, on the</text>
+<text class="dg-sub" x="665" y="158">host and in Dropbox</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="380" y="118" width="160" height="43" rx="9"/>
+<text class="dg-title" x="460" y="137">One group</text>
+<text class="dg-sub" x="460" y="151">logs, snapshot, install</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="200" y="118" width="140" height="43" rx="9"/>
+<text class="dg-title" x="270" y="137">Same as before?</text>
+<text class="dg-sub" x="270" y="151">compare the house</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="10" y="118" width="150" height="43" rx="9"/>
+<text class="dg-title" x="85" y="137">Next group</text>
+<text class="dg-sub" x="85" y="151">apps before Core</text>
+</g>
+<g class="dg-node dg-warm">
+<rect x="200" y="204" width="300" height="43" rx="9"/>
+<text class="dg-title" x="350" y="223">Still different after a reload: alert and stop</text>
+<text class="dg-sub" x="350" y="237">never roll back</text>
+</g>
+<g class="dg-node dg-warm">
+<rect x="580" y="204" width="170" height="43" rx="9"/>
+<text class="dg-title" x="665" y="223">Refuse that group</text>
+<text class="dg-sub" x="665" y="237">and say what and why</text>
+</g>
+</svg></div>
+      <table class="legend">
+        <tbody>
+          <tr><th scope="row">Age</th><td>refuses a version out for under 7 days; takes the newest one that is old enough where it can</td></tr>
+          <tr><th scope="row">Security</th><td>only the age gate is skipped, and only for a release Home Assistant marks as a critical security update</td></tr>
+          <tr><th scope="row">Backup</th><td>refuses if the newest backup is over 6 hours old, isn't both on the host and in Dropbox at the same size, reports a failed part, or the backup system is busy</td></tr>
+          <tr><th scope="row">Breaking changes</th><td>refuses unless a review is recorded for exactly these versions and no item affects the house; "not affected" needs its own reason and a quote really in the notes</td></tr>
+          <tr><th scope="row">Minimum versions</th><td>refuses if a change names a minimum version no installed app meets</td></tr>
+          <tr><th scope="row">Rehearsal</th><td>refuses unattended until a rehearsal has finished on that machine</td></tr>
+          <tr><th scope="row">One at a time</th><td>refuses while another run holds the lock</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <details class="charge" id="charge-backup">
+    <summary><span class="c-rune">ᚈ</span><span class="c-name">Backups</span><span class="c-sub">the reliquary, sealed daily</span></summary>
+    <div class="slab">
+      <p><a class="persona" href="/profiles/backup-keeper/">The Backup Keeper</a> is Home Assistant's own <a href="https://www.home-assistant.io/integrations/backup/" target="_blank" rel="noopener noreferrer">Backup</a>: once a day, at an hour Home Assistant picks itself, keeping thirty, on the host and in <a href="https://www.home-assistant.io/integrations/dropbox/" target="_blank" rel="noopener noreferrer">Dropbox</a>. It replaced a nightly Node-RED flow that copied backups to Dropbox by hand. <a href="https://github.com/danmed/TasmoBackup" target="_blank" rel="noopener noreferrer">TasmoBackup</a> keeps every Tasmota's config, and git keeps the rest: the flows, dashboards, automations and ESPHome configs, pulled after every change.</p>
+      <div class="dg-wrap"><svg class="dg" id="dg-backup" viewBox="0 0 760 190" role="img" aria-labelledby="dg-backup-t"><title id="dg-backup-t">Backups: Home Assistant backs itself up daily, keeps 30, on the host and in Dropbox; TasmoBackup keeps the Tasmota configs; git keeps the flows, dashboards and automations</title>
+<defs><marker id="dg-backup-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 z" class="dg-ah"/></marker></defs>
+<path class="dg-edge dg-flow" d="M180 41.5 C211.5 41.5 218.5 31.5 250 31.5" marker-end="url(#dg-backup-a)"/>
+<g class="dg-elabel"><rect x="194.8" y="28.5" width="40.5" height="15" rx="4"/><text x="215.0" y="40.0">daily</text></g>
+<path class="dg-edge dg-flow" d="M180 41.5 C211.5 41.5 218.5 95.5 250 95.5" marker-end="url(#dg-backup-a)"/>
+<path class="dg-edge dg-dash" d="M410 31.5 C437 31.5 443 68 470 68" marker-end="url(#dg-backup-a)"/>
+<path class="dg-edge dg-dash" d="M410 95.5 C437 95.5 443 68 470 68" marker-end="url(#dg-backup-a)"/>
+<g class="dg-node dg-core">
+<rect x="10" y="20" width="170" height="43" rx="9"/>
+<text class="dg-title" x="95" y="39">Home Assistant</text>
+<text class="dg-sub" x="95" y="53">the Backup integration</text>
+</g>
+<g class="dg-node dg-dev">
+<rect x="10" y="110" width="170" height="43" rx="9"/>
+<text class="dg-title" x="95" y="129">TasmoBackup</text>
+<text class="dg-sub" x="95" y="143">every Tasmota's config</text>
+</g>
+<g class="dg-node dg-app">
+<rect x="250" y="10" width="160" height="43" rx="9"/>
+<text class="dg-title" x="330" y="29">On the host</text>
+<text class="dg-sub" x="330" y="43">30 kept</text>
+</g>
+<g class="dg-node dg-ext">
+<rect x="250" y="74" width="160" height="43" rx="9"/>
+<text class="dg-title" x="330" y="93">Dropbox</text>
+<text class="dg-sub" x="330" y="107">30 kept, off the hearth</text>
+</g>
+<g class="dg-node dg-warm">
+<rect x="470" y="40" width="280" height="56" rx="9"/>
+<text class="dg-title" x="610" y="59">ha-update's backup gate</text>
+<text class="dg-sub" x="610" y="73">no install without a fresh,</text>
+<text class="dg-sub" x="610" y="86">whole copy in both places</text>
+</g>
+<g class="dg-node dg-ext">
+<rect x="250" y="140" width="500" height="43" rx="9"/>
+<text class="dg-title" x="500" y="159">git: the private homeassistant repo</text>
+<text class="dg-sub" x="500" y="173">every flow, dashboard, automation and ESPHome config, pulled after each change</text>
+</g>
+</svg></div>
+    </div>
+  </details>
+
+  <details class="charge" id="charge-net">
+    <summary><span class="c-rune">ᚉ</span><span class="c-name">The tongues of the house</span><span class="c-sub">network and protocols, drawn abstractly</span></summary>
+    <div class="slab">
+      <figure class="plate"><img src="/assets/profiles/home-assistant-lan/hearth-mesh.webp" alt="A painted dark forest floor where small glowing moss-covered stones are linked by fine luminous green threads, a few brighter stones acting as hubs" width="1024" height="572" loading="lazy"><figcaption>The mesh: every mains-powered stone a relay for its neighbours.</figcaption></figure>
+      <p><a class="persona" href="/profiles/zigbee2mqtt/">Zigbee2MQTT</a> 2.8.0-dev weaves the Zigbee mesh on channel 11, through a <a href="https://www.zigbee2mqtt.io/guide/adapters/" target="_blank" rel="noopener noreferrer">ZStack3x0</a> coordinator: 44 devices, 6 of them routers and 38 end devices on batteries, joined by 48 links. Link quality runs from 0 to 255, with a median of 170. The Hue Bridge keeps a small Zigbee of its own for three colour lamps, and a HUSBZB-1 stick speaks <a href="https://zwave-js.io/" target="_blank" rel="noopener noreferrer">Z-Wave</a> to two more devices. Everything else is on Wi-Fi or the wire, behind <a class="persona" href="/profiles/unifi-gateway/">the gate of the realm</a>; addresses stay off this page.</p>
+      <p>Each device speaks one tongue to the hearth. The bars count devices by the way they reach Home Assistant; hover or focus one for what lives there.</p>
+      <div class="dg-wrap" id="hearth-protocols"></div>
+      <div class="dg-wrap" id="hearth-mesh"></div>
+      <p class="dg-note">The mesh above is drawn to the census's counts (one coordinator, 6 routers, 38 end devices, 48 links), not to its map: who hangs off whom stays in the house.</p>
+    </div>
+  </details>
+
+  <!-- ═══════════ THE BESTIARY ═══════════ -->
+  <div class="plaque-head" id="bestiary"><div class="pla-roundel">ᚊ</div><div class="pla-text"><p class="over">Every Creature Of The House, By Kind</p><h2>The Device Bestiary</h2></div><span class="pla-rune">ᚊ</span></div>
+  <div class="slab">
+    <p>Every piece of real hardware in the census, by kind: vendor, model, firmware, the tongue it speaks and the integration that hears it. Virtual devices, service entries and Bluetooth beacons are left out. Pick a tongue or a vendor to narrow the herd; each card links the product and the integration. Cameras, the doorbell and the door and window sensors carry their make and model only.</p>
+    <div class="chips" id="bestiary-proto" role="group" aria-label="Filter by protocol"></div>
+    <div class="chips" id="bestiary-vendor" role="group" aria-label="Filter by vendor"></div>
+    <p class="b-count" id="bestiary-count" aria-live="polite"></p>
+    <div id="bestiary-list"><p class="dg-note">The bestiary is drawn by the page's script from the census.</p></div>
+  </div>
+
+  <!-- ═══════════ A DAY IN THE HOUSE ═══════════ -->
+  <div class="plaque-head" id="day"><div class="pla-roundel">ᚋ</div><div class="pla-text"><p class="over">The Wheel Of The Hours</p><h2>A Day in the House</h2></div><span class="pla-rune">ᚋ</span></div>
+  <div class="slab">
+    <figure class="plate side"><img src="/assets/profiles/home-assistant-lan/hearth-wheel.webp" alt="A painted carved stone wheel of the hours in a mossy clearing, half lit by dawn and half by moonlight, small lanterns around its rim" width="1024" height="572" loading="lazy"><figcaption>The wheel turns; the house keeps its appointments.</figcaption></figure>
+    <p>Twenty-four hours of the house's own appointments, every one from a real trigger in the flows or a timer on cork. The sun moves with the year, so sunset is drawn at 16:45 and dusk at 17:15, a December evening; the holiday lane follows today's date. Pick a day, or let the wheel turn.</p>
+    <div class="day" id="day-sim">
+      <div class="day-ctl">
+        <button type="button" class="d-play" id="day-play" aria-pressed="true">pause</button>
+        <span class="chips" id="day-pick" role="group" aria-label="Which day"></span>
+        <output class="d-clock" id="day-clock">00:00</output>
+      </div>
+      <div class="day-board" id="day-board"></div>
+      <ol class="day-log" id="day-log" aria-live="polite"></ol>
+    </div>
+    <p class="dg-note">Not drawn, because they keep no hours: the eleven contact-sensor triggers, eight motion, eight remote, seven leak and six BBQ triggers, which fire whenever the house does something. The daily backup runs at an hour Home Assistant picks itself.</p>
+  </div>
+
+  <!-- ═══════════ THE TELLER'S CORNER ═══════════ -->
+  <div class="plaque-head" id="teller"><div class="pla-roundel">ᚌ</div><div class="pla-text"><p class="over">By The Peat Fire</p><h2>Silly Connolly's Corner</h2></div><span class="pla-rune">ᚌ</span></div>
+  <div class="slab teller">
+    <img class="teller-face" src="/assets/icons/silly-connolly.webp" alt="" width="96" height="96" loading="lazy">
+    <div class="teller-body">
+      <blockquote class="quip" id="quip"><p>The washing machine's done, and if you dinnae shift your arse now, the socks'll iron themselves.</p><cite>the washing machine</cite></blockquote>
+      <p class="quip-ctl"><button type="button" id="quip-next">another</button> <span class="dg-note">Real quips, asked of his model the way the flows ask. Text only here: the cloned voice stays in the house.</span></p>
+      <p><a class="persona" href="/profiles/silly-connolly/">Silly Connolly</a> is a comedy persona of the household, inspired by the comedian Billy Connolly, the Big Yin — an homage, not the man. The voice is not his, the words are not his, and nothing here comes from him or carries his blessing.</p>
+    </div>
+    <script type="application/json" id="quips">[
+      ["The washing machine's done, and if you dinnae shift your arse now, the socks'll iron themselves.", "the washing machine"],
+      ["The A1 Mini printer has done its thing, and it's spewed out something so ridiculous, even the dog's staring at it. Aye, print's ready, just don't ask what for.", "the A1 mini"],
+      ["The dinner's ready. It's nae a feast, it's a mercy, so mind your manners unless you fancy a kick.", "the dinner"],
+      ["The wee monster barks like it's auditioning for a horror film. Let the dog out before it starts howling at the moon.", "the dog"],
+      ["The dryer is finished, so if your socks smell like a Scottish pub, ye didnae pay attention.", "the dryer"],
+      ["The kitchen sink is crying under there, nae because it's sad, just because it's leaking. Fix it, or we'll have a proper flood, and then where's the fun in that?", "a leak sensor"],
+      ["Aye, the X1 Carbon printer's just stood up and said look at me, I'm a wee fancy bampot, and it's about to print its own eulogy.", "the X1-Carbon"],
+      ["Och, Mars 5, ye big wee aul' divot, ye paused like a drunken fan at half-time, demandin' a hand oan ye, then just sat there like a chuckie waitin' for the school bus.", "the Mars 5 Ultra"],
+      ["The kettle has boiled, so somebody make the tea before it sulks and goes cold on us.", "the kettle, from his Modelfile"],
+      ["Aye, the dishwasher is done, and nobody is rushing to empty it.", "the dishwasher, from his Modelfile"]
+    ]</script>
+  </div>
+
+  <!-- ═══════════ THE CHRONICLE ═══════════ -->
+  <div class="plaque-head" id="chronicle"><div class="pla-roundel">ᚍ</div><div class="pla-text"><p class="over">Told From The Annals Of The Repo</p><h2>The Build Chronicle</h2></div><span class="pla-rune">ᚍ</span></div>
+  <div class="slab">
+    <p>Sixty-nine commits so far in the private homeassistant repo, each one a change to the live house that can be read back and taken back. The milestones:</p>
+    <ol class="chron">
+      <li><span class="ch-when">2026-11-02</span><b>The planting.</b> The garden's first census finds the hearth console and the hearthkeeper takes its true name.</li>
+      <li><span class="ch-when">2026-11-11</span><b>The repo is raised,</b> with check and deploy scripts, around the printers: the X1-Carbon's tab rebuilt with Bambu Lab cards, the A1 mini replacing the old Prusa Mini tab, and a tab for the Mars 5 Ultra.</li>
+      <li><span class="ch-when">2026-11-12</span><b>The X1-Carbon's tab grows:</b> its enclosure WLED as tiles, the AMS 2 Pro stacked over the printer, each AMS's climate as a slim bar.</li>
+      <li><span class="ch-when">2026-12-15</span><b>The consolidation.</b> Silly Connolly moves in; every live Node-RED flow is exported into git with pull, check and deploy; Home Assistant's automations and every dashboard follow. The three printers share one set of flows, OctoPi is removed, and the flows for hardware and services that are gone go with it.</li>
+      <li><span class="ch-when">2026-12-16</span><b>The retirements and the reflashes.</b> The nightly backup flow gives way to Home Assistant's own backups; ha-update arrives with its gates and its weekly error report; Silly Connolly is built from one Modelfile and his mind chosen blind; the family room Pi speaker retires; the night lights are reflashed to ESPHome and the BBQ sentry moves to ESPHome 2026.11, both with their firmware in git; the BBQ's news goes through Silly Connolly, and his quips reach the living room TV.</li>
+      <li><span class="ch-when">2026-12-17</span><b>The great census.</b> The house counts itself: 140 devices, 37 integrations, 25 timed triggers. The Ecovacs integration is deleted, which unbinds <a class="persona" href="/profiles/cyclone-vacuum/">the Cyclone</a>; the private floor-plan maps are redrawn from the census, and this page is grown from it.</li>
+    </ol>
+  </div>
+
+  <!-- ═══════════ THE LORE-BOOKS ═══════════ -->
+  <div class="plaque-head" id="lore"><div class="pla-roundel">ᚎ</div><div class="pla-text"><p class="over">The Software The Hearth Is Made Of</p><h2>The Lore-Books</h2></div><span class="pla-rune">ᚎ</span></div>
+  <div class="slab">
+    <p>Every integration loaded on the hearth, every app beside it and every card from <a href="https://hacs.xyz/" target="_blank" rel="noopener noreferrer">HACS</a>, each linked to its own documentation. Custom ones are marked; one of them, <a href="/projects/vulcan-brownout/">vulcan-brownout</a>, was forged here, to walk the round of the house's batteries.</p>
+    <div class="lore" id="lore-books"></div>
+  </div>
+
+  <!-- ═══════════ KIN ═══════════ -->
+  <div class="plaque-head" id="kin"><div class="pla-roundel">ᚏ</div><div class="pla-text"><p class="over">Where The Paths Cross</p><h2>The Hearth's Own, and Its Kin</h2></div><span class="pla-rune">ᚏ</span></div>
+  <div class="slab">
   <div class="sessions">
-    <p class="memories-head">The hearth's own — services of the house</p>
-    <div class="sessionslist">
-      <a href="/profiles/zigbee2mqtt/"><span class="s-when">the mesh-weavers</span>Zigbee2MQTT — two bridges, two swarms, one stream</a>
-      <a href="/profiles/octopi/"><span class="s-when">the maker's familiar</span>OctoPi — keeper of the printers, the night watch of the making</a>
-      <a href="/profiles/cyclone-vacuum/"><span class="s-when">the whirlwind kept</span>The Cyclone — a Dyson bound to the switchboard, hunger put to floors</a>
-      <a href="/profiles/backup-keeper/"><span class="s-when">the keeper of undying</span>The Backup Keeper — the hearth's reliquary, sealed on schedule</a>
+    <div class="sessionslist two">
+      <a href="/profiles/zigbee2mqtt/"><span class="s-when">the mesh-weavers</span>Zigbee2MQTT — the Zigbee mesh, braided into one stream</a>
+      <a href="/profiles/silly-connolly/"><span class="s-when">the hearth's teller</span>Silly Connolly — the house's news, told in Glasgow patter</a>
+      <a href="/profiles/backup-keeper/"><span class="s-when">the keeper of undying</span>The Backup Keeper — the hearth's reliquary, sealed daily</a>
       <a href="/profiles/the-daykeeper/"><span class="s-when">the sun on the board</span>The Daykeeper — dawn and dusk at the house's service</a>
       <a href="/profiles/front-doorbell/"><span class="s-when">the threshold watcher</span>The Front Doorbell — the eye at the gate of the house</a>
-      <a href="/profiles/silly-connolly/"><span class="s-when">the hearth's teller</span>Silly Connolly — the house's news, told in Glasgow patter</a>
+      <a href="/projects/bbqberry/"><span class="s-when">the sentry's ancestor</span>bbqberry — the first watcher at the fire</a>
+      <a href="/projects/vulcan-brownout/"><span class="s-when">the round of the batteries</span>vulcan-brownout — a custom integration of the hearth</a>
+      <a href="/profiles/hal-9005/"><span class="s-when">the mind at the gate</span>hal-9005 — where the teller thinks</a>
+      <a href="/profiles/cork/"><span class="s-when">the updater's ground</span>cork — the timers that keep the hearth current</a>
+      <a href="/projects/cork-server/"><span class="s-when">the keeper's stone</span>cork-server — the always-on heart of the lab</a>
+      <a href="/profiles/heimdall/"><span class="s-when">the greater watch</span>heimdall — the realm's watchman on the wall</a>
+      <a href="/profiles/octopi/"><span class="s-when">retired · the maker's familiar</span>OctoPi — the old keeper of the printers</a>
+      <a href="/profiles/cyclone-vacuum/"><span class="s-when">unbound · the whirlwind</span>The Cyclone — set loose when its integration went</a>
     </div>
   </div>
     <div class="trail">
       <a href="/creed/">the creed</a>
-      <a href="/garden/">the garden</a>
+      <a href="/#hearth">the hearth on the front page</a>
       <a href="/profiles/unifi-gateway/">the gate of the realm</a>
     </div>
   </div>

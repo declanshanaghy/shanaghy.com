@@ -1,0 +1,3313 @@
+{
+  "generated": "2026-12-17",
+  "platform": {
+    "core": "2026.12.2",
+    "os": "18.5",
+    "supervisor": "2026.12.2",
+    "hardware": "Raspberry Pi 5"
+  },
+  "counts": {
+    "devices": 140,
+    "byProtocol": {
+      "Zigbee": 49,
+      "Tasmota": 48,
+      "Wi-Fi/LAN": 17,
+      "WLED": 10,
+      "ESPHome": 5,
+      "Companion app": 4,
+      "UniFi Protect": 4,
+      "Z-Wave": 2,
+      "Host": 1
+    },
+    "byVendor": {
+      "Aqara": 13,
+      "SmartThings": 11,
+      "Athom": 10,
+      "Martin Jerry": 10,
+      "SONOFF": 9,
+      "WLED": 9,
+      "IKEA": 8,
+      "Google": 7,
+      "BN-LINK": 5,
+      "Philips Hue": 5,
+      "Bambu Lab": 4,
+      "Gosund": 4,
+      "Ubiquiti": 4,
+      "KAUF": 3,
+      "Lohas": 3,
+      "Tuya": 3,
+      "Tuya-based": 3,
+      "Apple": 2,
+      "Criacr": 2,
+      "DORESshop": 2,
+      "Espressif": 2,
+      "GE": 2,
+      "LG": 2,
+      "Samsung": 2,
+      "Sylvania": 2,
+      "Xiaomi": 2,
+      "AirScreen": 1,
+      "ELEGOO": 1,
+      "Epson": 1,
+      "Linkind": 1,
+      "Logitech": 1,
+      "Lonsonho": 1,
+      "Nortek": 1,
+      "Raspberry Pi": 1,
+      "ReaFoo": 1,
+      "Shelly": 1,
+      "Texas Instruments": 1
+    },
+    "byKind": {
+      "light": 19,
+      "smart plug": 17,
+      "dimmer": 12,
+      "LED controller": 10,
+      "motion sensor": 10,
+      "contact sensor": 9,
+      "leak sensor": 7,
+      "media player": 7,
+      "remote": 7,
+      "hub": 5,
+      "fan controller": 4,
+      "3D printer": 3,
+      "button": 3,
+      "phone": 3,
+      "relay": 3,
+      "wall switch": 3,
+      "camera": 2,
+      "climate sensor": 2,
+      "filament system": 2,
+      "night light": 2,
+      "TV": 2,
+      "BBQ thermometer": 1,
+      "doorbell": 1,
+      "presence sensor": 1,
+      "printer": 1,
+      "repeater": 1,
+      "server": 1,
+      "smart display": 1,
+      "tablet": 1
+    },
+    "byIntegration": {
+      "Tasmota": 48,
+      "MQTT": 47,
+      "WLED": 10,
+      "Google Cast": 8,
+      "Bambu Lab": 4,
+      "Mobile App": 4,
+      "Philips Hue": 4,
+      "UniFi Protect": 4,
+      "ESPHome": 3,
+      "Z-Wave": 2,
+      "Android TV Remote": 1,
+      "Elegoo Printer": 1,
+      "Internet Printing Protocol (IPP)": 1,
+      "LG webOS TV": 1,
+      "Logitech Harmony Hub": 1,
+      "Raspberry Pi": 1
+    },
+    "integrations": 37,
+    "nodeRedFlows": 24,
+    "nodeRedNodes": 937,
+    "haAutomations": 2
+  },
+  "devices": [
+    {
+      "kind": "3D printer",
+      "vendor": "Bambu Lab",
+      "model": "A1 mini",
+      "modelId": null,
+      "firmware": "01.09.00.00",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "bambu_lab",
+      "integration": "bambu_lab",
+      "integrationName": "Bambu Lab",
+      "room": "the office",
+      "links": {
+        "product": "https://bambulab.com/en/a1-mini",
+        "integration": "https://github.com/greghesp/ha-bambulab"
+      },
+      "count": 1
+    },
+    {
+      "kind": "3D printer",
+      "vendor": "Bambu Lab",
+      "model": "X1-Carbon",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "bambu_lab",
+      "integration": "bambu_lab",
+      "integrationName": "Bambu Lab",
+      "room": "the office",
+      "links": {
+        "product": "https://bambulab.com/en/x1",
+        "integration": "https://github.com/greghesp/ha-bambulab"
+      },
+      "count": 1
+    },
+    {
+      "kind": "3D printer",
+      "vendor": "ELEGOO",
+      "model": "Mars 5 Ultra resin printer",
+      "modelId": null,
+      "firmware": "V1.5.1",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "elegoo_printer",
+      "integration": "elegoo_printer",
+      "integrationName": "Elegoo Printer",
+      "room": "the garage",
+      "links": {
+        "product": "https://www.elegoo.com/",
+        "integration": "https://github.com/danielcherubini/elegoo-homeassistant"
+      },
+      "count": 1
+    },
+    {
+      "kind": "BBQ thermometer",
+      "vendor": "Espressif",
+      "model": "ESP32 NodeMCU-32S with two MAX31856 thermocouples",
+      "modelId": null,
+      "firmware": "2026.11.3",
+      "protocol": "ESPHome",
+      "radio": "Wi-Fi",
+      "via": "ESPHome API",
+      "integration": "esphome",
+      "integrationName": "ESPHome",
+      "room": "the patio",
+      "links": {
+        "product": "https://esphome.io/components/sensor/max31856.html",
+        "integration": "https://www.home-assistant.io/integrations/esphome/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "button",
+      "vendor": "Aqara",
+      "model": "Wireless mini switch WXKG11LM",
+      "modelId": "WXKG11LM",
+      "firmware": "3000-0001",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the garage",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/WXKG11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "button",
+      "vendor": "Aqara",
+      "model": "Wireless mini switch WXKG11LM",
+      "modelId": "WXKG11LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/WXKG11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "button",
+      "vendor": "SmartThings",
+      "model": "Button IM6001-BTP01",
+      "modelId": "IM6001-BTP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-BTP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "camera",
+      "vendor": "Ubiquiti",
+      "model": "UniFi Protect G3 Bullet",
+      "modelId": "UVC G3",
+      "firmware": "4.75.66",
+      "protocol": "UniFi Protect",
+      "radio": null,
+      "via": "UniFi Protect",
+      "integration": "unifiprotect",
+      "integrationName": "UniFi Protect",
+      "room": null,
+      "links": {
+        "product": "https://store.ui.com/us/en/category/all-cameras-nvrs",
+        "integration": "https://www.home-assistant.io/integrations/unifiprotect/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "camera",
+      "vendor": "Ubiquiti",
+      "model": "UniFi Protect G3 Dome",
+      "modelId": "UVC G3 Dome",
+      "firmware": "4.75.66",
+      "protocol": "UniFi Protect",
+      "radio": null,
+      "via": "UniFi Protect",
+      "integration": "unifiprotect",
+      "integrationName": "UniFi Protect",
+      "room": null,
+      "links": {
+        "product": "https://store.ui.com/us/en/category/all-cameras-nvrs",
+        "integration": "https://www.home-assistant.io/integrations/unifiprotect/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "climate sensor",
+      "vendor": "Aqara",
+      "model": "Temperature and humidity sensor WSDCGQ11LM",
+      "modelId": "WSDCGQ11LM",
+      "firmware": "3000-0001",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/WSDCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "climate sensor",
+      "vendor": "Aqara",
+      "model": "Temperature and humidity sensor WSDCGQ11LM",
+      "modelId": "WSDCGQ11LM",
+      "firmware": "3000-0001",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the office",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/WSDCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "contact sensor",
+      "vendor": "Aqara",
+      "model": "Door and window sensor MCCGQ11LM",
+      "modelId": "MCCGQ11LM",
+      "firmware": "3000-0001",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/MCCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "contact sensor",
+      "vendor": "Aqara",
+      "model": "Door and window sensor MCCGQ11LM",
+      "modelId": "MCCGQ11LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/MCCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "contact sensor",
+      "vendor": "SmartThings",
+      "model": "Multipurpose sensor (2018) IM6001-MPP01",
+      "modelId": "IM6001-MPP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-MPP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "contact sensor",
+      "vendor": "SONOFF",
+      "model": "Contact sensor SNZB-04",
+      "modelId": "SNZB-04",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/SNZB-04.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "contact sensor",
+      "vendor": "Tuya",
+      "model": "Rechargeable Zigbee contact sensor SNTZ007",
+      "modelId": "SNTZ007",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/SNTZ007.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "contact sensor",
+      "vendor": "Xiaomi",
+      "model": "Mi door and window sensor MCCGQ01LM",
+      "modelId": "MCCGQ01LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/MCCGQ01LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "GE",
+      "model": "Zigbee in-wall smart dimmer 45857GE",
+      "modelId": "45857GE",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the laundry room",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/45857GE.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "10.1.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the kitchen",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the family room",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "12.1.1",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the guest restroom",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "11.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "10.1.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "10.1.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the guest bedroom",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "14.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Martin Jerry",
+      "model": "Dimmer MJ-SD01",
+      "modelId": null,
+      "firmware": "14.3.0.2",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the office",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_MJ-SD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Tuya-based",
+      "model": "Tuya MCU dimmer, such as the Martin Jerry RP-STD01",
+      "modelId": null,
+      "firmware": "11.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the hallway",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_RP-STD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Tuya-based",
+      "model": "Tuya MCU dimmer, such as the Martin Jerry RP-STD01",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_RP-STD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "dimmer",
+      "vendor": "Tuya-based",
+      "model": "Tuya MCU dimmer, such as the Martin Jerry RP-STD01",
+      "modelId": null,
+      "firmware": "14.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the living room",
+      "links": {
+        "product": "https://templates.blakadder.com/martin_jerry_RP-STD01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "doorbell",
+      "vendor": "Ubiquiti",
+      "model": "UniFi Protect G4 Doorbell",
+      "modelId": "UVC G4 Doorbell",
+      "firmware": "5.6.25",
+      "protocol": "UniFi Protect",
+      "radio": null,
+      "via": "UniFi Protect",
+      "integration": "unifiprotect",
+      "integrationName": "UniFi Protect",
+      "room": null,
+      "links": {
+        "product": "https://store.ui.com/us/en/category/all-cameras-nvrs",
+        "integration": "https://www.home-assistant.io/integrations/unifiprotect/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "fan controller",
+      "vendor": "SONOFF",
+      "model": "iFan03 fan and light controller",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "a bedroom",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_ifan03.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "fan controller",
+      "vendor": "SONOFF",
+      "model": "iFan03 fan and light controller",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the guest bedroom",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_ifan03.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "fan controller",
+      "vendor": "SONOFF",
+      "model": "iFan03 fan and light controller",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the family room",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_ifan03.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "fan controller",
+      "vendor": "SONOFF",
+      "model": "iFan03 fan and light controller",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the patio",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_ifan03.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "filament system",
+      "vendor": "Bambu Lab",
+      "model": "AMS",
+      "modelId": null,
+      "firmware": "00.00.06.75",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "bambu_lab",
+      "integration": "bambu_lab",
+      "integrationName": "Bambu Lab",
+      "room": "the office",
+      "links": {
+        "product": "https://bambulab.com/en/x1",
+        "integration": "https://github.com/greghesp/ha-bambulab"
+      },
+      "count": 1
+    },
+    {
+      "kind": "filament system",
+      "vendor": "Bambu Lab",
+      "model": "AMS 2 Pro",
+      "modelId": null,
+      "firmware": "02.00.19.68",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "bambu_lab",
+      "integration": "bambu_lab",
+      "integrationName": "Bambu Lab",
+      "room": "the office",
+      "links": {
+        "product": "https://bambulab.com/en/x1",
+        "integration": "https://github.com/greghesp/ha-bambulab"
+      },
+      "count": 1
+    },
+    {
+      "kind": "hub",
+      "vendor": "Logitech",
+      "model": "Harmony Hub",
+      "modelId": null,
+      "firmware": "4.15.600",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "harmony",
+      "integration": "harmony",
+      "integrationName": "Logitech Harmony Hub",
+      "room": "the family room",
+      "links": {
+        "product": "https://www.logitech.com/",
+        "integration": "https://www.home-assistant.io/integrations/harmony/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "hub",
+      "vendor": "Nortek",
+      "model": "HUSBZB-1 Z-Wave and Zigbee USB stick",
+      "modelId": null,
+      "firmware": "4.32",
+      "protocol": "Z-Wave",
+      "radio": "Z-Wave",
+      "via": "Z-Wave JS",
+      "integration": "zwave_js",
+      "integrationName": "Z-Wave",
+      "room": "the hallway",
+      "links": {
+        "product": "https://www.home-assistant.io/integrations/zwave_js/",
+        "integration": "https://www.home-assistant.io/integrations/zwave_js/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "hub",
+      "vendor": "Philips Hue",
+      "model": "Hue Bridge BSB002",
+      "modelId": "BSB002",
+      "firmware": "6.7.1978827000",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Hue Bridge",
+      "integration": "hue",
+      "integrationName": "Philips Hue",
+      "room": "the living room",
+      "links": {
+        "product": "https://www.philips-hue.com/en-us/p/hue-bridge/046677458478",
+        "integration": "https://www.home-assistant.io/integrations/hue/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "hub",
+      "vendor": "Texas Instruments",
+      "model": "Z-Stack 3.x.0 Zigbee coordinator",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "hub",
+      "vendor": "Ubiquiti",
+      "model": "UniFi Cloud Key Gen2 Plus",
+      "modelId": "UCK-G2-PLUS",
+      "firmware": "7.4.118",
+      "protocol": "UniFi Protect",
+      "radio": null,
+      "via": "UniFi Protect",
+      "integration": "unifiprotect",
+      "integrationName": "UniFi Protect",
+      "room": "the hallway",
+      "links": {
+        "product": "https://store.ui.com/us/en/category/all-cameras-nvrs",
+        "integration": "https://www.home-assistant.io/integrations/unifiprotect/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "leak sensor",
+      "vendor": "Linkind",
+      "model": "Water leak sensor LS21001",
+      "modelId": "LS21001",
+      "firmware": "2.08",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/LS21001.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "leak sensor",
+      "vendor": "SmartThings",
+      "model": "Water leak sensor (2018) IM6001-WLP01",
+      "modelId": "IM6001-WLP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the kitchen",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-WLP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "leak sensor",
+      "vendor": "SmartThings",
+      "model": "Water leak sensor (2018) IM6001-WLP01",
+      "modelId": "IM6001-WLP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-WLP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "leak sensor",
+      "vendor": "SmartThings",
+      "model": "Water leak sensor (2018) IM6001-WLP01",
+      "modelId": "IM6001-WLP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the main bathroom",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-WLP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "leak sensor",
+      "vendor": "SmartThings",
+      "model": "Water leak sensor (2018) IM6001-WLP01",
+      "modelId": "IM6001-WLP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "a bathroom",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-WLP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "Athom",
+      "model": "USB sound-reactive WLED controller",
+      "modelId": null,
+      "firmware": "0.14.4",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the family room",
+      "links": {
+        "product": "https://www.athom.tech/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "WLED",
+      "model": "WLED LED controller",
+      "modelId": null,
+      "firmware": "0.15.3",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the patio",
+      "links": {
+        "product": "https://kno.wled.ge/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "WLED",
+      "model": "WLED LED controller",
+      "modelId": null,
+      "firmware": "0.15.3",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the office",
+      "links": {
+        "product": "https://kno.wled.ge/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "WLED",
+      "model": "WLED LED controller",
+      "modelId": null,
+      "firmware": "0.15.3",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the kitchen",
+      "links": {
+        "product": "https://kno.wled.ge/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "WLED",
+      "model": "WLED LED controller",
+      "modelId": null,
+      "firmware": "0.15.3",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the garage",
+      "links": {
+        "product": "https://kno.wled.ge/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "WLED",
+      "model": "WLED LED controller",
+      "modelId": null,
+      "firmware": "0.15.2",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the family room",
+      "links": {
+        "product": "https://kno.wled.ge/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "LED controller",
+      "vendor": "WLED",
+      "model": "WLED LED controller",
+      "modelId": null,
+      "firmware": "0.15.3",
+      "protocol": "WLED",
+      "radio": "Wi-Fi",
+      "via": "WLED JSON API",
+      "integration": "wled",
+      "integrationName": "WLED",
+      "room": "the living room",
+      "links": {
+        "product": "https://kno.wled.ge/",
+        "integration": "https://www.home-assistant.io/integrations/wled/"
+      },
+      "count": 3
+    },
+    {
+      "kind": "light",
+      "vendor": "Athom",
+      "model": "15W RGBCW bulb LB01-15W",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the attic",
+      "links": {
+        "product": "https://templates.blakadder.com/athom_LB01-15W-E27.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "light",
+      "vendor": "Athom",
+      "model": "15W RGBCW bulb LB01-15W",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the spa",
+      "links": {
+        "product": "https://templates.blakadder.com/athom_LB01-15W-E27.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "light",
+      "vendor": "Athom",
+      "model": "7W RGBCCT bulb LB01-7W",
+      "modelId": null,
+      "firmware": "12.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the living room",
+      "links": {
+        "product": "https://templates.blakadder.com/athom_LB01-7W-B22.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "light",
+      "vendor": "Athom",
+      "model": "7W RGBCCT bulb LB01-7W",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the family room",
+      "links": {
+        "product": "https://templates.blakadder.com/athom_LB01-7W-B22.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "light",
+      "vendor": "DORESshop",
+      "model": "E12 candelabra bulb",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the patio",
+      "links": {
+        "product": null,
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "light",
+      "vendor": "KAUF",
+      "model": "RGBWW smart bulb",
+      "modelId": null,
+      "firmware": "12.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/kauf_BLF10.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "light",
+      "vendor": "KAUF",
+      "model": "RGBWW smart bulb",
+      "modelId": null,
+      "firmware": "12.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the family room",
+      "links": {
+        "product": "https://templates.blakadder.com/kauf_BLF10.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "light",
+      "vendor": "Lohas",
+      "model": "RGBCW bulb LH-ZN037",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the front entry",
+      "links": {
+        "product": "https://templates.blakadder.com/lohas-ZN037.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "light",
+      "vendor": "Lohas",
+      "model": "RGBCW bulb LH-ZN037",
+      "modelId": null,
+      "firmware": "16.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the front entry",
+      "links": {
+        "product": "https://templates.blakadder.com/lohas-ZN037.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "light",
+      "vendor": "Lonsonho",
+      "model": "Zigbee 3.0 RGBW LED bulb ZB-RGBCW",
+      "modelId": "ZB-RGBCW",
+      "firmware": "1.0.9",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/ZB-RGBCW.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "light",
+      "vendor": "Philips Hue",
+      "model": "Hue color lamp LCT016",
+      "modelId": "LCT016",
+      "firmware": "1.116.12",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Hue Bridge",
+      "integration": "hue",
+      "integrationName": "Philips Hue",
+      "room": "the patio",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/9290012573A.html",
+        "integration": "https://www.home-assistant.io/integrations/hue/"
+      },
+      "count": 3
+    },
+    {
+      "kind": "light",
+      "vendor": "ReaFoo",
+      "model": "E26 RGBW bulb",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the family room",
+      "links": {
+        "product": "https://templates.blakadder.com/reafoo_A26.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "media player",
+      "vendor": "AirScreen",
+      "model": "Cast receiver app",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "cast",
+      "integration": "cast",
+      "integrationName": "Google Cast",
+      "room": null,
+      "links": {
+        "product": null,
+        "integration": "https://www.home-assistant.io/integrations/cast/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "media player",
+      "vendor": "Google",
+      "model": "Chromecast",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "cast",
+      "integration": "cast",
+      "integrationName": "Google Cast",
+      "room": null,
+      "links": {
+        "product": "https://store.google.com/",
+        "integration": "https://www.home-assistant.io/integrations/cast/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "media player",
+      "vendor": "Google",
+      "model": "Chromecast",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "cast",
+      "integration": "cast",
+      "integrationName": "Google Cast",
+      "room": "a bedroom",
+      "links": {
+        "product": "https://store.google.com/",
+        "integration": "https://www.home-assistant.io/integrations/cast/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "media player",
+      "vendor": "Google",
+      "model": "Chromecast",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "cast",
+      "integration": "cast",
+      "integrationName": "Google Cast",
+      "room": "the family room",
+      "links": {
+        "product": "https://store.google.com/",
+        "integration": "https://www.home-assistant.io/integrations/cast/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "media player",
+      "vendor": "Google",
+      "model": "Chromecast with Google TV",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "androidtv_remote",
+      "integration": "androidtv_remote",
+      "integrationName": "Android TV Remote",
+      "room": "the living room",
+      "links": {
+        "product": "https://store.google.com/",
+        "integration": "https://www.home-assistant.io/integrations/androidtv_remote/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "Aqara",
+      "model": "Motion sensor RTCGQ11LM",
+      "modelId": "RTCGQ11LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/RTCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "Aqara",
+      "model": "Motion sensor RTCGQ11LM",
+      "modelId": "RTCGQ11LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the guest restroom",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/RTCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "Aqara",
+      "model": "Motion sensor RTCGQ11LM",
+      "modelId": "RTCGQ11LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the garage",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/RTCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "Aqara",
+      "model": "Motion sensor RTCGQ11LM",
+      "modelId": "RTCGQ11LM",
+      "firmware": "3000-0001",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the office",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/RTCGQ11LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "Philips Hue",
+      "model": "Hue motion outdoor sensor 9290019758",
+      "modelId": "9290019758",
+      "firmware": "6.1.1.27575",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the front entry",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/9290019758.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "SmartThings",
+      "model": "Motion sensor (2017) STS-IRM-251",
+      "modelId": "STS-IRM-251",
+      "firmware": "R936_#19",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the family room",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/STS-IRM-251.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "SmartThings",
+      "model": "Motion sensor (2018) IM6001-MTP01",
+      "modelId": "IM6001-MTP01",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the laundry room",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/IM6001-MTP01.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "motion sensor",
+      "vendor": "Tuya",
+      "model": "PIR sensor RH3040",
+      "modelId": "RH3040",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the side entry",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/RH3040.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "night light",
+      "vendor": "Criacr",
+      "model": "Wi-Fi smart plug with night light, reflashed to ESPHome",
+      "modelId": null,
+      "firmware": "2026.11.3",
+      "protocol": "ESPHome",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the hallway",
+      "links": {
+        "product": "https://esphome.io/",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "night light",
+      "vendor": "Criacr",
+      "model": "Wi-Fi smart plug with night light, reflashed to ESPHome",
+      "modelId": null,
+      "firmware": "2026.11.3",
+      "protocol": "ESPHome",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the main bathroom",
+      "links": {
+        "product": "https://esphome.io/",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "phone",
+      "vendor": "Apple",
+      "model": "iPhone (iPhone15,2)",
+      "modelId": null,
+      "firmware": "18.5",
+      "protocol": "Companion app",
+      "radio": null,
+      "via": "Home Assistant app",
+      "integration": "mobile_app",
+      "integrationName": "Mobile App",
+      "room": null,
+      "links": {
+        "product": null,
+        "integration": "https://www.home-assistant.io/integrations/mobile_app/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "phone",
+      "vendor": "Samsung",
+      "model": "Galaxy SM-S901B",
+      "modelId": null,
+      "firmware": "36",
+      "protocol": "Companion app",
+      "radio": null,
+      "via": "Home Assistant app",
+      "integration": "mobile_app",
+      "integrationName": "Mobile App",
+      "room": null,
+      "links": {
+        "product": null,
+        "integration": "https://www.home-assistant.io/integrations/mobile_app/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "phone",
+      "vendor": "Samsung",
+      "model": "Galaxy SM-S936U1",
+      "modelId": null,
+      "firmware": "37",
+      "protocol": "Companion app",
+      "radio": null,
+      "via": "Home Assistant app",
+      "integration": "mobile_app",
+      "integrationName": "Mobile App",
+      "room": null,
+      "links": {
+        "product": null,
+        "integration": "https://www.home-assistant.io/integrations/mobile_app/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "presence sensor",
+      "vendor": "Athom",
+      "model": "mmWave presence sensor",
+      "modelId": null,
+      "firmware": "v1.0.2 (ESPHome 2024.10.3)",
+      "protocol": "ESPHome",
+      "radio": "Wi-Fi",
+      "via": "ESPHome API",
+      "integration": "esphome",
+      "integrationName": "ESPHome",
+      "room": "the family room",
+      "links": {
+        "product": "https://www.athom.tech/",
+        "integration": "https://www.home-assistant.io/integrations/esphome/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "printer",
+      "vendor": "Epson",
+      "model": "EcoTank ET-3850",
+      "modelId": null,
+      "firmware": "05.15.XB22Q5",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "ipp",
+      "integration": "ipp",
+      "integrationName": "Internet Printing Protocol (IPP)",
+      "room": null,
+      "links": {
+        "product": "https://epson.com/",
+        "integration": "https://www.home-assistant.io/integrations/ipp/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "relay",
+      "vendor": "Shelly",
+      "model": "Shelly 1 relay",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the guest restroom",
+      "links": {
+        "product": "https://templates.blakadder.com/shelly_1.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "relay",
+      "vendor": "SONOFF",
+      "model": "Basic relay",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the garage",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_basic.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "relay",
+      "vendor": "SONOFF",
+      "model": "Basic relay",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the patio",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_basic.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "Aqara",
+      "model": "Cube MFKZQ01LM",
+      "modelId": "MFKZQ01LM",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/MFKZQ01LM.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "IKEA",
+      "model": "RODRET wireless dimmer E2201",
+      "modelId": "E2201",
+      "firmware": "1.0.47",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the spa",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E2201.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "IKEA",
+      "model": "RODRET wireless dimmer E2201",
+      "modelId": "E2201",
+      "firmware": "1.0.47",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the office",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E2201.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "IKEA",
+      "model": "STYRBAR remote control",
+      "modelId": "E2001/E2002/E2313",
+      "firmware": "1.0.024",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the family room",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E2001_E2002_E2313.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "IKEA",
+      "model": "TRADFRI remote control",
+      "modelId": "E1524/E1810",
+      "firmware": "2.3.014",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the patio",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E1524_E1810.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "IKEA",
+      "model": "TRADFRI remote control",
+      "modelId": "E1524/E1810",
+      "firmware": "2.3.014",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E1524_E1810.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "remote",
+      "vendor": "IKEA",
+      "model": "TRADFRI remote control",
+      "modelId": "E1524/E1810",
+      "firmware": "2.3.014",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the living room",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E1524_E1810.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "repeater",
+      "vendor": "IKEA",
+      "model": "TRADFRI signal repeater E1746",
+      "modelId": "E1746",
+      "firmware": "2.3.086",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": "the front entry",
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E1746.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "server",
+      "vendor": "Raspberry Pi",
+      "model": "Raspberry Pi 5",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Host",
+      "radio": null,
+      "via": null,
+      "integration": "raspberry_pi",
+      "integrationName": "Raspberry Pi",
+      "room": null,
+      "links": {
+        "product": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+        "integration": "https://www.home-assistant.io/integrations/raspberry_pi/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart display",
+      "vendor": "Google",
+      "model": "Nest Hub",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "cast",
+      "integration": "cast",
+      "integrationName": "Google Cast",
+      "room": "the guest bedroom",
+      "links": {
+        "product": "https://store.google.com/",
+        "integration": "https://www.home-assistant.io/integrations/cast/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "Athom",
+      "model": "16A plug with power monitoring PG03",
+      "modelId": null,
+      "firmware": "12.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/athom_PG03-US16A.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "BN-LINK",
+      "model": "Smart plug BNC-60/U133TJ",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/bn-link_BNC-60_U133TJ.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 4
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "BN-LINK",
+      "model": "Smart plug BNC-60/U133TJ",
+      "modelId": null,
+      "firmware": "13.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/bn-link_BNC-60_U133TJ.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "Espressif",
+      "model": "ESP8266 (ESP-01 1MB)",
+      "modelId": null,
+      "firmware": "2026.11.3",
+      "protocol": "ESPHome",
+      "radio": "Wi-Fi",
+      "via": "ESPHome API",
+      "integration": "esphome",
+      "integrationName": "ESPHome",
+      "room": "the office",
+      "links": {
+        "product": "https://esphome.io/components/esp8266.html",
+        "integration": "https://www.home-assistant.io/integrations/esphome/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "GE",
+      "model": "Z-Wave outdoor plug-in switch 14288",
+      "modelId": null,
+      "firmware": "5.26",
+      "protocol": "Z-Wave",
+      "radio": "Z-Wave",
+      "via": "Z-Wave JS",
+      "integration": "zwave_js",
+      "integrationName": "Z-Wave",
+      "room": "the front entry",
+      "links": {
+        "product": "https://devices.zwave-js.io/?jumpTo=0x0063:0x4f50:0x3032:0.0",
+        "integration": "https://www.home-assistant.io/integrations/zwave_js/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "Gosund",
+      "model": "Mini smart plug WP6",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/gosund_WP6.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "Gosund",
+      "model": "Mini smart plug WP6",
+      "modelId": null,
+      "firmware": "13.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/gosund_WP6.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "Gosund",
+      "model": "Mini smart plug WP6",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/gosund_WP6.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "IKEA",
+      "model": "TRADFRI control outlet",
+      "modelId": "E160x/E170x/E190x",
+      "firmware": "2.3.089",
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/E160x_E170x_E190x.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "SONOFF",
+      "model": "S31 plug with power monitoring",
+      "modelId": null,
+      "firmware": "13.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the garage",
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_S31.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "SONOFF",
+      "model": "S31 plug with power monitoring",
+      "modelId": null,
+      "firmware": "12.2.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": null,
+      "links": {
+        "product": "https://templates.blakadder.com/sonoff_S31.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "smart plug",
+      "vendor": "Sylvania",
+      "model": "SMART+ Smart Plug 72922-A",
+      "modelId": "72922-A",
+      "firmware": null,
+      "protocol": "Zigbee",
+      "radio": "Zigbee",
+      "via": "Zigbee2MQTT",
+      "integration": "mqtt",
+      "integrationName": "MQTT",
+      "room": null,
+      "links": {
+        "product": "https://www.zigbee2mqtt.io/devices/72922-A.html",
+        "integration": "https://www.home-assistant.io/integrations/mqtt/"
+      },
+      "count": 2
+    },
+    {
+      "kind": "tablet",
+      "vendor": "Apple",
+      "model": "iPad (iPad17,3)",
+      "modelId": null,
+      "firmware": "27.0.1",
+      "protocol": "Companion app",
+      "radio": null,
+      "via": "Home Assistant app",
+      "integration": "mobile_app",
+      "integrationName": "Mobile App",
+      "room": null,
+      "links": {
+        "product": null,
+        "integration": "https://www.home-assistant.io/integrations/mobile_app/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "TV",
+      "vendor": "LG",
+      "model": "OLED55C1PUB TV",
+      "modelId": null,
+      "firmware": "03.53.45",
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "webostv",
+      "integration": "webostv",
+      "integrationName": "LG webOS TV",
+      "room": "the living room",
+      "links": {
+        "product": "https://www.lg.com/us/tvs",
+        "integration": "https://www.home-assistant.io/integrations/webostv/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "TV",
+      "vendor": "LG",
+      "model": "OLED65B5PUA TV",
+      "modelId": null,
+      "firmware": null,
+      "protocol": "Wi-Fi/LAN",
+      "radio": null,
+      "via": "cast",
+      "integration": "cast",
+      "integrationName": "Google Cast",
+      "room": null,
+      "links": {
+        "product": "https://www.lg.com/us/tvs",
+        "integration": "https://www.home-assistant.io/integrations/cast/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "wall switch",
+      "vendor": "Athom",
+      "model": "1-gang wall switch SW131US",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the side entry",
+      "links": {
+        "product": "https://templates.blakadder.com/athom_SW13.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "wall switch",
+      "vendor": "Martin Jerry",
+      "model": "Wall switch MJ-S01",
+      "modelId": null,
+      "firmware": "10.0.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the family room",
+      "links": {
+        "product": "https://templates.blakadder.com/martin-jerry-MJ-S01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    },
+    {
+      "kind": "wall switch",
+      "vendor": "Martin Jerry",
+      "model": "Wall switch MJ-S01",
+      "modelId": null,
+      "firmware": "13.3.0",
+      "protocol": "Tasmota",
+      "radio": "Wi-Fi",
+      "via": "MQTT",
+      "integration": "tasmota",
+      "integrationName": "Tasmota",
+      "room": "the garage",
+      "links": {
+        "product": "https://templates.blakadder.com/martin-jerry-MJ-S01.html",
+        "integration": "https://www.home-assistant.io/integrations/tasmota/"
+      },
+      "count": 1
+    }
+  ],
+  "integrations": [
+    {
+      "domain": "tasmota",
+      "name": "Tasmota",
+      "url": "https://www.home-assistant.io/integrations/tasmota/",
+      "custom": false,
+      "devices": 48
+    },
+    {
+      "domain": "mqtt",
+      "name": "MQTT",
+      "url": "https://www.home-assistant.io/integrations/mqtt/",
+      "custom": false,
+      "devices": 47
+    },
+    {
+      "domain": "wled",
+      "name": "WLED",
+      "url": "https://www.home-assistant.io/integrations/wled/",
+      "custom": false,
+      "devices": 10
+    },
+    {
+      "domain": "cast",
+      "name": "Google Cast",
+      "url": "https://www.home-assistant.io/integrations/cast/",
+      "custom": false,
+      "devices": 8
+    },
+    {
+      "domain": "bambu_lab",
+      "name": "Bambu Lab",
+      "url": "https://github.com/greghesp/ha-bambulab",
+      "custom": true,
+      "devices": 4
+    },
+    {
+      "domain": "mobile_app",
+      "name": "Mobile App",
+      "url": "https://www.home-assistant.io/integrations/mobile_app/",
+      "custom": false,
+      "devices": 4
+    },
+    {
+      "domain": "hue",
+      "name": "Philips Hue",
+      "url": "https://www.home-assistant.io/integrations/hue/",
+      "custom": false,
+      "devices": 4
+    },
+    {
+      "domain": "unifiprotect",
+      "name": "UniFi Protect",
+      "url": "https://www.home-assistant.io/integrations/unifiprotect/",
+      "custom": false,
+      "devices": 4
+    },
+    {
+      "domain": "esphome",
+      "name": "ESPHome",
+      "url": "https://www.home-assistant.io/integrations/esphome/",
+      "custom": false,
+      "devices": 3
+    },
+    {
+      "domain": "zwave_js",
+      "name": "Z-Wave",
+      "url": "https://www.home-assistant.io/integrations/zwave_js/",
+      "custom": false,
+      "devices": 2
+    },
+    {
+      "domain": "androidtv_remote",
+      "name": "Android TV Remote",
+      "url": "https://www.home-assistant.io/integrations/androidtv_remote/",
+      "custom": false,
+      "devices": 1
+    },
+    {
+      "domain": "ipp",
+      "name": "Internet Printing Protocol (IPP)",
+      "url": "https://www.home-assistant.io/integrations/ipp/",
+      "custom": false,
+      "devices": 1
+    },
+    {
+      "domain": "webostv",
+      "name": "LG webOS TV",
+      "url": "https://www.home-assistant.io/integrations/webostv/",
+      "custom": false,
+      "devices": 1
+    },
+    {
+      "domain": "harmony",
+      "name": "Logitech Harmony Hub",
+      "url": "https://www.home-assistant.io/integrations/harmony/",
+      "custom": false,
+      "devices": 1
+    },
+    {
+      "domain": "raspberry_pi",
+      "name": "Raspberry Pi",
+      "url": "https://www.home-assistant.io/integrations/raspberry_pi/",
+      "custom": false,
+      "devices": 1
+    },
+    {
+      "domain": "analytics",
+      "name": "Analytics",
+      "url": "https://www.home-assistant.io/integrations/analytics/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "backup",
+      "name": "Backup",
+      "url": "https://www.home-assistant.io/integrations/backup/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "bluetooth",
+      "name": "Bluetooth",
+      "url": "https://www.home-assistant.io/integrations/bluetooth/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "min_max",
+      "name": "Combine the state of several sensors",
+      "url": "https://www.home-assistant.io/integrations/min_max/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "custom_icons",
+      "name": "Custom Icons",
+      "url": "https://github.com/thomasloven/hass-custom_icons",
+      "custom": true,
+      "devices": 0
+    },
+    {
+      "domain": "dropbox",
+      "name": "Dropbox",
+      "url": "https://www.home-assistant.io/integrations/dropbox/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "go2rtc",
+      "name": "go2rtc",
+      "url": "https://www.home-assistant.io/integrations/go2rtc/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "google_translate",
+      "name": "Google Translate text-to-speech",
+      "url": "https://www.home-assistant.io/integrations/google_translate/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "group",
+      "name": "Group",
+      "url": "https://www.home-assistant.io/integrations/group/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "marketplace",
+      "name": "HACS",
+      "url": "https://hacs.xyz/",
+      "custom": true,
+      "devices": 0
+    },
+    {
+      "domain": "hassio",
+      "name": "Home Assistant Supervisor",
+      "url": "https://www.home-assistant.io/integrations/hassio/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "ibeacon",
+      "name": "iBeacon Tracker",
+      "url": "https://www.home-assistant.io/integrations/ibeacon/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "met",
+      "name": "Meteorologisk institutt (Met.no)",
+      "url": "https://www.home-assistant.io/integrations/met/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "mpd",
+      "name": "Music Player Daemon (MPD)",
+      "url": "https://www.home-assistant.io/integrations/mpd/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "nodered",
+      "name": "Node-RED Companion",
+      "url": "https://zachowj.github.io/node-red-contrib-home-assistant-websocket/guide/custom_integration/",
+      "custom": true,
+      "devices": 0
+    },
+    {
+      "domain": "ollama",
+      "name": "Ollama",
+      "url": "https://www.home-assistant.io/integrations/ollama/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "rpi_power",
+      "name": "Raspberry Pi Power Supply Checker",
+      "url": "https://www.home-assistant.io/integrations/rpi_power/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "slack",
+      "name": "Slack",
+      "url": "https://www.home-assistant.io/integrations/slack/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "sun",
+      "name": "Sun",
+      "url": "https://www.home-assistant.io/integrations/sun/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "template",
+      "name": "Template",
+      "url": "https://www.home-assistant.io/integrations/template/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "thread",
+      "name": "Thread",
+      "url": "https://www.home-assistant.io/integrations/thread/",
+      "custom": false,
+      "devices": 0
+    },
+    {
+      "domain": "vulcan_brownout",
+      "name": "Vulcan Brownout",
+      "url": "https://github.com/declanshanaghy/vulcan-brownout",
+      "custom": true,
+      "devices": 0
+    }
+  ],
+  "apps": [
+    {
+      "name": "Samba share",
+      "version": "12.11.0",
+      "url": "https://github.com/home-assistant/addons/tree/master/samba"
+    },
+    {
+      "name": "Advanced SSH & Web Terminal",
+      "version": "24.2.1",
+      "url": "https://github.com/hassio-addons/addon-ssh"
+    },
+    {
+      "name": "Node-RED",
+      "version": "22.2.2",
+      "url": "https://nodered.org/"
+    },
+    {
+      "name": "ESPHome Device Builder",
+      "version": "2026.11.3",
+      "url": "https://esphome.io/"
+    },
+    {
+      "name": "Mosquitto broker",
+      "version": "7.1.3",
+      "url": "https://github.com/home-assistant/addons/tree/master/mosquitto"
+    },
+    {
+      "name": "Studio Code Server",
+      "version": "7.2.0",
+      "url": "https://github.com/hassio-addons/addon-vscode"
+    },
+    {
+      "name": "TasmoBackup",
+      "version": "1.08.01",
+      "url": "https://github.com/danmed/TasmoBackup"
+    },
+    {
+      "name": "chrony",
+      "version": "6.1.0",
+      "url": "https://github.com/hassio-addons/addon-chrony"
+    },
+    {
+      "name": "Z-Wave JS",
+      "version": "1.11.0",
+      "url": "https://zwave-js.io/"
+    }
+  ],
+  "frontend": [
+    {
+      "name": "Mushroom Themes",
+      "category": "theme",
+      "url": "https://github.com/piitaya/lovelace-mushroom-themes"
+    },
+    {
+      "name": "Platinum Weather Card",
+      "category": "plugin",
+      "url": "https://github.com/Makin-Things/platinum-weather-card"
+    },
+    {
+      "name": "Node-RED Companion",
+      "category": "integration",
+      "url": "https://github.com/zachowj/hass-node-red"
+    },
+    {
+      "name": "Event sensor",
+      "category": "integration",
+      "url": "https://github.com/azogue/eventsensor"
+    },
+    {
+      "name": "Hourly Weather Card",
+      "category": "plugin",
+      "url": "https://github.com/decompil3d/lovelace-hourly-weather"
+    },
+    {
+      "name": "Stack In Card",
+      "category": "plugin",
+      "url": "https://github.com/custom-cards/stack-in-card"
+    },
+    {
+      "name": "mini-graph-card",
+      "category": "plugin",
+      "url": "https://github.com/kalkih/mini-graph-card"
+    },
+    {
+      "name": "Mushroom",
+      "category": "plugin",
+      "url": "https://github.com/piitaya/lovelace-mushroom"
+    },
+    {
+      "name": "Swipe Card",
+      "category": "plugin",
+      "url": "https://github.com/bramkragten/swipe-card"
+    },
+    {
+      "name": "Fan Mode Button Row",
+      "category": "plugin",
+      "url": "https://github.com/finity69x2/fan-mode-button-row"
+    },
+    {
+      "name": "Metrology - Metro + Fluent + Windows Themes - by mmak.es",
+      "category": "theme",
+      "url": "https://github.com/Madelena/Metrology-for-Hass"
+    },
+    {
+      "name": "openweathermaphistory",
+      "category": "integration",
+      "url": "https://github.com/petergridge/openweathermaphistory"
+    },
+    {
+      "name": "card-mod",
+      "category": "plugin",
+      "url": "https://github.com/thomasloven/lovelace-card-mod"
+    },
+    {
+      "name": "button-card",
+      "category": "plugin",
+      "url": "https://github.com/custom-cards/button-card"
+    },
+    {
+      "name": "Light Entity Card",
+      "category": "plugin",
+      "url": "https://github.com/ljmerza/light-entity-card"
+    },
+    {
+      "name": "Bambu Lab",
+      "category": "integration",
+      "url": "https://github.com/greghesp/ha-bambulab"
+    },
+    {
+      "name": "layout-card",
+      "category": "plugin",
+      "url": "https://github.com/thomasloven/lovelace-layout-card"
+    },
+    {
+      "name": "hui-element",
+      "category": "plugin",
+      "url": "https://github.com/thomasloven/lovelace-hui-element"
+    },
+    {
+      "name": "Config Template Card",
+      "category": "plugin",
+      "url": "https://github.com/iantrich/config-template-card"
+    },
+    {
+      "name": "Custom-ui",
+      "category": "plugin",
+      "url": "https://github.com/Mariusthvdb/custom-ui"
+    },
+    {
+      "name": "Tabbed Card",
+      "category": "plugin",
+      "url": "https://github.com/kinghat/tabbed-card"
+    },
+    {
+      "name": "Frigate",
+      "category": "integration",
+      "url": "https://github.com/blakeblackshear/frigate-hass-integration"
+    },
+    {
+      "name": "Frigate Card",
+      "category": "plugin",
+      "url": "https://github.com/dermotduffy/advanced-camera-card"
+    },
+    {
+      "name": "Banner Card",
+      "category": "plugin",
+      "url": "https://github.com/nervetattoo/banner-card"
+    },
+    {
+      "name": "Timer Bar Card",
+      "category": "plugin",
+      "url": "https://github.com/rianadon/timer-bar-card"
+    },
+    {
+      "name": "Custom Icons",
+      "category": "integration",
+      "url": "https://github.com/thomasloven/hass-custom_icons"
+    },
+    {
+      "name": "Elegoo Printer",
+      "category": "integration",
+      "url": "https://github.com/danielcherubini/elegoo-homeassistant"
+    }
+  ],
+  "zigbee": {
+    "software": {
+      "name": "Zigbee2MQTT",
+      "version": "2.8.0-dev",
+      "url": "https://www.zigbee2mqtt.io/"
+    },
+    "coordinator": "ZStack3x0",
+    "devices": 44,
+    "routers": 6,
+    "endDevices": 38,
+    "batteryPowered": 38,
+    "links": 48,
+    "linkQuality": {
+      "min": 0,
+      "median": 170,
+      "max": 255
+    }
+  },
+  "esphome": [
+    {
+      "device": "the BBQ sentry",
+      "board": "nodemcu-32s",
+      "platform": "esp32",
+      "transport": "Native API",
+      "components": [
+        "gpio",
+        "ledc",
+        "max31856"
+      ]
+    },
+    {
+      "device": "a night light",
+      "board": "esp01_1m",
+      "platform": "esp8266",
+      "transport": "MQTT",
+      "components": [
+        "bh1750",
+        "esp8266_pwm",
+        "gpio",
+        "monochromatic"
+      ]
+    },
+    {
+      "device": "a night light",
+      "board": "esp01_1m",
+      "platform": "esp8266",
+      "transport": "MQTT",
+      "components": [
+        "bh1750",
+        "esp8266_pwm",
+        "gpio",
+        "monochromatic"
+      ]
+    }
+  ],
+  "voice": {
+    "conversation": "Ollama",
+    "model": "llama3.2:3b"
+  },
+  "timeline": [
+    {
+      "type": "repeat",
+      "what": "the A1 mini printer",
+      "name": "every 5 min",
+      "everySeconds": 300,
+      "cron": null,
+      "source": "Node-RED"
+    },
+    {
+      "type": "after",
+      "what": "announcements",
+      "name": "past bedtime?",
+      "at": "21:00",
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "the front entry",
+      "name": "every night",
+      "on": {
+        "event": "dusk",
+        "offsetMinutes": -30
+      },
+      "off": {
+        "time": "23:30"
+      },
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "dates": [],
+      "source": "Node-RED"
+    },
+    {
+      "type": "after",
+      "what": "the garage",
+      "name": "Evening?",
+      "at": "20:00",
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "the garage",
+      "name": "off every night",
+      "on": {
+        "time": "09:00"
+      },
+      "off": {
+        "time": "22:00"
+      },
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "dates": [],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "Valentine's Day",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -60
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "02-14"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "Paddy's Day",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -60
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "03-14",
+        "03-15",
+        "03-16",
+        "03-17",
+        "03-18"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "4th July",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -60
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "07-03",
+        "07-04",
+        "07-05"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "15th October",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -60
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "10-14",
+        "10-15",
+        "10-16"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "every night",
+      "on": {
+        "time": "23:30"
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "dates": [],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "Halloween",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -30
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "10-25",
+        "10-26",
+        "10-27",
+        "10-28",
+        "10-29",
+        "10-30",
+        "11-01",
+        "11-02",
+        "11-03"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "XMas 3",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -30
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "12-22",
+        "12-23",
+        "12-24",
+        "12-25",
+        "12-26",
+        "12-27",
+        "12-28",
+        "12-29",
+        "12-30",
+        "12-31",
+        "01-01",
+        "01-02"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "XMas 2",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -30
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "12-10",
+        "12-11",
+        "12-12",
+        "12-13",
+        "12-14",
+        "12-15",
+        "12-16",
+        "12-17",
+        "12-18",
+        "12-19",
+        "12-20",
+        "12-21"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "holiday lights",
+      "name": "XMas 1",
+      "on": {
+        "event": "sunset",
+        "offsetMinutes": -30
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [],
+      "dates": [
+        "12-01",
+        "12-02",
+        "12-03",
+        "12-04",
+        "12-05",
+        "12-06",
+        "12-07",
+        "12-08",
+        "12-09"
+      ],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "the living room",
+      "name": "every night",
+      "on": {
+        "event": "dusk",
+        "offsetMinutes": -120
+      },
+      "off": {
+        "time": "23:59"
+      },
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "dates": [],
+      "source": "Node-RED"
+    },
+    {
+      "type": "timer",
+      "what": "manual override reset",
+      "name": "Big Timer",
+      "on": {
+        "time": "03:00"
+      },
+      "off": {
+        "time": "03:15"
+      },
+      "days": [
+        "sun",
+        "mon",
+        "tue",
+        "wed",
+        "thu",
+        "fri",
+        "sat"
+      ],
+      "dates": [],
+      "source": "Node-RED"
+    },
+    {
+      "type": "repeat",
+      "what": "the X1-Carbon printer",
+      "name": "every 5 min",
+      "everySeconds": 300,
+      "cron": null,
+      "source": "Node-RED"
+    },
+    {
+      "type": "window",
+      "what": "time of day",
+      "from": "22:00",
+      "to": "05:00",
+      "source": "Node-RED"
+    },
+    {
+      "type": "window",
+      "what": "time of day",
+      "from": "10:00",
+      "to": "16:00",
+      "source": "Node-RED"
+    },
+    {
+      "type": "window",
+      "what": "time of day",
+      "from": "16:00",
+      "to": "22:00",
+      "source": "Node-RED"
+    },
+    {
+      "type": "window",
+      "what": "time of day",
+      "from": "05:00",
+      "to": "10:00",
+      "source": "Node-RED"
+    },
+    {
+      "type": "weekly-or-daily",
+      "what": "the weekly new-error report",
+      "day": "sun",
+      "at": "10:00",
+      "timeZone": "America/Los_Angeles",
+      "source": "cork"
+    },
+    {
+      "type": "weekly-or-daily",
+      "what": "critical security updates",
+      "day": null,
+      "at": "09:00",
+      "timeZone": "America/Los_Angeles",
+      "source": "cork"
+    },
+    {
+      "type": "weekly-or-daily",
+      "what": "the weekly Home Assistant update",
+      "day": "sat",
+      "at": "10:00",
+      "timeZone": "America/Los_Angeles",
+      "source": "cork"
+    },
+    {
+      "type": "backup",
+      "what": "Home Assistant backup",
+      "recurrence": "daily",
+      "days": [],
+      "at": null,
+      "keep": 30,
+      "destinations": [
+        "local",
+        "dropbox"
+      ],
+      "source": "Home Assistant"
+    }
+  ],
+  "eventTriggers": [
+    {
+      "kind": "contact sensor",
+      "triggers": 11,
+      "flows": []
+    },
+    {
+      "kind": "binary_sensor",
+      "triggers": 10,
+      "flows": [
+        "the family room",
+        "the front entry",
+        "the garage",
+        "the guest restroom",
+        "the hallway",
+        "the laundry room",
+        "the office",
+        "the patio",
+        "the side entry"
+      ]
+    },
+    {
+      "kind": "3D printer",
+      "triggers": 9,
+      "flows": [
+        "the A1 mini printer",
+        "the Mars 5 Ultra printer",
+        "the X1-Carbon printer"
+      ]
+    },
+    {
+      "kind": "motion sensor",
+      "triggers": 8,
+      "flows": [
+        "the front entry",
+        "the garage",
+        "the guest restroom",
+        "the laundry room",
+        "the office",
+        "the side entry"
+      ]
+    },
+    {
+      "kind": "remote",
+      "triggers": 8,
+      "flows": [
+        "the BBQ",
+        "the family room",
+        "the front entry",
+        "the living room",
+        "the office",
+        "the patio",
+        "the spa"
+      ]
+    },
+    {
+      "kind": "smart plug",
+      "triggers": 8,
+      "flows": [
+        "the A1 mini printer",
+        "the X1-Carbon printer",
+        "the garage",
+        "the laundry room"
+      ]
+    },
+    {
+      "kind": "leak sensor",
+      "triggers": 7,
+      "flows": [
+        "announcements"
+      ]
+    },
+    {
+      "kind": "MQTT message",
+      "triggers": 7,
+      "flows": [
+        "a bedroom",
+        "the garage",
+        "the hallway",
+        "the living room",
+        "the patio"
+      ]
+    },
+    {
+      "kind": "BBQ thermometer",
+      "triggers": 6,
+      "flows": [
+        "the BBQ"
+      ]
+    },
+    {
+      "kind": "button",
+      "triggers": 3,
+      "flows": [
+        "a wireless button",
+        "the garage",
+        "the living room"
+      ]
+    },
+    {
+      "kind": "mobile_app_notification_action",
+      "triggers": 2,
+      "flows": [
+        "Home Assistant automations"
+      ]
+    },
+    {
+      "kind": "relay",
+      "triggers": 2,
+      "flows": [
+        "announcements",
+        "the guest restroom"
+      ]
+    },
+    {
+      "kind": "camera",
+      "triggers": 1,
+      "flows": []
+    },
+    {
+      "kind": "dimmer",
+      "triggers": 1,
+      "flows": [
+        "the laundry room"
+      ]
+    },
+    {
+      "kind": "input_boolean",
+      "triggers": 1,
+      "flows": [
+        "the family room"
+      ]
+    },
+    {
+      "kind": "light",
+      "triggers": 1,
+      "flows": [
+        "the family room"
+      ]
+    },
+    {
+      "kind": "presence sensor",
+      "triggers": 1,
+      "flows": [
+        "the family room"
+      ]
+    },
+    {
+      "kind": "wall switch",
+      "triggers": 1,
+      "flows": [
+        "the side entry"
+      ]
+    }
+  ],
+  "software": [
+    {
+      "name": "Home Assistant",
+      "url": "https://www.home-assistant.io/"
+    },
+    {
+      "name": "Node-RED",
+      "url": "https://nodered.org/"
+    },
+    {
+      "name": "Mosquitto broker",
+      "url": "https://github.com/home-assistant/addons/tree/master/mosquitto"
+    },
+    {
+      "name": "Z-Wave JS",
+      "url": "https://zwave-js.io/"
+    },
+    {
+      "name": "Zigbee2MQTT",
+      "url": "https://www.zigbee2mqtt.io/"
+    },
+    {
+      "name": "ESPHome Device Builder",
+      "url": "https://esphome.io/"
+    },
+    {
+      "name": "Tasmota",
+      "url": "https://tasmota.github.io/docs/"
+    },
+    {
+      "name": "WLED",
+      "url": "https://kno.wled.ge/"
+    },
+    {
+      "name": "Ollama",
+      "url": "https://ollama.com/"
+    },
+    {
+      "name": "Advanced SSH & Web Terminal",
+      "url": "https://github.com/hassio-addons/addon-ssh"
+    },
+    {
+      "name": "Studio Code Server",
+      "url": "https://github.com/hassio-addons/addon-vscode"
+    },
+    {
+      "name": "chrony",
+      "url": "https://github.com/hassio-addons/addon-chrony"
+    },
+    {
+      "name": "Samba share",
+      "url": "https://github.com/home-assistant/addons/tree/master/samba"
+    },
+    {
+      "name": "TasmoBackup",
+      "url": "https://github.com/danmed/TasmoBackup"
+    }
+  ]
+}
