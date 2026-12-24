@@ -1,9 +1,15 @@
 import React, { useEffect } from "react";
 import Head from "next/head";
+import { useRouter } from "next/router";
 import Header from "./Header";
 import Footer from "./Footer";
 
+// what a link to a page shows when it is shared: its title, its description and one picture of the garden
+const SITE_URL = "https://www.shanaghy.com";
+const SHARE_IMAGE = `${SITE_URL}/assets/icons/hero-garden.png`;
+
 export default function Layout({ title, description, here, children, bare }) {
+  const pageUrl = SITE_URL + (useRouter().asPath || "/").split(/[?#]/)[0];
   useEffect(() => {
     // scroll-reveal: .rise elements fade in as they enter the viewport
     const els = document.querySelectorAll(".rise");
@@ -51,6 +57,15 @@ export default function Layout({ title, description, here, children, bare }) {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={SHARE_IMAGE} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={SHARE_IMAGE} />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="alternate" type="application/atom+xml" title="The Ballads" href="/feed.xml" />
