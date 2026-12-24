@@ -1,0 +1,561 @@
+<!-- ═══════════ BOG BACKDROP · the site-wide living ground (issue #211) ═══════════ -->
+<!-- decorative, aria-hidden; the scene itself is painted by the shared
+     /assets/js/bog-scene.js mounted once by the Layout chrome -->
+<div id="bog-grainfx" aria-hidden="true"></div>
+<div class="bog-vign" aria-hidden="true"></div>
+<div class="bog-bloom" aria-hidden="true"></div>
+<div id="bog-stage" aria-hidden="true"><canvas id="bog-scene"></canvas></div>
+
+<div class="runestrip">
+    <a class="rtab" href="/#grove-ai"><span class="rt-rune">ᚐ</span><span class="rt-label">Agents</span><span class="rt-count">×6</span></a>
+    <a class="rtab" href="/#grove-home"><span class="rt-rune">ᚓ</span><span class="rt-label">Hearth</span><span class="rt-count">×7</span></a>
+    <a class="rtab" href="/#grove-web"><span class="rt-rune">ᚔ</span><span class="rt-label">Webwork</span><span class="rt-count">×9</span></a>
+    <a class="rtab" href="/#grove-games"><span class="rt-rune">ᚊ</span><span class="rt-label">Games</span><span class="rt-count">×3</span></a>
+    <a class="rtab here" href="/#grove-print"><span class="rt-rune">ᚇ</span><span class="rt-label">Craft</span><span class="rt-count">×5</span></a>
+    <a class="rtab" href="/#grove-hardware"><span class="rt-rune">ᚅ</span><span class="rt-label">Elders</span><span class="rt-count">×19</span></a>
+    <a class="rtab" href="/#grove-misc"><span class="rt-rune">ᚏ</span><span class="rt-label">Curio</span><span class="rt-count">×2</span></a>
+    <a class="rtab" href="/#grove-keepers"><span class="rt-rune">ᚑ</span><span class="rt-label">Keepers</span><span class="rt-count">×3</span></a>
+  </div>
+
+
+<!-- ═══════════ ENGRAVED HEADER — THE STONE'S OWN SIGNAGE ═══════════ -->
+<header class="page-head">
+  <span class="ph-rune" aria-hidden="true">ᚇ</span>
+  <div class="signage">
+    <h1>Josephine's Hand and Feet</h1>
+    <p class="ph-grove"><span class="rune">ᚇ</span>Grove V · Preserving her beautiful natural form</p>
+<div class="ja head-gal">
+<section id="renders" class="gal gal-whole hf-head" aria-label="Renders of the cleaned hand and feet and of their print builds"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-fingertips-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-fingertips-after.jpg" alt="Clean mesh: The hand, cleaned: each finger with its own side" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Clean mesh</span>The hand, cleaned: each finger with its own side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-back-ridges-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-back-ridges-after.jpg" alt="Clean mesh: The back of the hand, its ridges levelled" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Clean mesh</span>The back of the hand, its ridges levelled</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-tops-clean.jpg"><img src="/assets/projects/josephine-hand-feet/feet-tops-clean.jpg" alt="Clean mesh: The tops of the feet, craters capped and the void bridged" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Clean mesh</span>The tops of the feet, craters capped and the void bridged</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-soles-clean.jpg"><img src="/assets/projects/josephine-hand-feet/feet-soles-clean.jpg" alt="Clean mesh: The soles, the plaster lumps lifted from under the toes" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Clean mesh</span>The soles, the plaster lumps lifted from under the toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-supported-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-supported-1.jpg" alt="Print build: The hand as it prints, supports and raft tinted" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Print build</span>The hand as it prints, supports and raft tinted</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-section-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-section-1.jpg" alt="Print build: The hand cut open: a 3 mm wall, the fingers solid" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Print build</span>The hand cut open: a 3 mm wall, the fingers solid</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-supported-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-supported-1.jpg" alt="Print build: The feet as they print, hanging by the ankle cuts" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Print build</span>The feet as they print, hanging by the ankle cuts</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-section-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-section-1.jpg" alt="Print build: A foot cut open through its drain holes" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Print build</span>A foot cut open through its drain holes</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</section>
+</div>
+  </div>
+</header>
+
+<main class="page ja">
+<div class="ja-tablet">
+<div class="ja-top">
+  <nav class="pipeline" aria-label="Stages"><div class="tabs" role="tablist" aria-label="Stages"><button type="button" role="tab" class="tab done" id="tab-scan" data-stage="scan" aria-controls="panel-scan" aria-selected="true" aria-disabled="false" tabindex="0" title="Casts and scan: done">Casts and scan<span class="vh">, done</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab done" id="tab-survey" data-stage="survey" aria-controls="panel-survey" aria-selected="false" aria-disabled="false" tabindex="-1" title="Defect survey: done">Defect survey<span class="vh">, done</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab done" id="tab-hand" data-stage="hand" aria-controls="panel-hand" aria-selected="false" aria-disabled="false" tabindex="-1" title="Hand: done">Hand<span class="vh">, done</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab done" id="tab-feet" data-stage="feet" aria-controls="panel-feet" aria-selected="false" aria-disabled="false" tabindex="-1" title="Feet: done">Feet<span class="vh">, done</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab done" id="tab-clean" data-stage="clean" aria-controls="panel-clean" aria-selected="false" aria-disabled="false" tabindex="-1" title="Clean mesh: done">Clean mesh<span class="vh">, done</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab done" id="tab-print-prep" data-stage="print-prep" aria-controls="panel-print-prep" aria-selected="false" aria-disabled="false" tabindex="-1" title="Print prep: done">Print prep<span class="vh">, done</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab todo" id="tab-printing" data-stage="printing" aria-controls="panel-printing" aria-selected="false" aria-disabled="false" tabindex="-1" title="Printing: not yet">Printing<span class="vh">, not yet</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab todo" id="tab-case" data-stage="case" aria-controls="panel-case" aria-selected="false" aria-disabled="false" tabindex="-1" title="Stand and box: not yet">Stand and box<span class="vh">, not yet</span></button>
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 30 12"><path d="M0 6H23"/><path class="head" d="M22 1.5L30 6L22 10.5Z"/></svg></span>
+<button type="button" role="tab" class="tab todo" id="tab-mounting" data-stage="mounting" aria-controls="panel-mounting" aria-selected="false" aria-disabled="false" tabindex="-1" title="Mounting: not yet">Mounting<span class="vh">, not yet</span></button>
+</div></nav>
+</div>
+<div class="ja-main">
+<div class="panel" role="tabpanel" id="panel-scan" aria-labelledby="tab-scan" data-stage="scan" tabindex="0">
+<section id="casts"><h2>The casts and the scan</h2>
+<div class="pk-split"><div class="pk-text"><ul class="pk-list">
+<li><b>The casts:</b> plaster casts of Josephine's hand and of her two feet, the feet cast together in one piece. They are the only originals.</li>
+<li><b>The scanner:</b> a Creality Pika 3D scanner, worked from the CrealityScan app.</li>
+<li><b>Scanned twice:</b> a second scan gave a cleaner mesh, and it is the one everything here is made from.</li>
+<li><b>Life size:</b> the hand is about 45.5 × 60.6 × 49.1 mm, the two feet together about 86 × 59 × 90 mm. Everything stays at 1:1.</li>
+<li><b>Dense:</b> 1.4 million triangles in the hand, 4 million in the feet.</li>
+<li><b>Kept safe:</b> the raw scan projects stay untouched and out of git, on Google Drive. The repository keeps a checksum manifest of every file, so a restored copy can be proved identical.</li>
+</ul></div><div class="grid pk-one"><figure><img src="/assets/projects/josephine-hand-feet/scan-hand-back.jpg" alt="The hand as scanned, from the back. The blue lines mark where the fingers were later cut apart" width="900" height="900" loading="lazy"><figcaption>The hand as scanned, from the back. The blue lines mark where the fingers were later cut apart</figcaption></figure></div></div>
+<h3>The scans as exported</h3>
+<div id="gal-2" class="gal gal-whole" role="group" aria-label="The scans as exported"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/scan-hand-back.jpg"><img src="/assets/projects/josephine-hand-feet/scan-hand-back.jpg" alt="Hand: From the back: the fingers joined by plaster" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>From the back: the fingers joined by plaster</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/scan-hand-fingertips.jpg"><img src="/assets/projects/josephine-hand-feet/scan-hand-fingertips.jpg" alt="Hand: From the fingertips" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>From the fingertips</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/scan-hand-side.jpg"><img src="/assets/projects/josephine-hand-feet/scan-hand-side.jpg" alt="Hand: From the little finger&#x27;s side, the flat wrist cut behind" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>From the little finger&#x27;s side, the flat wrist cut behind</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/scan-feet-tops.jpg"><img src="/assets/projects/josephine-hand-feet/scan-feet-tops.jpg" alt="Feet: From above: craters in the toes, a void in the left forefoot" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>From above: craters in the toes, a void in the left forefoot</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/scan-feet-soles.jpg"><img src="/assets/projects/josephine-hand-feet/scan-feet-soles.jpg" alt="Feet: The soles: rows of plaster lumps under the toes" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>The soles: rows of plaster lumps under the toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/scan-feet-side.jpg"><img src="/assets/projects/josephine-hand-feet/scan-feet-side.jpg" alt="Feet: From the outer side" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>From the outer side</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+<h3>The raw scans</h3>
+<ul class="pk-list">
+<li><b>Three passes each:</b> each cast was scanned in three passes,.</li>
+<li><b>Fused, then merged:</b> CrealityScan fused each pass into its own surface, then merged the three into one mesh.</li>
+<li><b>Geometry only:</b> the scans carry shape and no colour. Every picture on this page is a render of that shape.</li>
+<li><b>Exported once:</b> the merged mesh was exported as an STL at the merged mesh's full density. That file is read-only, and every repair is measured against it.</li>
+</ul>
+<details class="fold" open><summary>The raw scan projects in numbers</summary>
+<table><thead><tr><th>Raw scan project</th><th>Hand</th><th>Feet</th></tr></thead><tbody>
+<tr><th>Passes fused</th><td class="num">3</td><td class="num">3</td></tr>
+<tr><th>Triangles in each fused pass</th><td class="num">1,045,135 · 1,306,872 · 1,158,132</td><td class="num">3,555,556 · 3,606,678 · 2,858,983</td></tr>
+<tr><th>Triangles in the merged mesh</th><td class="num">1,433,046</td><td class="num">4,027,968</td></tr>
+<tr><th>Project files</th><td class="num">18</td><td class="num">19</td></tr>
+<tr><th>Project size</th><td class="num">2.5 GB</td><td class="num">2.9 GB</td></tr>
+</tbody></table>
+</details>
+<details class="fold"><summary>The scans in numbers</summary>
+<table><thead><tr><th>As exported</th><th>Hand</th><th>Feet</th></tr></thead><tbody>
+<tr><th>Size</th><td class="num">45.5 × 60.6 × 49.1 mm</td><td class="num">86.0 × 59.4 × 89.7 mm</td></tr>
+<tr><th>Triangles</th><td class="num">1,433,046</td><td class="num">4,027,968</td></tr>
+<tr><th>Open edges</th><td class="num">10</td><td class="num">0</td></tr>
+<tr><th>Crossing faces</th><td class="num">215</td><td class="num">1,119</td></tr>
+<tr><th>Tunnels</th><td class="num">not measurable while open</td><td class="num">166</td></tr>
+<tr><th>Shells</th><td class="num">3</td><td class="num">1</td></tr>
+</tbody></table>
+</details>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-survey" aria-labelledby="tab-survey" data-stage="survey" tabindex="0" hidden>
+<section id="survey"><h2>The defect survey</h2>
+<ul class="pk-list">
+<li><b>What a scan carries:</b> the cast's own faults, scanned faithfully (voids, beads and lumps of plaster, fingers cast together), and a few of the scanner's: seams where two passes met, noise, faces that cross each other.</li>
+<li><b>Marked on renders:</b> each mesh was rendered from every side and every defect ringed and labelled: G for the finger gaps, H for the rest of the hand, F for the feet. Fourteen entries on the hand, sixteen on the feet.</li>
+<li><b>Six colours:</b> <span class="hf-tag hf-holes">Holes to rebuild</span> <span class="hf-tag hf-gaps">Finger gaps</span> <span class="hf-tag hf-seams">Scan seams and noise</span> <span class="hf-tag hf-lumps">Beads, lumps and patches</span> <span class="hf-tag hf-kept">Kept as scanned</span> <span class="hf-tag hf-ask">A question for the owner</span></li>
+<li><b>Decided one at a time:</b> each defect was put to the owner on its own, with a before and after picture of the fix. Nothing changed without a yes, and several answers were to leave it alone.</li>
+<li><b>One fix at a time:</b> every fix starts from the latest repaired mesh and writes the next one. None is replayed from the raw scan.</li>
+</ul>
+<h3>The marked-up views</h3>
+<div id="gal-3" class="gal gal-whole hf-square" role="group" aria-label="The marked-up survey views"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-hand-palm.jpg"><img src="/assets/projects/josephine-hand-feet/survey-hand-palm.jpg" alt="Hand: Palm, with the owner&#x27;s three cuts in blue" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>Palm, with the owner&#x27;s three cuts in blue</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-hand-back.jpg"><img src="/assets/projects/josephine-hand-feet/survey-hand-back.jpg" alt="Hand: Back of the hand" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>Back of the hand</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-hand-fingertips.jpg"><img src="/assets/projects/josephine-hand-feet/survey-hand-fingertips.jpg" alt="Hand: From the fingertips" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>From the fingertips</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-hand-thumb-side.jpg"><img src="/assets/projects/josephine-hand-feet/survey-hand-thumb-side.jpg" alt="Hand: Thumb side" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>Thumb side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-feet-tops.jpg"><img src="/assets/projects/josephine-hand-feet/survey-feet-tops.jpg" alt="Feet: Tops of the feet" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Tops of the feet</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-feet-soles.jpg"><img src="/assets/projects/josephine-hand-feet/survey-feet-soles.jpg" alt="Feet: Soles" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Soles</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-feet-front.jpg"><img src="/assets/projects/josephine-hand-feet/survey-feet-front.jpg" alt="Feet: Toes from the front" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Toes from the front</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-feet-behind.jpg"><img src="/assets/projects/josephine-hand-feet/survey-feet-behind.jpg" alt="Feet: Heels and ankles from behind" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Heels and ankles from behind</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/survey-feet-inner.jpg"><img src="/assets/projects/josephine-hand-feet/survey-feet-inner.jpg" alt="Feet: Inner side" width="900" height="900" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Inner side</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+<div class="tables">
+<details class="fold"><summary>Hand: what was marked</summary>
+<table><tr><th>G1 to G3</th><td class="num">Index and middle, middle and ring, ring and little finger: joined by plaster webbing, cut apart by the owner</td></tr>
+<tr><th>G4</th><td class="num">The cuts run past the web into the palm</td></tr>
+<tr><th>G5</th><td class="num">Loose scraps and ragged flaps left by the cutting</td></tr>
+<tr><th>H1</th><td class="num">A stitched seam ringing the thumb at its joint</td></tr>
+<tr><th>H2</th><td class="num">A small point at the thumb's tip</td></tr>
+<tr><th>H3</th><td class="num">A ragged ridge in the web between thumb and palm</td></tr>
+<tr><th>H4</th><td class="num">Low wormy ridges across the back of the hand</td></tr>
+<tr><th>H5</th><td class="num">A flap and rough rim on the cuff</td></tr>
+<tr><th>H6</th><td class="num">A stitched seam round the wrist</td></tr>
+<tr><th>H7</th><td class="num">Beads along the finger-base crease on the palm</td></tr>
+<tr><th>H8</th><td class="num">Debris at the little fingertip</td></tr>
+<tr><th>H9</th><td class="num">Mesh faults: open edges, a floating speck, crossing faces</td></tr>
+</table>
+</details>
+<details class="fold"><summary>Feet: what was marked</summary>
+<table><tr><th>F1</th><td class="num">Four craters on top of the right foot's toes</td></tr>
+<tr><th>F2</th><td class="num">A large void on top of the left forefoot</td></tr>
+<tr><th>F3</th><td class="num">A crater in the left little toe</td></tr>
+<tr><th>F4</th><td class="num">Pinholes and beads behind the right foot's craters</td></tr>
+<tr><th>F5</th><td class="num">The crease on top of the right foot: her skin</td></tr>
+<tr><th>F6</th><td class="num">The fake toes: lumps of plaster under and between the toes</td></tr>
+<tr><th>F7</th><td class="num">Bumps and dimples on the heels</td></tr>
+<tr><th>F8</th><td class="num">Beads near the ankle cuts</td></tr>
+<tr><th>F9</th><td class="num">Raised flat patches beside the ankle cuts</td></tr>
+<tr><th>F10</th><td class="num">Pits and a ledge on the left toes beside the void</td></tr>
+<tr><th>F11</th><td class="num">A tag between the feet and the ragged join where they touch</td></tr>
+<tr><th>F12</th><td class="num">A lump with a pit at the front of the right ankle</td></tr>
+<tr><th>F13</th><td class="num">Slits and ridges down the inner ankle</td></tr>
+<tr><th>F14</th><td class="num">A row of pits across the back of the heel</td></tr>
+<tr><th>F15</th><td class="num">Pits in the toe tips</td></tr>
+<tr><th>F16</th><td class="num">Mesh faults: crossing faces and tunnels</td></tr>
+</table>
+</details>
+</div>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-hand" aria-labelledby="tab-hand" data-stage="hand" tabindex="0" hidden>
+<section id="hand-fingers"><h2>Fingers cast together</h2>
+<div class="pk-split"><div class="pk-text"><ul class="pk-list">
+<li><b>Webbed in plaster:</b> the cast joined the index to the middle finger, the middle to the ring and the ring to the little finger with lumpy plaster webbing.</li>
+<li><b>Three cuts by hand:</b> the owner cut three slots in the scan along the joins. Faces were removed; nothing was added or moved. The cuts give the line of each gap.</li>
+<li><b>A side for each finger:</b> the repair built each finger its own rounded side inside its slot. Where a cut ran on past the web into the palm, nothing was cut, so the palm there is the scan's own skin.</li>
+<li><b>Gaps:</b> 0.66, 0.78 and 0.71 mm at their narrowest, so the fingers keep their width and still print apart in resin. The index and middle fingers overlap, and that gap runs at about 35° through the hand.</li>
+<li><b>A soft web at each root:</b> each gap first ended in a narrow slot the full thickness of the hand. Material was added back there as a smooth saddle, inside the scan's own solid, reaching 1.7 to 1.9 mm from the root.</li>
+<li><b>The ring finger's side:</b> one cut had run on into the ring finger's own skin. The scan's own solid was put back there, 4.3 mm³ of it, so the side follows the scan's outline.</li>
+<li><b>Plain walls:</b> the new sides carry no skin relief. Smooth and rounded was the aim.</li>
+</ul></div><div class="grid pk-one"><figure><img src="/assets/projects/josephine-hand-feet/survey-hand-back.jpg" alt="The back of the hand in the survey: the three joins ringed in blue" width="900" height="900" loading="lazy"><figcaption>The back of the hand in the survey: the three joins ringed in blue</figcaption></figure></div></div>
+<h3>The owner's cuts</h3>
+<div class="grid "><figure><img src="/assets/projects/josephine-hand-feet/cut-palm.jpg" alt="From the palm" width="900" height="900" loading="lazy"><figcaption>From the palm</figcaption></figure>
+<figure><img src="/assets/projects/josephine-hand-feet/cut-back.jpg" alt="From the back" width="900" height="900" loading="lazy"><figcaption>From the back</figcaption></figure>
+<figure><img src="/assets/projects/josephine-hand-feet/cut-fingertips.jpg" alt="From the fingertips" width="900" height="900" loading="lazy"><figcaption>From the fingertips</figcaption></figure>
+</div>
+<h3>The finger gaps, before and after</h3>
+<div id="gal-4" class="gal gal-whole hf-pairs" role="group" aria-label="The finger gaps, before and after"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-palm-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-palm-before.jpg" alt="The gaps from the palm, before: The owner&#x27;s cuts, from the palm" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The owner&#x27;s cuts, from the palm</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-palm-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-palm-after.jpg" alt="The gaps from the palm, after: Each finger with its own rounded side" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Each finger with its own rounded side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-back-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-back-before.jpg" alt="The gaps from the back, before: The cuts from the back, ragged at their edges" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The cuts from the back, ragged at their edges</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-back-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-back-after.jpg" alt="The gaps from the back, after: Clean gaps, the scraps gone" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Clean gaps, the scraps gone</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-fingertips-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-fingertips-before.jpg" alt="The gaps from the fingertips, before: From the fingertips" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>From the fingertips</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-fingertips-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-fingertips-after.jpg" alt="The gaps from the fingertips, after: The gaps run clear to the tips" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The gaps run clear to the tips</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-ring-little-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-ring-little-before.jpg" alt="Ring and little finger, before: Ring and little finger, the most merged pair" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Ring and little finger, the most merged pair</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-gaps-ring-little-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-gaps-ring-little-after.jpg" alt="Ring and little finger, after: Two fingers, each its own width" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Two fingers, each its own width</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-webs-back-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-webs-back-before.jpg" alt="The webs from the back, before: Each gap a slot the full thickness of the hand" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Each gap a slot the full thickness of the hand</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-webs-back-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-webs-back-after.jpg" alt="The webs from the back, after: A soft web at each root" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>A soft web at each root</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-webs-ring-little-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-webs-ring-little-before.jpg" alt="The ring and little finger&#x27;s web, before: The slot at the ring and little finger&#x27;s root" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The slot at the ring and little finger&#x27;s root</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-webs-ring-little-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-webs-ring-little-after.jpg" alt="The ring and little finger&#x27;s web, after: Its web, added back inside the scan&#x27;s own solid" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Its web, added back inside the scan&#x27;s own solid</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-ring-side-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-ring-side-before.jpg" alt="The ring finger&#x27;s side, before: A nub left on the ring finger&#x27;s side" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A nub left on the ring finger&#x27;s side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-ring-side-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-ring-side-after.jpg" alt="The ring finger&#x27;s side, after: The scan&#x27;s own outline, put back" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The scan&#x27;s own outline, put back</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+</section>
+
+<section id="hand-rest"><h2>Thumb, back, cuff and crease</h2>
+<ul class="pk-list">
+<li><b>Thumb seam:</b> a stitched line where two scan passes met, right round the thumb at its joint. Smoothed in place, moving the surface 0.18 mm at most; a soft shallow groove remains on the line.</li>
+<li><b>Thumb tip:</b> a small point with a ridge beside it, rounded off along the thumb's own sides. No nail was invented.</li>
+<li><b>Thumb web:</b> a ragged ridge with beads and folds, where the scanner saw the pocket badly. Cut down and refilled smooth along the web.</li>
+<li><b>Back of the hand:</b> low wormy ridges levelled onto the surface around them, and the skin's relief stamped back on from untouched skin nearby. Faint traces of the two longest still show in raking light.</li>
+<li><b>Cuff:</b> a hooked notch at the tip of the cuff's flare trimmed away. The flare itself stays.</li>
+<li><b>Palm crease:</b> beads along the finger-base crease smoothed down, so it reads as her crease. The crease itself stays.</li>
+<li><b>Mesh faults:</b> seven small faults, each remeshed inside a ball 0.6 to 1.0 mm across.</li>
+</ul>
+<div id="gal-5" class="gal gal-whole hf-pairs" role="group" aria-label="Thumb, back, cuff and crease, before and after"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-seam-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-seam-before.jpg" alt="The thumb seam, before: A stitched seam ringing the thumb, a point at its tip" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A stitched seam ringing the thumb, a point at its tip</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-seam-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-seam-after.jpg" alt="The thumb seam, after: The seam smoothed, the tip rounded" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The seam smoothed, the tip rounded</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-seam-close-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-seam-close-before.jpg" alt="The thumb seam, close, before: The seam, close up" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The seam, close up</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-seam-close-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-seam-close-after.jpg" alt="The thumb seam, close, after: A soft shallow groove on the line" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>A soft shallow groove on the line</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-tip-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-tip-before.jpg" alt="The thumb tip, before: A small point at the thumb&#x27;s tip" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A small point at the thumb&#x27;s tip</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-tip-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-tip-after.jpg" alt="The thumb tip, after: Rounded along the thumb&#x27;s own sides" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Rounded along the thumb&#x27;s own sides</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-web-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-web-before.jpg" alt="The thumb web, before: A ragged ridge in the web between thumb and palm" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A ragged ridge in the web between thumb and palm</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-thumb-web-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-thumb-web-after.jpg" alt="The thumb web, after: Refilled smooth along the web" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Refilled smooth along the web</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-back-ridges-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-back-ridges-before.jpg" alt="The back of the hand, before: Low ridges across the back of the hand" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Low ridges across the back of the hand</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-back-ridges-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-back-ridges-after.jpg" alt="The back of the hand, after: Levelled, the skin&#x27;s relief laid back" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Levelled, the skin&#x27;s relief laid back</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-cuff-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-cuff-before.jpg" alt="The cuff&#x27;s flare, before: A hooked notch at the tip of the cuff&#x27;s flare" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A hooked notch at the tip of the cuff&#x27;s flare</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-cuff-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-cuff-after.jpg" alt="The cuff&#x27;s flare, after: The notch trimmed; the flare stays" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The notch trimmed; the flare stays</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-palm-crease-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-palm-crease-before.jpg" alt="The palm crease, before: Beads along the finger-base crease" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Beads along the finger-base crease</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-palm-crease-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-palm-crease-after.jpg" alt="The palm crease, after: A soft crease" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>A soft crease</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-mesh-fault-before.jpg"><img src="/assets/projects/josephine-hand-feet/hand-mesh-fault-before.jpg" alt="A mesh fault on the wrist seam, before: A pinhole mesh fault in the wrist seam" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A pinhole mesh fault in the wrist seam</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/hand-mesh-fault-after.jpg"><img src="/assets/projects/josephine-hand-feet/hand-mesh-fault-after.jpg" alt="A mesh fault on the wrist seam, after: Patched; the seam itself stays" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Patched; the seam itself stays</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+</section>
+
+<section id="hand-kept"><h2>Left as cast</h2>
+<ul class="pk-list">
+<li><b>The cuff's flared corner:</b> it is the cuff's own flare where it meets the cut face. The owner's decision: it stays.</li>
+<li><b>The seam round the wrist:</b> it may be the mould's own edge. Only three pinhole mesh faults in it were patched.</li>
+<li><b>Small lumps on the middle and ring fingers, two beads on the palm:</b> they may be her skin. They stay.</li>
+<li><b>The flat wrist cut:</b> the cast's own base, and the place for the drain holes.</li>
+</ul>
+<details class="fold"><summary>What each repair changed</summary>
+<table class="hf-wide-table"><thead><tr><th>Id</th><th>Defect</th><th>What the repair did</th><th>Result</th></tr></thead><tbody>
+<tr><th>G1 to G5</th><td class="num">Three pairs of fingers joined by plaster webbing</td><td class="num">A gap cut along the centre of each of the owner's cuts, each finger left with its own rounded side; loose scraps deleted</td><td class="num">Gaps of 0.66, 0.78 and 0.71 mm at their narrowest</td></tr>
+<tr><th>Gap roots</th><td class="num">Beads, folds and slits where the palm meets the fingers</td><td class="num">Smoothed in place inside the owner's three marked spots</td><td class="num">The finger-base crease stays as a soft crease</td></tr>
+<tr><th>Webs</th><td class="num">Each gap ended in a narrow slot the full thickness of the hand</td><td class="num">A smooth saddle added back at each root, inside the scan's own solid; the gaps held to 0.6 mm or more</td><td class="num">Webs reach 1.7 to 1.9 mm from the root. The fill in the ring and little finger's palm pocket is invented material, approved</td></tr>
+<tr><th>Ring finger's side</th><td class="num">A cut ran on into the ring finger's own skin</td><td class="num">The scan's own solid put back, 4.3 mm³</td><td class="num">The side follows the scan's outline</td></tr>
+<tr><th>H1</th><td class="num">Stitched seam ringing the thumb</td><td class="num">Smoothed in place</td><td class="num">Largest move 0.18 mm</td></tr>
+<tr><th>H2</th><td class="num">Point at the thumb's tip</td><td class="num">Rounded off along the thumb's sides</td><td class="num">Largest move 0.50 mm</td></tr>
+<tr><th>H3</th><td class="num">Ragged ridge in the thumb web</td><td class="num">Cut down and refilled smooth</td><td class="num">Largest move 0.30 mm</td></tr>
+<tr><th>H4</th><td class="num">Ridges across the back of the hand</td><td class="num">Levelled, relief stamped back on from untouched skin</td><td class="num">Largest move 0.24 mm</td></tr>
+<tr><th>H5</th><td class="num">Hooked notch on the cuff's flare</td><td class="num">Trimmed, cut only</td><td class="num">Largest move 0.38 mm</td></tr>
+<tr><th>H7</th><td class="num">Beads along the palm crease</td><td class="num">Smoothed under the index, middle and ring fingers</td><td class="num">Largest move 0.22 mm</td></tr>
+<tr><th>H8</th><td class="num">Debris at the little fingertip</td><td class="num">Went with the finger gaps' clean-up</td><td class="num">None found afterwards</td></tr>
+<tr><th>H9</th><td class="num">Crossing faces and tunnels</td><td class="num">Seven faults smoothed finely and remeshed</td><td class="num">Largest move 0.17 mm</td></tr>
+</tbody></table>
+</details>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-feet" aria-labelledby="tab-feet" data-stage="feet" tabindex="0" hidden>
+<section id="feet-lumps"><h2>The fake toes</h2>
+<div class="pk-split"><div class="pk-text"><ul class="pk-list">
+<li><b>Lumps of plaster:</b> rows of round lumps sat under and between the toes on both soles, on the cast itself, reading as extra toes.</li>
+<li><b>Thirty-six removed:</b> eighteen round beads from 0.9 to 4.8 mm across and eighteen irregular ones were cut out, the crease and the sole refilled smooth, and skin relief laid on the fill.</li>
+<li><b>Her toes stay:</b> the ten pads at the toes' own tips were never touched by this.</li>
+<li><b>What remains:</b> a small nub and two narrow slits on the right sole, and low ripples at the base of two left toes. Small, and not mesh faults.</li>
+</ul></div><div class="grid pk-one"><figure><img src="/assets/projects/josephine-hand-feet/feet-lumps-soles-before.jpg" alt="The soles as scanned: plaster lumps between and under the toes" width="900" height="750" loading="lazy"><figcaption>The soles as scanned: plaster lumps between and under the toes</figcaption></figure></div></div>
+<div id="gal-6" class="gal gal-whole hf-pairs" role="group" aria-label="The fake toes, before and after"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-soles-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-soles-before.jpg" alt="The soles, before: Lumps under and between the toes" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Lumps under and between the toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-soles-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-soles-after.jpg" alt="The soles, after: The lumps lifted, the crease refilled" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The lumps lifted, the crease refilled</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-right-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-right-before.jpg" alt="The right foot&#x27;s toes from below, before: The right foot&#x27;s toes from below" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The right foot&#x27;s toes from below</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-right-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-right-after.jpg" alt="The right foot&#x27;s toes from below, after: Her five toe pads, as scanned" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Her five toe pads, as scanned</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-left-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-left-before.jpg" alt="The left foot&#x27;s toes from below, before: The left foot&#x27;s toes from below" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The left foot&#x27;s toes from below</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-left-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-left-after.jpg" alt="The left foot&#x27;s toes from below, after: The crease under the toes, smooth" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The crease under the toes, smooth</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-left-front-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-left-front-before.jpg" alt="The left foot&#x27;s toes from the front, before: The left foot&#x27;s toes from the front" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The left foot&#x27;s toes from the front</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-lumps-left-front-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-lumps-left-front-after.jpg" alt="The left foot&#x27;s toes from the front, after: Lumps gone, pads untouched" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Lumps gone, pads untouched</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+</section>
+
+<section id="feet-holes"><h2>Craters and the void</h2>
+<ul class="pk-list">
+<li><b>Craters:</b> four round craters on top of the right foot's toes and one in the left little toe, the cast's own voids. Each rim was kept and its floor replaced by a domed cap that follows the toe. No toenail was invented.</li>
+<li><b>The void:</b> a flat-floored void on top of the left forefoot, 34.5 mm at its longest. A smooth bridge was laid across its rim, level with the skin round it, carrying the toes' outlines in. It is invented surface: nothing of her forefoot was scanned there.</li>
+<li><b>Pinholes and pits:</b> pits filled and beads removed behind the right foot's craters, with skin relief laid on the fill; pits on the left big toe and the fourth toe filled level.</li>
+<li><b>A tongue of plaster:</b> between the left toes under the forefoot, with a ball on its end. Removed down to the skin and refilled smooth.</li>
+<li><b>A crease, added:</b> none showed between the left little toe and the one beside it. A soft crease was pressed in at the owner's request: added, not scanned.</li>
+</ul>
+<div id="gal-7" class="gal gal-whole hf-pairs" role="group" aria-label="Craters and the void, before and after"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-holes-tops-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-holes-tops-before.jpg" alt="The tops of the feet, before: Craters in the toes, a void in the left forefoot" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Craters in the toes, a void in the left forefoot</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-holes-tops-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-holes-tops-after.jpg" alt="The tops of the feet, after: Capped and bridged" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Capped and bridged</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-craters-right-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-craters-right-before.jpg" alt="The right foot&#x27;s craters, before: Four craters on the right foot&#x27;s toes" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Four craters on the right foot&#x27;s toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-craters-right-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-craters-right-after.jpg" alt="The right foot&#x27;s craters, after: Each rim kept, a domed cap inside it" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Each rim kept, a domed cap inside it</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-void-left-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-void-left-before.jpg" alt="The left forefoot&#x27;s void, before: The flat-floored void" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The flat-floored void</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-void-left-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-void-left-after.jpg" alt="The left forefoot&#x27;s void, after: A bridge across the rim" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>A bridge across the rim</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-crater-little-toe-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-crater-little-toe-before.jpg" alt="The left little toe, before: A crater in the left little toe" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A crater in the left little toe</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-crater-little-toe-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-crater-little-toe-after.jpg" alt="The left little toe, after: Capped" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Capped</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-forefoot-level-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-forefoot-level-before.jpg" alt="The forefoot bridge, before: The bridge as first laid" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The bridge as first laid</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-forefoot-level-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-forefoot-level-after.jpg" alt="The forefoot bridge, after: Lowered level with the skin round it, its dip raised" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Lowered level with the skin round it, its dip raised</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-toe-crease-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-toe-crease-before.jpg" alt="The crease between the two outer toes, before: No crease between the left little toe and the next" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>No crease between the left little toe and the next</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-toe-crease-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-toe-crease-after.jpg" alt="The crease between the two outer toes, after: A soft crease pressed in: added, not scanned" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>A soft crease pressed in: added, not scanned</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-pinholes-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-pinholes-before.jpg" alt="Pinholes behind the craters, before: Pinholes and beads behind the craters" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Pinholes and beads behind the craters</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-pinholes-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-pinholes-after.jpg" alt="Pinholes behind the craters, after: Filled; the crease beside them kept out of the patch" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Filled; the crease beside them kept out of the patch</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-tongue-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-tongue-before.jpg" alt="The tongue of plaster, before: A tongue of plaster between the toes" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A tongue of plaster between the toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-tongue-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-tongue-after.jpg" alt="The tongue of plaster, after: Removed down to the skin" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Removed down to the skin</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+</section>
+
+<section id="feet-rest"><h2>Heels, ankles and the join</h2>
+<ul class="pk-list">
+<li><b>Heels:</b> five beads removed and low bumps levelled; a row of pits across the back of one heel filled.</li>
+<li><b>Ankles and rims:</b> twelve beads and lumps round the ankles removed and refilled. A bead fused to the left leg's rim was cut off in the plane of the cut face, and the rim's edge kept.</li>
+<li><b>Raised patches:</b> removed from the back of the left leg and the right rim, the fills blended into the skin.</li>
+<li><b>Inner ankles:</b> six slits closed. The creases beside them stay.</li>
+<li><b>The join:</b> a flake, a slit and flashes of plaster where the two feet meet, removed and closed. The feet stay fused there, as the cast is.</li>
+</ul>
+<div id="gal-8" class="gal gal-whole hf-pairs" role="group" aria-label="Heels, ankles and the join, before and after"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-heel-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-heel-before.jpg" alt="The right heel, before: Beads and low bumps on the heel" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Beads and low bumps on the heel</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-heel-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-heel-after.jpg" alt="The right heel, after: Levelled" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Levelled</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-heel-pits-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-heel-pits-before.jpg" alt="The back of the heel, before: A row of pits across the back of the heel" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A row of pits across the back of the heel</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-heel-pits-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-heel-pits-after.jpg" alt="The back of the heel, after: Filled" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Filled</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-ankle-lumps-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-ankle-lumps-before.jpg" alt="Lumps at the ankle, before: Lumps behind the right heel" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Lumps behind the right heel</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-ankle-lumps-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-ankle-lumps-after.jpg" alt="Lumps at the ankle, after: Removed and refilled" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Removed and refilled</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-rim-bead-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-rim-bead-before.jpg" alt="The left leg&#x27;s rim, before: A bead fused to the rim of the cut" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A bead fused to the rim of the cut</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-rim-bead-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-rim-bead-after.jpg" alt="The left leg&#x27;s rim, after: Cut off in the cut face&#x27;s plane" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Cut off in the cut face&#x27;s plane</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-ankle-slits-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-ankle-slits-before.jpg" alt="The inner ankle, before: Slits down the inner ankle" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>Slits down the inner ankle</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-ankle-slits-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-ankle-slits-after.jpg" alt="The inner ankle, after: Closed; the creases stay" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Closed; the creases stay</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-join-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-join-before.jpg" alt="The join between the feet, before: A flake and a slit where the feet join" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A flake and a slit where the feet join</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-join-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-join-after.jpg" alt="The join between the feet, after: Removed and closed; the feet stay fused" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>Removed and closed; the feet stay fused</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+</section>
+
+<section id="feet-kept"><h2>Her skin, kept</h2>
+<ul class="pk-list">
+<li><b>The fold on top of the right foot:</b> her skin, as scanned. One bead standing 0.5 mm proud inside it was lifted out, the owner's explicit exception: a 3.1 mm patch, and the fix refuses any change outside it.</li>
+<li><b>The crease behind the right foot's toes:</b> her skin, as scanned, outside one 0.39 mm patch that stops two faces crossing.</li>
+<li><b>The ten toe pads:</b> her toes' own tips. Nine are the scan's, bit for bit; the left little toe's carries the margin of its crater's cap.</li>
+<li><b>Left as cast:</b> pits in the toe tips, a ledge on the right leg's rim that may be the cast's own edge, a soft swell on the left ankle that may be skin, and the flat ankle cuts, which take the drain holes.</li>
+</ul>
+<div id="gal-9" class="gal gal-whole hf-pairs" role="group" aria-label="Her skin kept, before and after"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-fold-bead-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-fold-bead-before.jpg" alt="The fold on the right foot, before: A bead inside the fold on the right foot" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>A bead inside the fold on the right foot</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-fold-bead-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-fold-bead-after.jpg" alt="The fold on the right foot, after: The bead alone removed; the fold as scanned" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>The bead alone removed; the fold as scanned</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-crease-before.jpg"><img src="/assets/projects/josephine-hand-feet/feet-crease-before.jpg" alt="The crease behind the toes, before: The crease behind the right foot&#x27;s toes" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Before</span>The crease behind the right foot&#x27;s toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/feet-crease-after.jpg"><img src="/assets/projects/josephine-hand-feet/feet-crease-after.jpg" alt="The crease behind the toes, after: As scanned, but for one 0.39 mm patch" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">After</span>As scanned, but for one 0.39 mm patch</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+<details class="fold"><summary>What each repair changed</summary>
+<table class="hf-wide-table"><thead><tr><th>Id</th><th>Defect</th><th>What the repair did</th><th>Result</th></tr></thead><tbody>
+<tr><th>F6</th><td class="num">Rows of plaster lumps under and between the toes</td><td class="num">36 lumps cut out, the crease and sole refilled smooth, skin relief laid on the fill</td><td class="num">The pads at the toes' own tips stay, bit for bit</td></tr>
+<tr><th>F1</th><td class="num">Four craters on the right foot's toes</td><td class="num">Each rim kept, the floor replaced by a domed cap</td><td class="num">Caps 7.5 to 8.8 mm</td></tr>
+<tr><th>F2</th><td class="num">A void on top of the left forefoot</td><td class="num">A smooth bridge across the rim, laid level with the skin round it</td><td class="num">Patch 34.5 mm at its longest. Invented surface</td></tr>
+<tr><th>F3</th><td class="num">A crater in the left little toe</td><td class="num">Capped; the lip left at its lower tip removed</td><td class="num">Cap 11.7 mm. Its margin replaced 200 of the 2,964 vertices on that toe's pad</td></tr>
+<tr><th>F4</th><td class="num">Pinholes and beads behind the craters</td><td class="num">Pits filled, beads removed, levelled, relief laid</td><td class="num">Largest move 0.36 mm</td></tr>
+<tr><th>F10</th><td class="num">Pits on the left big toe and toe 4</td><td class="num">Filled level</td><td class="num">Patches 6.0 and 5.1 mm</td></tr>
+<tr><th>Tongue</th><td class="num">A tongue of plaster between the left toes</td><td class="num">Removed down to the skin, refilled smooth</td><td class="num">Patches 2.0 to 8.3 mm</td></tr>
+<tr><th>Toe crease</th><td class="num">No crease between the left little toe and toe 4</td><td class="num">A soft crease pressed in, at the owner's request</td><td class="num">Largest move 0.60 mm. Added, not scanned</td></tr>
+<tr><th>F7</th><td class="num">Beads and low bumps on the heels</td><td class="num">Five beads removed, the bumps levelled</td><td class="num">Largest move 0.26 mm</td></tr>
+<tr><th>F8</th><td class="num">Beads and lumps round the ankles and the cut rims</td><td class="num">Twelve removed and refilled; the rim bead cut off in the cut face's plane</td><td class="num">Patches 1.7 to 6.9 mm</td></tr>
+<tr><th>F9</th><td class="num">Raised patches on the left leg and the right rim</td><td class="num">Removed, refilled and blended into the skin</td><td class="num">Patches 11.9 and 6.6 mm</td></tr>
+<tr><th>F11</th><td class="num">A flake, a slit and flashes where the feet join</td><td class="num">Removed and closed</td><td class="num">Patches 2.0 to 6.6 mm. The feet stay fused</td></tr>
+<tr><th>F12</th><td class="num">A bead inside the fold on the right foot</td><td class="num">The bead alone removed and filled</td><td class="num">Patch 3.1 mm: 1,881 of the fold's 15,290 triangles</td></tr>
+<tr><th>F13</th><td class="num">Slits on the inner ankles</td><td class="num">Six closed</td><td class="num">Patches 1.6 to 6.9 mm</td></tr>
+<tr><th>F14</th><td class="num">Pits on the back of the heel</td><td class="num">Filled</td><td class="num">Patch 8.9 mm</td></tr>
+<tr><th>F16</th><td class="num">Crossing faces and tunnels</td><td class="num">Most went with the fixes above; the rest closed with fourteen patches of 0.3 to 3.0 mm, then one of 0.39 mm in the crease</td><td class="num">That last patch changed 100 of the crease's 8,666 triangles</td></tr>
+</tbody></table>
+</details>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-clean" aria-labelledby="tab-clean" data-stage="clean" tabindex="0" hidden>
+<section id="clean"><h2>A clean mesh</h2>
+<ul class="pk-list">
+<li><b>Authenticity before cleanliness:</b> the casts are the only originals. Casting and scanning faults are removed, her skin folds are not, and everywhere a repair did not need to reach, the mesh is the scan, vertex for vertex.</li>
+<li><b>The hand:</b> 646,549 of the repaired mesh's 711,102 vertices are the scan's, bit for bit.</li>
+<li><b>The feet:</b> 3,610,548 of the scan's 4,027,968 triangles are in the repaired mesh bit for bit. 156,854 of its 1,967,264 vertices are new or moved, and none of them lies outside a fix's region.</li>
+<li><b>Sound:</b> both meshes end closed, in one shell, with no face crossing another and no tunnel.</li>
+<li><b>Checked twice:</b> the feet's crossing faces were counted a second, independent way, testing every pair of faces that share no vertex. It also finds none.</li>
+</ul>
+<h3>The scans beside the repaired meshes</h3>
+<div id="gal-whole-pairs" class="gal gal-whole hf-pairs hf-scan" role="group" aria-label="The scans beside the repaired meshes"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-back-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-back-scan.jpg" alt="The hand from the back, as scanned: Fingers joined by plaster" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>Fingers joined by plaster</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-back-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-back-fixed.jpg" alt="The hand from the back, repaired: Each finger with its own side" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>Each finger with its own side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-palm-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-palm-scan.jpg" alt="The hand from the palm, as scanned: The cast&#x27;s webs between the fingers" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>The cast&#x27;s webs between the fingers</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-palm-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-palm-fixed.jpg" alt="The hand from the palm, repaired: The gaps open to the finger webs" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>The gaps open to the finger webs</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-fingertips-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-fingertips-scan.jpg" alt="The hand from the fingertips, as scanned: Fingertips fused together" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>Fingertips fused together</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-fingertips-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-fingertips-fixed.jpg" alt="The hand from the fingertips, repaired: Four separate fingertips" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>Four separate fingertips</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-side-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-side-scan.jpg" alt="The hand from the thumb&#x27;s side, as scanned: A plaster point on the thumb tip" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>A plaster point on the thumb tip</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-hand-side-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-hand-side-fixed.jpg" alt="The hand from the thumb&#x27;s side, repaired: The thumb tip rounded" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>The thumb tip rounded</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-tops-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-tops-scan.jpg" alt="The feet from above, as scanned: Craters in the toes, a void in the left forefoot" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>Craters in the toes, a void in the left forefoot</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-tops-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-tops-fixed.jpg" alt="The feet from above, repaired: Craters capped, the void bridged" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>Craters capped, the void bridged</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-soles-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-soles-scan.jpg" alt="The soles, as scanned: Rows of plaster lumps under the toes" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>Rows of plaster lumps under the toes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-soles-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-soles-fixed.jpg" alt="The soles, repaired: The lumps gone, her toe pads kept" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>The lumps gone, her toe pads kept</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-toes-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-toes-scan.jpg" alt="The feet from the toes, as scanned: Lumps and a plaster tag between the feet" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>Lumps and a plaster tag between the feet</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-toes-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-toes-fixed.jpg" alt="The feet from the toes, repaired: Ten toes, clean" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>Ten toes, clean</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-side-scan.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-side-scan.jpg" alt="The feet from the side, as scanned: Beads by the ankle cuts" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Scan</span>Beads by the ankle cuts</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/whole-feet-side-fixed.jpg"><img src="/assets/projects/josephine-hand-feet/whole-feet-side-fixed.jpg" alt="The feet from the side, repaired: The beads gone, the cut faces as cast" width="900" height="750" loading="lazy"></a><figcaption><span class="gal-kick">Repaired</span>The beads gone, the cut faces as cast</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+<div class="tables">
+<details class="fold" open><summary>Mesh health: the hand</summary>
+<table><thead><tr><th>Check</th><th>As scanned</th><th>Repaired</th><th>Target</th></tr></thead><tbody>
+<tr><th>Triangles</th><td class="num">1,433,046</td><td class="num">1,422,200</td><td class="num"></td></tr>
+<tr><th>Open edges</th><td class="num">10</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Non-manifold edges</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Crossing faces</th><td class="num">215</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Tunnels</th><td class="num">not measurable while open</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Shells</th><td class="num">3</td><td class="num">1</td><td class="num">1</td></tr>
+</tbody></table>
+</details>
+<details class="fold" open><summary>Mesh health: the feet</summary>
+<table><thead><tr><th>Check</th><th>As scanned</th><th>Repaired</th><th>Target</th></tr></thead><tbody>
+<tr><th>Triangles</th><td class="num">4,027,968</td><td class="num">3,934,524</td><td class="num"></td></tr>
+<tr><th>Open edges</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Non-manifold edges</th><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Crossing faces</th><td class="num">1,119</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Tunnels</th><td class="num">166</td><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Shells</th><td class="num">1</td><td class="num">1</td><td class="num">1</td></tr>
+</tbody></table>
+</details>
+</div>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-print-prep" aria-labelledby="tab-print-prep" data-stage="print-prep" tabindex="0" hidden>
+<section id="hollow"><h2>Hollow shell and drain holes</h2>
+<div class="pk-split flip"><div class="pk-text"><ul class="pk-list">
+<li><b>Resin, life size:</b> both pieces print at 1:1 on the Elegoo Mars 5 Ultra.</li>
+<li><b>Hollow:</b> a 3 mm wall behind the untouched skin, measured at 3.10 mm where it is thinnest. A part thinner than two walls stays solid, so the fingers and toes are solid and their shape is the repaired mesh's own.</li>
+<li><b>Resin saved:</b> the hand takes 15.89 cm³ against 23.18 solid, the feet 51.3 against 104.06.</li>
+<li><b>Drain holes:</b> only in the flat cut faces, the casts' own bases: two in the wrist and two in each ankle, four for the feet. The cavity is open to the air from its first layer.</li>
+<li><b>Plugs:</b> each hole has a matching plug to glue in afterwards, 0.12 mm smaller all round, a clearance set for resin.</li>
+<li><b>The skin is not touched:</b> away from the holes, the hollow model's outer surface is the repaired mesh's.</li>
+</ul></div><div class="grid pk-one"><figure><img src="/assets/projects/josephine-hand-feet/print-hand-holes-1.jpg" alt="The wrist cut face: its two drain holes, and the plugs drawn out of them" width="960" height="800" loading="lazy"><figcaption>The wrist cut face: its two drain holes, and the plugs drawn out of them</figcaption></figure></div></div>
+<div id="gal-10" class="gal gal-whole hf-print" role="group" aria-label="The hollow shells and their drain holes"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-section-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-section-1.jpg" alt="Hand: Cut open through the wrist&#x27;s drain holes: the wall is tinted" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>Cut open through the wrist&#x27;s drain holes: the wall is tinted</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-holes-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-holes-1.jpg" alt="Hand: The wrist cut face, its drain holes and plugs" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>The wrist cut face, its drain holes and plugs</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-section-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-section-1.jpg" alt="Feet: Cut open through the left ankle&#x27;s drain holes" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Cut open through the left ankle&#x27;s drain holes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-section-2.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-section-2.jpg" alt="Feet: Cut open through the right ankle&#x27;s drain holes" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>Cut open through the right ankle&#x27;s drain holes</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-holes-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-holes-1.jpg" alt="Feet: An ankle cut face, its drain holes and plugs" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>An ankle cut face, its drain holes and plugs</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+<details class="fold"><summary>Hollow shell: the numbers</summary>
+<table><thead><tr><th>Hollow shell</th><th>Hand</th><th>Feet</th></tr></thead><tbody>
+<tr><th>Wall, set</th><td class="num">3 mm</td><td class="num">3 mm</td></tr>
+<tr><th>Wall, measured</th><td class="num">3.101 mm least, 3.182 mm typical</td><td class="num">3.101 mm least, 3.182 mm typical</td></tr>
+<tr><th>Cavity</th><td class="num">7.19 cm³</td><td class="num">52.56 cm³</td></tr>
+<tr><th>Resin</th><td class="num">15.89 cm³ against 23.18 solid: 31% saved</td><td class="num">51.3 cm³ against 104.06 solid: 51% saved</td></tr>
+<tr><th>Drain holes</th><td class="num">2, in the wrist cut</td><td class="num">4, two in each ankle cut</td></tr>
+<tr><th>Hole</th><td class="num">3.5 mm bore, 6 mm counterbore 1 mm deep</td><td class="num">3.5 mm bore, 6 mm counterbore 1 mm deep</td></tr>
+<tr><th>Plug</th><td class="num">3.26 mm stem, 5.76 mm head: 0.12 mm clear all round</td><td class="num">3.26 mm stem, 5.76 mm head: 0.12 mm clear all round</td></tr>
+<tr><th>Sealed voids</th><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Checks</th><td class="num">11 of 11 <span class="pass">pass</span></td><td class="num">11 of 11 <span class="pass">pass</span></td></tr>
+</tbody></table>
+</details>
+</section>
+
+<section id="supports"><h2>Supports and raft</h2>
+<div class="pk-split"><div class="pk-text"><ul class="pk-list">
+<li><b>Tilt:</b> each piece hangs by its cut faces, fingers and toes away from the plate: the hand tilted 40°, the feet 45°, each the best of 84 candidates scored.</li>
+<li><b>Supports on what is hidden:</b> thin break-off tips on columns braced to each other, landing on the cut faces, and pillars inside the cavity.</li>
+<li><b>The hand:</b> 66 tips: 38 on the wrist cut, 24 inside the cavity and 4 fine ones on the skin. Nothing touches a finger or bridges a finger gap.</li>
+<li><b>The feet:</b> 274 tips: 121 on the ankle cuts, 142 inside the cavity and 11 fine ones on the skin. None lands on a toe pad or on the two kept creases, and the build fails if one does. Three reach the tops of the left foot's two outer toes.</li>
+<li><b>Raft:</b> an open grid 0.6 mm thick, bars 1.2 mm wide and 5 mm apart, never a solid plate: a solid base is too hard to get off the bed.</li>
+<li><b>One file:</b> the plugs print beside the model on their own break-off posts, tied to the raft, so they come off the bed with it.</li>
+</ul></div><div class="grid pk-one"><figure><img src="/assets/projects/josephine-hand-feet/print-feet-supported-2.jpg" alt="The feet as they print, supports and raft tinted" width="960" height="800" loading="lazy"><figcaption>The feet as they print, supports and raft tinted</figcaption></figure></div></div>
+<div id="gal-11" class="gal gal-whole hf-print" role="group" aria-label="The supports and rafts"><div class="gal-track" tabindex="0">
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-supported-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-supported-1.jpg" alt="Hand: As it prints, from the front" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>As it prints, from the front</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-supported-3.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-supported-3.jpg" alt="Hand: As it prints, from the back, the plugs on their posts" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>As it prints, from the back, the plugs on their posts</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-supported-4.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-supported-4.jpg" alt="Hand: From under the raft side" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>From under the raft side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-hand-raft.jpg"><img src="/assets/projects/josephine-hand-feet/print-hand-raft.jpg" alt="Hand: The raft from straight under the plate: an open grid" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Hand</span>The raft from straight under the plate: an open grid</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-supported-1.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-supported-1.jpg" alt="Feet: As they print, from the front" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>As they print, from the front</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-supported-2.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-supported-2.jpg" alt="Feet: As they print, from the side" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>As they print, from the side</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-supported-4.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-supported-4.jpg" alt="Feet: From under the raft side, four plugs on their posts" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>From under the raft side, four plugs on their posts</figcaption></figure>
+<figure><a class="gal-open" href="/assets/projects/josephine-hand-feet/print-feet-raft.jpg"><img src="/assets/projects/josephine-hand-feet/print-feet-raft.jpg" alt="Feet: The raft from straight under the plate" width="960" height="800" loading="lazy"></a><figcaption><span class="gal-kick">Feet</span>The raft from straight under the plate</figcaption></figure>
+</div>
+<div class="gal-nav"><button type="button" class="gal-prev" aria-label="Previous pictures">‹ Prev</button><span class="gal-page" aria-live="polite"></span><button type="button" class="gal-next" aria-label="Next pictures">Next ›</button></div>
+</div>
+<details class="fold"><summary>Supports and raft: the numbers</summary>
+<table><thead><tr><th>As it prints</th><th>Hand</th><th>Feet</th></tr></thead><tbody>
+<tr><th>Size as printed</th><td class="num">60.1 × 45.5 × 68.3 mm</td><td class="num">94.6 × 75.0 × 94.4 mm</td></tr>
+<tr><th>Bed</th><td class="num">153 × 78 × 165 mm</td><td class="num">153 × 78 × 165 mm</td></tr>
+<tr><th>Print tilt</th><td class="num">40°</td><td class="num">45°</td></tr>
+<tr><th>Support tips</th><td class="num">66</td><td class="num">274</td></tr>
+<tr><th>On the cut faces</th><td class="num">38</td><td class="num">121</td></tr>
+<tr><th>Inside the cavity</th><td class="num">24</td><td class="num">142</td></tr>
+<tr><th>On the skin, 0.35 mm tips</th><td class="num">4</td><td class="num">11</td></tr>
+<tr><th>Columns to the plate</th><td class="num">42</td><td class="num">132</td></tr>
+<tr><th>Braces between columns</th><td class="num">73</td><td class="num">634</td></tr>
+<tr><th>Tips left without a support</th><td class="num">0</td><td class="num">0</td></tr>
+<tr><th>Raft</th><td class="num">0.6 mm thick, 42% open</td><td class="num">0.6 mm thick, 46% open</td></tr>
+<tr><th>Checks</th><td class="num">11 of 11 <span class="pass">pass</span></td><td class="num">12 of 12 <span class="pass">pass</span></td></tr>
+</tbody></table>
+</details>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-printing" aria-labelledby="tab-printing" data-stage="printing" tabindex="0" hidden>
+<section id="printing"><h2>Printing</h2>
+<p class="empty hf-not-yet"><b>Not yet.</b> Neither piece has been printed. The print files are ready; the prints on the plate, washed, cured and off their supports will be shown here.</p>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-case" aria-labelledby="tab-case" data-stage="case" tabindex="0" hidden>
+<section id="case"><h2>The display stand and box</h2>
+<p class="empty hf-not-yet"><b>Not yet.</b> It has not been designed. The intent is one case that is both the stand the hand and feet are shown on and the box they are kept in; its design and how it prints will be shown here.</p>
+</section>
+
+</div>
+
+<div class="panel" role="tabpanel" id="panel-mounting" aria-labelledby="tab-mounting" data-stage="mounting" tabindex="0" hidden>
+<section id="mounting"><h2>Mounting and the finished piece</h2>
+<p class="empty hf-not-yet"><b>Not yet.</b> Nothing is mounted. The hand and feet set in their case, and the finished piece, will be shown here.</p>
+</section>
+
+</div>
+
+</div>
+</div>
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+
+  <div class="plaque-head"><div class="pla-roundel">ᚏ</div><div class="pla-text"><p class="over">Where The Paths Cross</p><h2>The Trail</h2></div><span class="pla-rune">ᚏ</span></div>
+  <div class="slab">
+    <p class="foot-line">what pertains, tied by hand:</p>
+    <p class="loretie" style="margin-top:16px;color:#b6a37c">of the telling: this stone stands in <a href="/creed/#strand-seanchai" style="color:var(--gold)">Strand I</a> of the creed — <em>the Mind — the tellers' trade, the words that survive</em>.</p>
+    <div class="trail">
+      <a href="/projects/josephine-angel/">Josephine's angel, the stone beside this one ↗</a>
+      <a href="/projects/PeytonsBirthdayCladdaghRing/">a sibling of the craft grove ↗</a>
+      <a href="/projects/DexOneRing/">another stone of the bench ↗</a>
+    </div>
+  </div>
