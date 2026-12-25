@@ -7,8 +7,8 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(path.join(root, p), "utf8");
 const SLUG = "josephine-hand-feet";
-const DONE = ["scan", "survey", "hand", "feet", "clean", "print-prep"];
-const NOT_YET = ["printing", "case", "mounting"];
+const DONE = ["scan", "survey", "hand", "feet", "clean", "print-prep", "stand"];
+const NOT_YET = ["printing", "mounting"];
 const panelOf = (html, s) => {
   const from = html.indexOf(`id="panel-${s}"`), next = html.indexOf('<div class="panel"', from);
   return html.slice(from, next < 0 ? html.indexOf("</main>") : next);
@@ -71,7 +71,7 @@ test("the renders sit on the header stone under the name and open full size", ()
   assert.match(head, /<h1>Josephine's Hand and Feet<\/h1>[\s\S]*class="ph-grove"[\s\S]*class="gal-track"/, "on the stone under the title and subtitle");
   assert.equal(head.split('class="gal-track"').length - 1, 1, "one gallery on the header stone");
   const links = [...head.matchAll(/class="gal-open" href="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(links.length, 8, "four renders of the clean meshes and four of the print builds");
+  assert.equal(links.length, 10, "two renders of the stand, four of the clean meshes and four of the print builds");
   assert.match(head, /class="gal-prev"[\s\S]*class="gal-next"/, "previous and next under the row");
 });
 
@@ -122,6 +122,8 @@ test("the done stages carry the repairs' own numbers", () => {
   has("feet", ["Thirty-six removed", "0.9 to 4.8 mm", "34.5 mm", "invented surface", "Nine are the scan's, bit for bit", "added, not scanned"]);
   has("clean", ["Authenticity before cleanliness", "646,549", "711,102", "3,610,548", "1,422,200", "3,934,524", "a second, independent way"]);
   has("print-prep", ["Elegoo Mars 5 Ultra", "3 mm wall", "3.10 mm", "0.12 mm", "66 tips", "274 tips", "0.6 mm thick", "never a solid plate", "11 of 11", "12 of 12"]);
+  has("stand", ["147.7 × 121.2 × 46.5 mm", "65.8 mm", "2.05 mm", "about 21°", "0.3 mm larger", "Bambu Lab X1C", "2 mm wall", "seven", "314 tips", "One check still fails", "10 of 11"]);
+  assert.ok(!/\bbox\b|\bcase\b/i.test(html.replace(/<[^>]+>/g, "")), "the stand is the whole display: no box and no case");
   assert.equal(panelOf(html, "survey").split("survey-").length - 1 >= 9, true, "nine marked-up views");
   assert.equal(panelOf(html, "survey").split('class="hf-tag').length - 1, 6, "the survey's six colours are named");
 });
