@@ -34,9 +34,10 @@ test("every stage tab has its panel and every picture it names exists and is lig
   assert.ok(refs.size >= 90, `the walk-through's pictures are all referenced (${refs.size})`);
   let bytes = 0;
   for (const r of refs) {
-    assert.match(r, new RegExp(`^/assets/projects/${SLUG}/[a-z0-9-]+\\.jpg$`), `${r} is one of the stone's own JPGs`);
+    assert.match(r, new RegExp(`^/assets/projects/${SLUG}/[a-z0-9-]+\\.(jpg|glb)$`), `${r} is one of the stone's own pictures or models`);
     assert.ok(existsSync(path.join(root, "public", r)), `${r} exists`);
     const size = statSync(path.join(root, "public", r)).size;
+    if (r.endsWith(".glb")) { assert.ok(size < 3 * 1024 * 1024, `${r} is under 3 MB`); continue; }
     assert.ok(size < 150 * 1024, `${r} is under 150 KB`);
     bytes += size;
   }
@@ -49,7 +50,8 @@ test("the css pastes the canonical backdrop and lifts the page above the stage",
   assert.ok(page.includes(read("styles/bog-backdrop.paste.css").trim()), "canonical paste verbatim");
   assert.match(page, /main\.page\{position:relative;z-index:1\}/);
   assert.match(page, /\.ja \.grid>figure:nth-child\(10n\+1\)/, "figures cycle the moss caps");
-  assert.ok(!/song|model-viewer|pk-plates/.test(page), "nothing of the angel's song, viewers or plates is carried over");
+  assert.ok(!/song|pk-plates/.test(page), "nothing of the angel's song or plates is carried over");
+  assert.match(page, /\.ja model-viewer\{/, "the interactive meshes are framed as the angel's are");
 });
 
 test("the page script wires tabs, galleries and the sticky offset", () => {
@@ -62,7 +64,8 @@ test("the page script wires tabs, galleries and the sticky offset", () => {
   assert.match(js, /gal-bprev[\s\S]*gal-bnext/, "previous and next when open");
   assert.match(js, /ArrowLeft[\s\S]*ArrowRight/, "arrow keys when open");
   assert.match(js, /classList\.contains\("todo"\)/, "a stage not reached yet keeps its dashed tab in the repeated row");
-  assert.ok(!/youtube|model-viewer|unpkg/.test(js), "no player and no third-party script");
+  assert.ok(!/youtube/.test(js), "no player");
+  assert.match(js, /model-viewer@3\.5\.0/, "pinned model-viewer");
 });
 
 test("the renders sit on the header stone under the name and open full size", () => {
@@ -71,7 +74,8 @@ test("the renders sit on the header stone under the name and open full size", ()
   assert.match(head, /<h1>Josephine's Hand and Feet<\/h1>[\s\S]*class="ph-grove"[\s\S]*class="gal-track"/, "on the stone under the title and subtitle");
   assert.equal(head.split('class="gal-track"').length - 1, 1, "one gallery on the header stone");
   const links = [...head.matchAll(/class="gal-open" href="(\/assets\/[^"]+)"/g)].map((m) => m[1]);
-  assert.equal(links.length, 10, "two renders of the stand, four of the clean meshes and four of the print builds");
+  assert.equal(links.length, 10, "two renders of the plated stand, four of the clean meshes and four of the print builds");
+  assert.match(links[0], /plated-front\.jpg$/, "the finished look leads");
   assert.match(head, /class="gal-prev"[\s\S]*class="gal-next"/, "previous and next under the row");
 });
 
@@ -122,6 +126,10 @@ test("the done stages carry the repairs' own numbers", () => {
   has("feet", ["Thirty-six removed", "0.9 to 4.8 mm", "34.5 mm", "invented surface", "Nine are the scan's, bit for bit", "added, not scanned"]);
   has("clean", ["Authenticity before cleanliness", "646,549", "711,102", "3,610,548", "1,422,200", "3,934,524", "a second, independent way"]);
   has("print-prep", ["Elegoo Mars 5 Ultra", "3 mm wall", "3.10 mm", "0.12 mm", "66 tips", "274 tips", "0.6 mm thick", "never a solid plate", "11 of 11", "12 of 12"]);
+  const viewers = [...html.matchAll(/<model-viewer id="([^"]+)" src="\/assets\/projects\/josephine-hand-feet\/([a-z-]+\.glb)"[^>]*camera-controls[^>]*alt="[^"]+">/g)].map((m) => `${m[1]}:${m[2]}`);
+  assert.deepEqual(viewers, ["mv-hand:hand.glb", "mv-feet:feet.glb", "mv-stand:stand-plated.glb"], "three meshes to turn: the hand, the feet and the plated stand");
+  assert.ok(panelOf(html, "clean").includes('id="mv-hand"') && panelOf(html, "stand").includes('id="mv-stand"'), "each in its own stage");
+  has("stand", ["plated in gold and the stand in nickel", "Renders, not prints", "plated-front.jpg", "plated-back.jpg"]);
   has("stand", ["147.7 × 121.2 × 46.5 mm", "65.8 mm", "2.05 mm", "about 21°", "0.3 mm larger", "Bambu Lab X1C", "2 mm wall", "seven", "314 tips", "One check still fails", "10 of 11"]);
   assert.ok(!/\bbox\b|\bcase\b/i.test(html.replace(/<[^>]+>/g, "")), "the stand is the whole display: no box and no case");
   assert.equal(panelOf(html, "survey").split("survey-").length - 1 >= 9, true, "nine marked-up views");

@@ -1,5 +1,5 @@
 /* /projects/josephine-hand-feet/ — the page's behaviour: the stage tabs and the
-   galleries, as the Josephine Angel stone has them. The page body arrives as an HTML
+   galleries and the interactive meshes, as the Josephine Angel stone has them. The page body arrives as an HTML
    fragment, so its inline scripts cannot run; this file carries them. */
 (() => {
   const root = document.querySelector("main.ja");
@@ -16,6 +16,25 @@
     root.style.setProperty("--ja-stick", h + "px");
   };
   stick(); addEventListener("resize", stick);
+
+  // the interactive meshes: model-viewer, loaded once as a module
+  if (!customElements.get("model-viewer") && !document.querySelector("script[data-model-viewer]")) {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js";
+    s.dataset.modelViewer = "1";
+    document.head.appendChild(s);
+  }
+
+  // each viewer keeps the orbit the viewer left it at, per tab session
+  for (const v of root.querySelectorAll("model-viewer[id]")) {
+    const k = "hf-" + v.id;
+    try { const o = sessionStorage.getItem(k); if (o) v.setAttribute("camera-orbit", o); } catch (e) {}
+    v.addEventListener("camera-change", (e) => {
+      if (e.detail.source !== "user-interaction") return;
+      try { sessionStorage.setItem(k, v.getCameraOrbit().toString()); } catch (x) {}
+    });
+  }
 
   // every gallery (the header stone's renders, each stage's pictures and before and after pairs): the row pages a screenful
   // at a time, and a picture opens full size with the same previous and next

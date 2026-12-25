@@ -791,6 +791,15 @@ header.page-head{position:relative;z-index:1}
 .ja .tab.todo:not([aria-selected="true"]):not(.is-on){color:var(--ja-mut)}
 .ja .tab.todo:hover{filter:brightness(1.2)}
 .ja .tab.todo[aria-selected="true"],.ja .tab.todo.is-on{border-style:dashed;border-color:#060d09}
+.ja model-viewer{display:block;width:min(820px,calc(100% - 120px));margin:0 auto;height:min(72vh,720px);min-height:300px;background:#26262b;
+  border:1px solid var(--edge);border-radius:22px 30px 18px 28px / 28px 20px 30px 16px;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.6),0 14px 30px -16px rgba(0,0,0,.95)}
+@media (max-width:719px){.ja model-viewer{width:calc(100% - 72px);height:min(60vh,520px)}}
+.ja .pk-viewers{display:grid;gap:18px;grid-template-columns:1fr}
+.ja .pk-viewers figure{margin:0;min-width:0}
+.ja .pk-viewers model-viewer{width:calc(100% - 48px);height:min(64vh,620px)}
+.ja .pk-viewers figcaption{text-align:center;margin-top:8px}
+@media (min-width:980px){.ja .pk-viewers{grid-template-columns:1fr 1fr}}
 .ja .empty.hf-not-yet{max-width:70ch;margin:26px auto 40px;line-height:1.6;font-size:16px}
 .ja .empty.hf-not-yet b{display:block;margin-bottom:6px;font:600 10.5px/1.4 var(--mono);letter-spacing:3px;text-transform:uppercase;color:var(--ja-gate)}
 /* the survey's six colours, as the marks carry them */
